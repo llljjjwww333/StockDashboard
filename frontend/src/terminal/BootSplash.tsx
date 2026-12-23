@@ -80,10 +80,10 @@ export function BootSplash(props: BootSplashProps) {
   }, [reachedFull, painted]);
 
   useEffect(() => {
-    if (!painted || exiting) return;
+    if (!reachedFull || !painted || exiting) return;
     const holdTimer = setTimeout(() => setExiting(true), dismissed ? 80 : 220);
     return () => clearTimeout(holdTimer);
-  }, [painted, exiting, dismissed]);
+  }, [reachedFull, painted, exiting, dismissed]);
 
   useEffect(() => {
     if (!exiting) return;

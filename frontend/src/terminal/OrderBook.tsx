@@ -11,7 +11,8 @@ type Props = { ticker: string; quote?: StockQuote };
 export const OrderBook = memo(function OrderBook({ ticker, quote }: Props) {
   useLanguage();
   const crypto = isCryptoTicker(ticker), depth = useCryptoDepth(ticker, crypto);
-  const book = crypto ? (depth.data ?? quote?.snapshot?.order_book) : quote?.snapshot?.order_book;
+  const depthHasLevels = Boolean(depth.data?.bids?.length || depth.data?.asks?.length);
+  const book = crypto ? (depthHasLevels ? depth.data : quote?.snapshot?.order_book) : quote?.snapshot?.order_book;
   const bids = book?.bids ?? [], asks = book?.asks ?? [];
   const digits = pricePrecision(ticker, crypto ? bids[0]?.price ?? asks[0]?.price ?? 0 : quote?.price ?? 0);
   const volumes = [...bids, ...asks].map(level => level.volume);
