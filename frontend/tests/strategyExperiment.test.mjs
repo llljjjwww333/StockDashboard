@@ -76,3 +76,45 @@ test('short listing history skips long warmups while comparable valid strategies
   assert.equal(new Set(valid.map(r => r.train.start)).size, 1);
   assert.equal(new Set(valid.map(r => r.validation.start)).size, 1);
 });
+
+test('staged plan parameter sweep syncs plan caps with swept positionPct and stopLossPct', () => {
+  const stagedConfig = {
+    ...strategyDefaults,
+    kind: 'custom',
+    positionPct: 40,
+    stopLossPct: 6,
+    plan: {
+      version: 1,
+      maFast: 5, maEntry: 20, maLong: 60, rsiPeriod: 14,
+      macdFast: 12, macdSlow: 26, macdSignal: 9, volumePeriod: 5,
+      initialMinPct: 15, initialMaxPct: 20, initialPct: 18,
+      entryVolumeRatio: 1.3, breakoutLower: 95, breakoutUpper: 105,
+      confirmBars: 2, breakoutVolumeRatio: 1.2, addTargetPct: 35,
+      pullbackTolerancePct: 1, pullbackMaxVolumeRatio: 1,
+      pullbackRsi: 45, pullbackTargetPct: 35,
+      stopLossPct: 6, lowLookback: 15, stagnationBars: 3,
+      stagnationMaxChangePct: 1, maResistanceTolerancePct: 1,
+      trimRsi: 70, trimVolumeRatio: 1.2, wickFraction: 0.5, wickBodyRatio: 2,
+      trimFraction: 0.5, clearVolumeRatio: 1.2,
+      maxChasePct: 10, waitVolumeRatio: 1, maxPositionPct: 40, maxOrderPct: 20,
+      initialEnabled: true, breakoutEnabled: true, pullbackEnabled: true,
+      trimMaEnabled: true, trimRsiEnabled: true, clearEnabled: true,
+      emergencyExitAll: true, includeNews: false, reviewTurnover: false, assumptions: [],
+    },
+  };
+  const plan = planExperiment(data, stagedConfig, {
+    mode: 'parameters',
+    x: 'positionPct',
+    y: 'stopLossPct',
+    xValues: [20, 40, 60],
+    yValues: [4, 8],
+    trainingFraction: 0.7,
+    objective: 'sharpe',
+  });
+  assert.equal(plan.candidates.length, 6);
+  const rows = plan.candidates.map(c => evaluateCandidate(plan, c));
+  assert.equal(rows.filter(r => r.error).length, 0, rows.map(r => r.error).filter(Boolean).join('; '));
+  assert.equal(rows[0].config.plan.maxPositionPct, 20);
+  assert.equal(rows[0].config.plan.stopLossPct, 4);
+  assert(rows[0].config.plan.addTargetPct <= 20);
+});

@@ -11,6 +11,7 @@ const MAX_AGE = 24 * 60 * 60 * 1000;
 const WRITE_DELAY_MS = 300;
 const MAX_SESSION_CHARS = 1_200_000;
 const isNewsPath = (path: string) => path === '/news' || path.startsWith('/news?');
+const isHotspotsPath = (path: string) => path.startsWith('/market/hotspots?');
 const isMembershipPath = (path: string) => /^\/stocks\/\d{6}\/tags$/.test(path);
 
 function matchesNewsPath(path: string, data: unknown): data is NewsResponse {
@@ -21,6 +22,7 @@ function matchesNewsPath(path: string, data: unknown): data is NewsResponse {
 
 function persistable(path: string, data: unknown): boolean {
   if (isNewsPath(path)) return matchesNewsPath(path, data);
+  if (isHotspotsPath(path)) return isMarketPayload(path, data);
   if (!path.startsWith('/stocks/') || !data || typeof data !== 'object') return false;
   const item = data as Record<string, unknown>;
   const ticker = path.split('/')[2];
@@ -51,9 +53,13 @@ export class ResourceCache {
   }
   private get persistenceKey() { return this.scope === 'memberships' ? MEMBERSHIP_KEY : KEY; }
   private persistentPath(path: string) {
-    return this.scope === 'memberships' ? isMembershipPath(path) : isNewsPath(path) || path.includes('/history?') || path.endsWith('/quote');
+    return this.scope === 'memberships' ? isMembershipPath(path) : isNewsPath(path) || isHotspotsPath(path) || path.includes('/history?') || path.endsWith('/quote');
   }
-  private getStorage() { return this.storage ?? (typeof sessionStorage === 'undefined' ? undefined : sessionStorage); }
+  private getStorage() {
+    if (this.storage) return this.storage;
+    try { if (typeof localStorage !== 'undefined') return localStorage; } catch { /* Fall back to sessionStorage. */ }
+    return typeof sessionStorage === 'undefined' ? undefined : sessionStorage;
+  }
   pendingSince(path: string) {
     const pending = this.pending.get(path);
     return pending && !pending.controller.signal.aborted ? pending.requestedAt : undefined;
@@ -63,7 +69,7 @@ export class ResourceCache {
       this.hydrated = true;
       try {
         const saved = JSON.parse(this.getStorage()?.getItem(this.persistenceKey) ?? '[]');
-        if (Array.isArray(saved)) for (const entry of saved.slice(this.scope === 'memberships' ? -128 : -12)) {
+        if (Array.isArray(saved)) for (const entry of saved.slice(this.scope === 'memberships' ? -128 : -16)) {
           if (entry && typeof entry.path === 'string' && typeof entry.savedAt === 'number' &&
             this.now() - entry.savedAt >= 0 && this.now() - entry.savedAt < MAX_AGE && this.persistentPath(entry.path) && persistable(entry.path, entry.data)) {
             this.entries.set(entry.path, { data: entry.data, savedAt: entry.savedAt, persistent: true });
@@ -81,7 +87,7 @@ export class ResourceCache {
     if (existing && !existing.controller.signal.aborted) return existing.request as Promise<ResourceEntry<T>>;
     const controller = new AbortController();
     const requestedAt = this.now();
-    const request = this.fetcher(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]),
+    const request = this.fetcher(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(35000)]),
       ...(this.scope === 'memberships' ? { priority: 'low' as const } : {}) }).then(async response => {
       if (!response.ok) throw new Error('Resource unavailable');
       const data: unknown = await response.json();

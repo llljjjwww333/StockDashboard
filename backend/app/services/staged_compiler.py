@@ -4,7 +4,8 @@ from app.schemas.staged_strategy import StagedPlan
 
 
 def compile_staged_goal(goal: str, market: str = 'CN'):
-    if not re.search(r'分批|分档|加仓', goal) or not all(s in goal.upper() for s in ['MA', 'RSI', '量比']):
+    has_ma = 'MA' in goal.upper() or '均线' in goal
+    if not re.search(r'分批|分档|加仓', goal) or not (has_ma and 'RSI' in goal.upper() and '量比' in goal):
         return None
     number = r'(\d+(?:\.\d+)?)'
 
@@ -13,19 +14,28 @@ def compile_staged_goal(goal: str, market: str = 'CN'):
         return float(match.group(1)) if match else default
 
     band = re.search(r'突破\s*' + number + r'\s*[-—–至~～]\s*' + number, goal)
-    initial = re.search(r'首仓\s*' + number + r'\s*%?\s*[-—–至~～]\s*' + number + r'\s*%', goal)
+    initial = re.search(r'首仓\s*' + number + r'\s*%?(?:\s*[-—–至~～]\s*' + number + r'\s*%)?', goal)
     add = find(r'加仓[至到]\s*' + number + r'\s*%')
-    maximum = find(r'单股[^。；\n]{0,20}?不超过[^\d。；\n]{0,10}' + number + r'\s*%')
-    per_order = find(r'单次[^。；\n]{0,10}?不超过\s*' + number + r'\s*%')
-    stop = find(r'(?:跌破买入价|止损)[^\d。；\n]{0,6}' + number + r'\s*%')
-    if not band or not initial or any(v is None for v in [add, maximum, per_order, stop]):
+    maximum = find(r'(?:单股|单币种|单标的|总仓位(?:上限)?|最大仓位)[^。；\n]{0,20}?(?:不超过|上限(?:为)?|[:：≤<=])?[^\d。；\n]{0,10}' + number + r'\s*%')
+    per_order = find(r'单次[^。；\n]{0,10}?(?:不超过|上限(?:为)?|[:：≤<=])?\s*' + number + r'\s*%')
+    stop = find(r'(?:跌破买入价|跌破均价|止损)[^\d。；\n]{0,6}' + number + r'\s*%')
+    if not band or not initial or any(v is None for v in [add, maximum, stop]):
         return None
+    low = float(initial.group(1))
+    high = float(initial.group(2)) if initial.group(2) is not None else low
+    if per_order is None:
+        per_order = min(maximum, max(high, round(maximum / 2, 2)))
     periods = [int(n) for block in re.findall(r'MA\s*(\d+(?:/\d+)*)', goal, re.I) for n in block.split('/')]
+    periods.extend(int(n) for n in re.findall(r'(\d+)\s*日均线', goal))
     entry_ma = max(set(periods), key=periods.count) if periods else 20
+    ma_fast = min(periods) if periods else 5
+    if ma_fast >= entry_ma:
+        ma_fast = max(2, min(5, entry_ma - 1))
     long_ma = max(periods) if periods else 60
-    ratios = [float(n) for n in re.findall(r'量比\s*>\s*' + number, goal)]
-    rsi_values = [float(n) for n in re.findall(r'RSI\s*>\s*' + number, goal, re.I)]
-    low = float(initial.group(1)); high = float(initial.group(2))
+    if long_ma <= entry_ma:
+        long_ma = min(200, max(60, entry_ma * 2))
+    ratios = [float(n) for n in re.findall(r'量比\s*(?:>|大于|≥|>=)\s*' + number, goal)]
+    rsi_values = [float(n) for n in re.findall(r'RSI\s*(?:>|大于|≥|>=)\s*' + number, goal, re.I)]
     volume_period=int(find(r'量比(?:均量|回看|均量回看)?(?:周期)?(?:为|取|[:：])?\s*(\d+)\s*(?:日|交易日)',5))
     macd=re.search(r'MACD\s*[（(]?\s*(\d+)\s*[/,，]\s*(\d+)\s*[/,，]\s*(\d+)',goal,re.I)
     macd_periods=tuple(int(n) for n in macd.groups()) if macd else (12,26,9)
@@ -43,13 +53,13 @@ def compile_staged_goal(goal: str, market: str = 'CN'):
         '新闻用于实时复核，重大负面新闻可暂停新增买入；价格退出信号独立执行。',
     ]
     return StagedPlan.model_validate(dict(
-        version=1, maFast=min(periods) if periods else 5, maEntry=entry_ma, maLong=long_ma,
+        version=1, maFast=ma_fast, maEntry=entry_ma, maLong=long_ma,
         rsiPeriod=int(find(r'RSI\s*(\d+)\b', 14)), macdFast=macd_periods[0], macdSlow=macd_periods[1], macdSignal=macd_periods[2], volumePeriod=volume_period,
         initialMinPct=low, initialMaxPct=high, initialPct=(low+high)/2, entryVolumeRatio=ratios[0] if ratios else 1,
         breakoutLower=float(band.group(1)), breakoutUpper=float(band.group(2)), confirmBars=int(find(r'站稳\s*(\d+)\s*个?交易日',3)),
         breakoutVolumeRatio=1.2, addTargetPct=add, pullbackTolerancePct=1, pullbackMaxVolumeRatio=1,
         pullbackRsi=find(r'RSI[^。；\n]{0,8}?(?:回升过|上穿|回升至)\s*'+number,45), pullbackTargetPct=add,
-        stopLossPct=stop, lowLookback=int(find(r'近\s*(\d+)\s*日低点',20)), stagnationBars=3,
+        stopLossPct=stop, lowLookback=int(find(r'[近前]\s*(\d+)\s*日低点',20)), stagnationBars=3,
         stagnationMaxChangePct=1, maResistanceTolerancePct=1, trimRsi=max(rsi_values) if rsi_values else 70,
         trimVolumeRatio=1.2, wickFraction=.5, wickBodyRatio=2, trimFraction=.5,
         clearVolumeRatio=ratios[-1] if len(ratios)>1 else 1.2, maxChasePct=find(r'MA\s*\d+上方\s*'+number+r'\s*%',10),

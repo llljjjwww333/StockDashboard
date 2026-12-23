@@ -9,7 +9,7 @@ import { rememberBacktestReport } from './backtestSessions.ts';
 
 export type StrategySnapshot = {
   version: 2; id: string; name: string; createdAt: string;
-  instrument: WatchlistStock; config: StrategyConfig; period: '1y' | '3mo';
+  instrument: WatchlistStock; config: StrategyConfig; period: '3mo' | '1y' | '2y' | '3y';
   source: string; adjustment: string; stale: boolean; bars: HistoryPoint[];
   ai?: AiStrategyOrigin;
   strategy?: { id: string; revision: number; goal: string; executionMode?: 'rules' };
@@ -41,7 +41,7 @@ export function parseStrategyLibrary(raw: string | null): { reports: StrategyRep
         if (!s || s.version !== 2 || typeof s.id !== 'string' || !s.id || s.id.length > 100 || ids.has(s.id) ||
             typeof s.name !== 'string' || s.name.length > 80 || !identity(s.instrument) ||
             typeof s.createdAt !== 'string' || !Number.isFinite(Date.parse(s.createdAt)) ||
-            !['1y', '3mo'].includes(s.period) || typeof s.source !== 'string' || s.source.length > 200 ||
+            !['3mo', '1y', '2y', '3y'].includes(s.period) || typeof s.source !== 'string' || s.source.length > 200 ||
             typeof s.adjustment !== 'string' || s.adjustment.length > 100 || typeof s.stale !== 'boolean' ||
             !Array.isArray(s.bars) || s.bars.length > 12000) throw new Error();
         const config = validateStrategyConfig(s.config);
@@ -68,7 +68,7 @@ export function writeStrategyLibrary(storage: StoragePort, reports: StrategyRepo
 }
 
 type Workspace = {
-  instrument: WatchlistStock | null; config: StrategyConfig; period: '1y' | '3mo';
+  instrument: WatchlistStock | null; config: StrategyConfig; period: '3mo' | '1y' | '2y' | '3y';
   report: StrategyReport | null; library: StrategyReport[]; notice: string; experiment?: ExperimentRun | null;
   aiPrompt?: string; aiDraft?: GeneratedStrategy | null; aiOrigin?: AiStrategyOrigin | null; aiName?: string;
   aiEditor?: { ticker: string; proposal: AiStrategyProposal; generation: GeneratedStrategy | null; prompt: string } | null;
@@ -80,7 +80,7 @@ function initialState(): Workspace {
     result.library = saved.reports;
     if (saved.damaged) result.notice = '部分保存记录损坏，已跳过；可用记录仍保留。';
     const draft = JSON.parse(localStorage.getItem(draftKey) ?? 'null');
-    if (draft && identity(draft.instrument) && ['1y', '3mo'].includes(draft.period)) {
+    if (draft && identity(draft.instrument) && ['3mo', '1y', '2y', '3y'].includes(draft.period)) {
       result.instrument = { ticker: draft.instrument.ticker, name: draft.instrument.name, market: draft.instrument.market };
       result.config = validateStrategyConfig(draft.config); result.period = draft.period;
     }

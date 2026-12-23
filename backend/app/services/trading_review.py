@@ -114,7 +114,11 @@ async def design_portfolio(request: PortfolioDesignRequest, service):
     stated = re.search(r'(?:仅针对|仅交易|只交易)\s*([A-Z][A-Z0-9.^-]{0,19}|\d{6})', request.goal)
     if stated and stated.group(1) != request.ticker:
         raise ValueError('目标标的' + stated.group(1) + '与当前选择的' + request.ticker + '不一致，请先切换标的')
-    compiled = compile_staged_goal(request.goal, request.market)
+    try:
+        compiled = compile_staged_goal(request.goal, request.market)
+    except ValidationError as exc:
+        detail = next((err.get('msg', '').replace('Value error, ', '') for err in exc.errors() if err.get('msg')), '分批策略参数关系无效')
+        raise ValueError(f'分批目标参数冲突：{detail}，请检查首仓/加仓/仓位上限或均线周期关系') from None
     if compiled:
         proposal = PortfolioDesign(name=request.ticker + '分批量价策略', goal=request.goal,
             max_single_pct=compiled.maxPositionPct, review_minutes=30, news=compiled.includeNews,

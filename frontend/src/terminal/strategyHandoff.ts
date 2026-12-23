@@ -40,7 +40,7 @@ export const researchPromptPresets: ResearchPromptPreset[] = [
       const ref = price && Number.isFinite(price) && price > 0 ? price : null;
       const lower = ref ? formatReferencePrice(ref * 0.94) : '近期震荡下沿';
       const upper = ref ? formatReferencePrice(ref * 1.04) : '近期震荡上沿';
-      return `针对 ${ticker} 设计分批量价策略：空仓时收盘站上20日均线、量比大于1.3且MACD柱转正建首仓15%；放量突破${lower}-${upper}区间并连续站稳2个交易日加仓至35%；缩量回踩20日均线且RSI回升补仓；跌破均价6%或前15日低点止损，高位放量长上影或长均线滞涨减半仓，总仓位上限40%。`;
+      return `针对 ${ticker} 设计分批量价策略：参考MA5/MA20/MA60均线结构，空仓时收盘站上MA20、量比大于1.3且MACD柱转正建首仓15%-20%；放量突破${lower}-${upper}区间并连续站稳2个交易日加仓至35%；缩量回踩MA20且RSI回升补仓；单次下单不超过20%，跌破均价6%或前15日低点止损，高位放量长上影或MA60滞涨减半仓，总仓位上限40%。`;
     },
   },
   {

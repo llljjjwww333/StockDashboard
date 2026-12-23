@@ -74,4 +74,29 @@ class CryptoMarketTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(OSError): await market.history('BTCUSDT','1y','1d')
         self.assertTrue(is_crypto('BTCUSDT')); self.assertFalse(is_crypto('AAPL'))
 
+    async def test_overview_breadth_ratio_is_percentage_and_multiyear_periods_work(self):
+        def fetch(path, params):
+            if path == 'exchangeInfo':
+                return {'symbols': [
+                    dict(symbol='BTCUSDT', baseAsset='BTC', quoteAsset='USDT', status='TRADING'),
+                    dict(symbol='ETHUSDT', baseAsset='ETH', quoteAsset='USDT', status='TRADING'),
+                    dict(symbol='SOLUSDT', baseAsset='SOL', quoteAsset='USDT', status='TRADING'),
+                ]}
+            if path == 'ticker/24hr':
+                return [
+                    dict(ROW, symbol='BTCUSDT', priceChangePercent='2.5', quoteVolume='500000000'),
+                    dict(ROW, symbol='ETHUSDT', priceChangePercent='1.2', quoteVolume='300000000'),
+                    dict(ROW, symbol='SOLUSDT', priceChangePercent='-0.8', quoteVolume='200000000'),
+                ]
+            return [[stamp, '100', '102', '99', '101', '1.0'] for stamp in range(params['startTime'], params['endTime'] + 1, 86400000)]
+
+        market = CryptoMarket(fetch)
+        ov = await market.overview()
+        self.assertAlmostEqual(ov['summary']['breadth_ratio'], 66.67, places=2)
+        with patch('app.services.crypto_market.time.time', return_value=1794124800):
+            h2 = await market.history('BTCUSDT', '2y', '1d')
+            h3 = await market.history('BTCUSDT', '3y', '1d')
+        self.assertGreaterEqual(len(h2.data), 730)
+        self.assertGreaterEqual(len(h3.data), 1095)
+
 if __name__=='__main__': unittest.main()

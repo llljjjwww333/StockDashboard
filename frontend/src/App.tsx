@@ -1197,10 +1197,14 @@ function LoadingBlock({ label }: { label: string }) {
 function MarketSnapshot({ data, loading, onOpen }: { data: ReturnType<typeof useMarketOverview>['data']; loading: boolean; onOpen: () => void }) {
   const breadth = data?.breadth;
   const total = Math.max(breadth?.total ?? 0, 1);
+  const ratioPct = data
+    ? (breadth && breadth.total > 0 ? (breadth.advancers / breadth.total) * 100
+      : data.summary.breadth_ratio <= 1 && data.summary.breadth_ratio > 0 ? data.summary.breadth_ratio * 100 : data.summary.breadth_ratio)
+    : null;
   return (
     <section className="snapshot-card surface">
       <header><div><h2>{t("涨跌分布")}</h2>{data && data.summary.mode !== 'full_market' && <small className="quote-tag">{t("样本")}</small>}</div><button onClick={onOpen} aria-label={t("查看市场")}><Icon name="arrow" /></button></header>
-      <strong>{data ? `${data.summary.breadth_ratio.toFixed(1)}%` : '--'}<small>{t("上涨占比")}</small></strong>
+      <strong>{ratioPct !== null ? `${ratioPct.toFixed(1)}%` : '--'}<small>{t("上涨占比")}</small></strong>
       <div className="breadth-bar">
         <span className="up" style={{ width: `${((breadth?.advancers ?? 0) / total) * 100}%` }} />
         <span className="flat" style={{ width: `${((breadth?.flat ?? 0) / total) * 100}%` }} />

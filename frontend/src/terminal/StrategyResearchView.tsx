@@ -36,7 +36,7 @@ export function StrategyResearchView({
   const workspace = useStrategyWorkspace(), instrument = strategy.instrument, ticker = instrument?.ticker ?? '';
   const sessions = useBacktestSessions(), preference = sessions.preferences.find(p => p.id === strategy.id && p.ticker === ticker);
   const resultsRef = useRef<HTMLDivElement>(null);
-  const [period, setPeriod] = useState<'1y' | '3mo'>(preference?.period ?? '1y');
+  const [period, setPeriod] = useState<'3mo' | '1y' | '2y' | '3y'>(preference?.period ?? '1y');
   const [environment, setEnvironment] = useState<BacktestEnvironment>(() => preference?.environment ?? backtestEnvironment({
     ...strategyDefaults, capital: strategy.execution?.capital ?? strategyDefaults.capital,
     feeBps: strategy.execution?.feeBps ?? strategyDefaults.feeBps, slippageBps: strategy.execution?.slippageBps ?? strategyDefaults.slippageBps,
@@ -49,7 +49,7 @@ export function StrategyResearchView({
     setEnvironment(next); setError('');
     saveBacktestPreference({ id: strategy.id, ticker, period, environment: next });
   };
-  const changePeriod = (next: '1y' | '3mo') => {
+  const changePeriod = (next: '3mo' | '1y' | '2y' | '3y') => {
     setPeriod(next); setError('');
     saveBacktestPreference({ id: strategy.id, ticker, period: next, environment });
   };
@@ -113,7 +113,7 @@ export function StrategyResearchView({
       mode === 'experiment' ? (
         <div className="experiment-shell">
           <div className="experiment-period-bar">
-            <label>实验历史范围<select aria-label="实验历史范围" disabled={Boolean(strategy.execution?.dataStartDate && strategy.execution?.dataEndDate)} value={period} onChange={e => changePeriod(e.target.value as '1y' | '3mo')}>{strategy.execution?.dataStartDate && strategy.execution?.dataEndDate ? <option value={period}>指定数据区间</option> : <><option value="1y">1年</option><option value="3mo">3月</option></>}</select></label>
+            <label>实验历史范围<select aria-label="实验历史范围" disabled={Boolean(strategy.execution?.dataStartDate && strategy.execution?.dataEndDate)} value={period} onChange={e => changePeriod(e.target.value as '3mo' | '1y' | '2y' | '3y')}>{strategy.execution?.dataStartDate && strategy.execution?.dataEndDate ? <option value={period}>指定数据区间</option> : <><option value="3mo">3月</option><option value="1y">1年</option><option value="2y">2年</option><option value="3y">3年</option></>}</select></label>
             <span>{history.loading ? '正在加载日线…' : bars.length ? `已加载 ${bars.length} 根完整日线（${bars[0].timestamp.slice(0, 10)} — ${bars.at(-1)!.timestamp.slice(0, 10)}）` : '暂无可用日线'}</span>
           </div>
           <ResourceError error={history.error} loading={history.loading} onRetry={history.retry} label="重试历史" hasData={!!bars.length} />
@@ -137,7 +137,7 @@ export function StrategyResearchView({
       ) : <>
       <form className="strategy-settings backtest-settings" onSubmit={e => { e.preventDefault(); if (range?.status === 'ready') calculate(); }}>
         <div className="backtest-environment">
-          <label>历史范围<select aria-label="历史范围" disabled={Boolean(strategy.execution?.dataStartDate && strategy.execution?.dataEndDate)} value={period} onChange={e => changePeriod(e.target.value as '1y' | '3mo')}>{strategy.execution?.dataStartDate && strategy.execution?.dataEndDate ? <option value={period}>指定数据区间</option> : <><option value="1y">1年</option><option value="3mo">3月</option></>}</select></label>
+          <label>历史范围<select aria-label="历史范围" disabled={Boolean(strategy.execution?.dataStartDate && strategy.execution?.dataEndDate)} value={period} onChange={e => changePeriod(e.target.value as '3mo' | '1y' | '2y' | '3y')}>{strategy.execution?.dataStartDate && strategy.execution?.dataEndDate ? <option value={period}>指定数据区间</option> : <><option value="3mo">3月</option><option value="1y">1年</option><option value="2y">2年</option><option value="3y">3年</option></>}</select></label>
           <label>开始日期<input aria-label="开始日期" type="date" value={environment.startDate} onChange={e => changeEnvironment({ startDate: e.target.value })} /></label>
           <label>结束日期<input aria-label="结束日期" type="date" value={environment.endDate} onChange={e => changeEnvironment({ endDate: e.target.value })} /></label>
           {numeric('capital', '初始资金', 100, 1e9, .01)}{numeric('feeBps', '单边费率（基点）', 0, 100, .1)}{numeric('slippageBps', '单边滑点（基点）', 0, 100, .1)}

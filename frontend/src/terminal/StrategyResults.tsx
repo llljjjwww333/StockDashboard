@@ -25,6 +25,12 @@ export function StrategyResults({ report }: { report: StrategyReport }) {
       setMessage('已开始下载。');
     } catch { setMessage('导出失败，请重试'); }
   };
+  const formatFeeSummary = (n: number) => {
+    const loc = language === 'en' ? 'en-US' : 'zh-CN';
+    if (n >= 1) return n.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return formatTradingFee(s.instrument.ticker, n, loc);
+  };
+  const adjustmentLabel = s.adjustment === 'none' ? (s.instrument.market === 'CRYPTO' ? t('原始现货') : t('不复权')) : s.adjustment;
   const metrics: [string, string, string][] = [
     ['策略收益', pct(r.totalReturn), '期末资产 / 初始资金 - 1'],
     ['买入持有', pct(r.benchmarkReturn), '同区间买入持有收益'],
@@ -34,7 +40,7 @@ export function StrategyResults({ report }: { report: StrategyReport }) {
     ['年化波动', pct(r.volatility), s.config.sessionsPerYear===365?'日收益标准差 × √365':'日收益标准差 × √252'],
     ['夏普比率', r.sharpe?.toFixed(2) ?? '—', s.config.sessionsPerYear===365?'日均收益 / 标准差 × √365':'日均收益 / 标准差 × √252'],
     ['盈利因子', factor, '总盈利 / 总亏损绝对值'],
-    ['累计手续费', formatTradingFee(s.instrument.ticker,r.totalFees,language==='en'?'en-US':'zh-CN'), '买卖成交费用合计'],
+    ['累计手续费', formatFeeSummary(r.totalFees), '买卖成交费用合计'],
     ['平均仓位', pct(r.averageExposure), '日收盘仓位均值'],
     ['平均持有日', r.averageHolding?.toFixed(1) ?? '—', '已平仓交易持有日均值'],
     ['期末资产', money(r.finalEquity), '现金 + 持仓市值'],
@@ -45,7 +51,7 @@ export function StrategyResults({ report }: { report: StrategyReport }) {
   };
   return <>
     <header className="strategy-report-header">
-      <div className="strategy-report-title"><input aria-label={t('报告名称')} maxLength={80} value={name} onChange={e => setName(e.target.value)} /><p>{day(r.start)} — {day(r.end)}<span>{r.testedBars} {t('交易日')}</span><span>{s.source} · {s.adjustment}{s.stale && ' · ' + t('缓存')}</span></p></div>
+      <div className="strategy-report-title"><input aria-label={t('报告名称')} maxLength={80} value={name} onChange={e => setName(e.target.value)} /><p>{day(r.start)} — {day(r.end)}<span>{r.testedBars} {t('交易日')}</span><span>{s.source} · {adjustmentLabel}{s.stale && ' · ' + t('缓存')}</span></p></div>
       <div className="strategy-report-actions"><button type="button" onClick={save}>{t('保存结果')}</button><details className="strategy-export"><summary>{t('导出')}</summary><div><button type="button" onClick={() => download(false)}>{t('导出完整报告')}</button><button type="button" onClick={() => download(true)}>{t('导出交易 CSV')}</button></div></details><details className="strategy-snapshot"><summary>{t('参数快照')}</summary><div className="strategy-snapshot-content"><dl>{([
         ['标的', s.instrument.ticker], ['策略参数', t(strategyName(s.config.kind)) + ' ' + strategyParameters(s.config)],
         ...getStrategy(s.config.kind)!.parameters.map(p => [p.label, s.config[p.key] ?? '—'] as [string, string | number]),
@@ -93,6 +99,10 @@ function EquityChart({ result, capital }: { result: BacktestResult; capital: num
   return <div className="strategy-chart">
     <div className="strategy-chart-head">
     <div className="strategy-tabs"><button type="button" aria-pressed={mode === 'equity'} onClick={() => setMode('equity')}>{t('收益曲线')}</button><button type="button" aria-pressed={mode === 'drawdown'} onClick={() => setMode('drawdown')}>{t('回撤曲线')}</button></div>
+    <div className="strategy-chart-legend" aria-hidden="true">
+      <span className="legend-strategy"><i />{t(mode === 'equity' ? '策略净值' : '策略回撤')}</span>
+      {mode === 'equity' && <span className="legend-benchmark"><i />{t('买入持有')}</span>}
+    </div>
     <p className="strategy-chart-readout">{day(point.date)} · {mode === 'equity' ? t('策略净值') + ' ' + (point.equity / capital).toFixed(4) + ' · ' + t('买入持有') + ' ' + (point.benchmark / capital).toFixed(4) : t('回撤') + ' ' + pct(point.drawdown)}</p>
     </div>
     <svg ref={container} viewBox={`0 0 ${width} ${height}`} tabIndex={0} onKeyDown={e => {

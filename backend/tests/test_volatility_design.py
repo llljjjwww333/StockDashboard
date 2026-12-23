@@ -62,3 +62,31 @@ class VolatilityDesignTests(unittest.IsolatedAsyncioTestCase):
             with patch('app.services.trading_review.request_model',return_value=proposal):
                 with self.assertRaisesRegex(ProviderError,'未完整转换'):
                     await design_portfolio(payload,self.service())
+
+    async def test_asymmetric_entry_and_exit_sma_periods_are_validated_per_clause(self):
+        goal = (
+            '针对 BTCUSDT 设计目标波动率策略：入场条件为收盘价高于60日均线且20日动量为正；'
+            '退出条件为收盘价跌破20日均线；目标波动率12%，按30日对数收益年化波动率计算目标仓位，仓位上限40%，再平衡阈值3%。'
+        )
+        proposal = copy.deepcopy(FIXTURE['proposal'])
+        proposal['max_single_pct'] = 40
+        proposal['execution']['rules'] = {
+            'entry': {'mode': 'all', 'conditions': [
+                {'left': {'indicator': 'close'}, 'operator': 'gt', 'right': {'indicator': 'sma', 'period': 60}},
+                {'left': {'indicator': 'momentum', 'period': 20}, 'operator': 'gt', 'right': {'value': 0}},
+            ]},
+            'exit': {'mode': 'any', 'conditions': [
+                {'left': {'indicator': 'close'}, 'operator': 'lt', 'right': {'indicator': 'sma', 'period': 20}},
+            ]},
+        }
+        proposal['execution']['allocation'] = {
+            'method': 'volatility_target', 'period': 30, 'targetVolPct': 12,
+            'minPositionPct': 0, 'annualization': 365, 'ddof': 1, 'rebalanceThresholdPct': 3,
+        }
+        proposal['execution'].pop('environment', None)
+        payload = PortfolioDesignRequest(ticker='BTCUSDT', market='CRYPTO', settings=reviews.request().settings, goal=goal)
+        with patch('app.services.trading_review.request_model', return_value=proposal):
+            result = await design_portfolio(payload, self.service())
+        rules = result['proposal']['execution']['rules']
+        self.assertEqual(rules['entry']['conditions'][0]['right']['period'], 60)
+        self.assertEqual(rules['exit']['conditions'][0]['right']['period'], 20)

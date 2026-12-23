@@ -31,5 +31,19 @@ class StagedCompilerTests(unittest.TestCase):
     def test_incomplete_generic_goals_do_not_invent_explicit_missing_price_bands(self):
         self.assertIsNone(compile_staged_goal('用MA20和RSI做分批加仓策略，考虑量比'))
 
+    def test_crypto_preset_with_single_ma_and_total_cap_produces_valid_staged_plan(self):
+        goal = (
+            '针对 BTCUSDT 设计分批量价策略：空仓时收盘站上20日均线、量比大于1.3且MACD柱转正建首仓15%；'
+            '放量突破66000-73000区间并连续站稳2个交易日加仓至35%；缩量回踩20日均线且RSI回升补仓；'
+            '跌破均价6%或前15日低点止损，高位放量长上影或长均线滞涨减半仓，总仓位上限40%。'
+        )
+        p = compile_staged_goal(goal, 'CRYPTO')
+        self.assertIsNotNone(p)
+        self.assertLess(p.maFast, p.maEntry)
+        self.assertLess(p.maEntry, p.maLong)
+        self.assertEqual(p.maxPositionPct, 40)
+        self.assertEqual(p.stopLossPct, 6)
+        self.assertEqual(StagedPlan.model_validate(p.model_dump()), p)
+
 if __name__ == '__main__':
     unittest.main()

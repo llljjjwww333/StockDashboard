@@ -63,7 +63,7 @@ export function StrategyLab({stock,watchlist,onSettings,onSimulation}:{stock:Wat
    const result=await requestAiJson(buildApiUrl('/ai/portfolios/design'),{settings:profile?providerSettings(profile):undefined,goal:draft.goal,ticker:instrument.ticker,market:instrument.market,language},controller.signal);
    const raw=result as {proposal?:unknown}|null;
    const next=applyGeneratedStrategy(draft,instrument,raw?.proposal,language);
-   if(pending.current===controller){useMandates.setState({draft:next});const saved=saveMandate();if(next.execution)saveBacktestPreference({id:next.id,ticker:instrument.ticker,period:'1y',environment:backtestEnvironment(next.execution)});setMessage(saved?'已生成并填入全部参数，已保存；可直接进入历史回测验证':'已填入参数，保存失败，请重试');requestAnimationFrame(()=>parameterSection.current?.scrollIntoView({block:'start',behavior:'smooth'}));}
+   if(pending.current===controller){useMandates.setState({draft:next});const saved=saveMandate();if(next.execution)saveBacktestPreference({id:next.id,ticker:instrument.ticker,period:'1y',environment:backtestEnvironment(next.execution)});setMessage(saved?'已生成并填入全部参数，已保存；可直接进入历史回测验证':'已填入参数，保存失败，请重试');requestAnimationFrame(()=>parameterSection.current?.scrollIntoView({block:'nearest',behavior:'smooth'}));}
   }catch(e){if(!controller.signal.aborted){setGenerationFailed(true);setMessage((e instanceof Error?e.message:'生成失败')+(execution?'。上一次参数已单独保留。':''));}}
   finally{if(pending.current===controller){pending.current=null;setBusy(false);}}
  };
@@ -100,7 +100,7 @@ export function StrategyLab({stock,watchlist,onSettings,onSimulation}:{stock:Wat
   </div>
   <textarea aria-label="动态策略目标" rows={4} maxLength={16000} disabled={busy} placeholder="描述入场条件、离场逻辑、止损与仓位要求；支持自然语言，也支持直接指明目标波动率或分批建仓规则…" value={draft.goal} onChange={e=>update({goal:e.target.value})}/>
   <footer>
-   <select aria-label="策略接口" value={profileId||activeId} disabled={busy} onChange={e=>setProfile(e.target.value)}><option value="">{profiles.length?'选择 AI 接口':'未配置 AI 接口（点右侧设置）'}</option>{profiles.map(p=><option key={p.id} value={p.id}>{p.name} · {p.model}</option>)}</select>
+   <select aria-label="策略接口" value={profileId||activeId} disabled={busy} onChange={e=>setProfile(e.target.value)}><option value="">{profiles.length?'选择 AI 接口':'未配置 AI（支持分批直解析，其他需先配置）'}</option>{profiles.map(p=><option key={p.id} value={p.id}>{p.name} · {p.model}</option>)}</select>
    <button onClick={onSettings}>{chosenProfile?'接口设置':'去配置 AI'}</button>
    <button className="primary" disabled={busy||!draft.goal.trim()} onClick={()=>void generate()}>{busy?'AI 生成并校验中…':'AI 生成并填入参数'}</button>
    {busy&&<button onClick={()=>{pending.current?.abort();pending.current=null;setBusy(false);}}>取消</button>}

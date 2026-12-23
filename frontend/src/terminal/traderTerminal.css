@@ -413,6 +413,31 @@ textarea {
   font-size: 11.5px;
 }
 
+@container order-book (min-width: 250px) and (max-width: 419px) {
+  .book-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .book-side.ask {
+    flex-direction: column-reverse;
+    order: -1;
+    margin: 0 0 6px;
+    padding: 0 0 6px;
+    border: 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .book-row {
+    grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+  }
+  .book-row strong,
+  .book-row small {
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
 .order-book footer {
   padding-top: 8px;
   margin-top: 6px;
@@ -874,6 +899,35 @@ textarea {
 
 .strategy-stats strong {
   font-family: var(--font-mono);
+}
+
+.strategy-chart-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.strategy-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.strategy-chart-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 2.5px;
+  border-radius: 1px;
+}
+
+.strategy-chart-legend .legend-strategy i {
+  background: var(--orange);
+}
+
+.strategy-chart-legend .legend-benchmark i {
+  background: #8497ad;
 }
 
 .strategy-table th,

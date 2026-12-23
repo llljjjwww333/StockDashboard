@@ -210,23 +210,25 @@ export function useInstrumentData(ticker: string | null, period: PeriodKey, inte
   };
 }
 
-export function useStrategyHistory(ticker: string | null, period: '3mo' | '1y', enabled = true, start = '', end = '') {
+export function useStrategyHistory(ticker: string | null, period: '3mo' | '1y' | '2y' | '3y', enabled = true, start = '', end = '') {
   const range = ticker && isCryptoTicker(ticker) && start && end ? '&start=' + encodeURIComponent(start) + '&end=' + encodeURIComponent(end) : '';
-  return useResource<HistoryResponse>(ticker ? historyPath(ticker, period, '1d', true) + range : null,
-    60000, '历史行情暂不可用', enabled, { reuseFreshHistory: true });
+  return useResource<HistoryResponse>(ticker ? `/stocks/${ticker}/history?period=${period}&interval=1d` + range : null,
+    120000, '历史行情暂不可用', enabled, { reuseFreshHistory: true });
 }
 
 export function useCryptoDepth(ticker: string, enabled: boolean) {
   const stream = useCryptoStreamStore(state => state.depth[ticker]);
   const [clock, setClock] = useState(Date.now);
+  const [fallbackArmed, setFallbackArmed] = useState(false);
   useEffect(() => {
     if (!enabled) return;
+    const arm = setTimeout(() => setFallbackArmed(true), 1500);
     const timer = setInterval(() => setClock(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [enabled]);
+    return () => { clearTimeout(arm); clearInterval(timer); setFallbackArmed(false); };
+  }, [enabled, ticker]);
   const healthy = Boolean(stream && clock - stream.receivedAt < 5000);
   const fallback = useResource<NonNullable<Quote['order_book']>>(enabled ? `/stocks/${ticker}/depth` : null,
-    2000, '盘口暂不可用', enabled && !healthy);
+    2000, '盘口暂不可用', enabled && fallbackArmed && !healthy);
   const useStream = stream && (healthy || !fallback.data || stream.receivedAt > (fallback.savedAt ?? 0));
   return { ...fallback, data: useStream ? stream.book : fallback.data,
     sequence: useStream ? stream.sequence : null,
@@ -234,7 +236,7 @@ export function useCryptoDepth(ticker: string, enabled: boolean) {
 }
 
 export function useMarketOverview(market: MarketType, enabled = true) {
-  return useResource<HotspotResponse>(`/market/hotspots?market=${market}`, 15000, '市场暂不可用', enabled);
+  return useResource<HotspotResponse>(`/market/hotspots?market=${market}`, 20000, '市场暂不可用', enabled, { reuseFreshData: true });
 }
 
 export function useWatchlistQuotes(batch: string) {
@@ -272,7 +274,7 @@ export function useStockMemberships(ticker: string | null, enabled = true) {
 }
 
 export function useNewsFeed(enabled = true, market: NewsScope = 'CRYPTO') {
-  return useResource<NewsResponse>(`/news?market=${market === 'CRYPTO' ? market : 'CRYPTO'}&limit=200`, 60000, '资讯暂不可用', enabled);
+  return useResource<NewsResponse>(`/news?market=${market === 'CRYPTO' ? market : 'CRYPTO'}&limit=200`, 60000, '资讯暂不可用', enabled, { reuseFreshData: true });
 }
 
 export function useStockSearch(query: string, market: MarketType) {

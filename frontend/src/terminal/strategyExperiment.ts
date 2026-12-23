@@ -21,7 +21,21 @@ export function planExperiment(input: HistoryPoint[], config: StrategyConfig, sp
   } else {
     if (!parameters.some(p => p.key === spec.x) || spec.y && (!parameters.some(p => p.key === spec.y) || spec.y === spec.x) || !spec.xValues.length || spec.y && !spec.yValues.length || spec.xValues.length * (spec.y ? spec.yValues.length : 1) > 81) throw new Error('请选择有效参数，最多81组组合。');
     for (const x of spec.xValues) for (const y of spec.y ? spec.yValues : [null]) {
-      const c = { ...base, [spec.x]: x, ...(spec.y ? { [spec.y]: y } : {}) };
+      const c: StrategyConfig = { ...base, [spec.x]: x, ...(spec.y ? { [spec.y]: y } : {}) };
+      if (c.plan) {
+        const cap = c.positionPct ?? c.plan.maxPositionPct;
+        c.plan = {
+          ...c.plan,
+          maxPositionPct: cap,
+          addTargetPct: Math.min(c.plan.addTargetPct, cap),
+          pullbackTargetPct: Math.min(c.plan.pullbackTargetPct, cap),
+          maxOrderPct: Math.min(c.plan.maxOrderPct, cap),
+          initialMaxPct: Math.min(c.plan.initialMaxPct, cap),
+          initialPct: Math.min(c.plan.initialPct, cap),
+          initialMinPct: Math.min(c.plan.initialMinPct, cap),
+          stopLossPct: c.stopLossPct ?? c.plan.stopLossPct,
+        };
+      }
       candidates.push({ index: candidates.length, config: c, x, y });
     }
   }

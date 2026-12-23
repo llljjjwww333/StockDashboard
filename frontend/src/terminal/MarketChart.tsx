@@ -245,7 +245,18 @@ const SvgMarketChart = memo(function MarketChart({ data, ticker, period, interva
         ) : null}
 
         {intraday ? (period === '5d' ? layout.sessions.map(session => <text key={session.date} className="chart-axis-label" x={session.center} y={HEIGHT - 7} textAnchor="middle">{session.date.slice(5).replace('-', '/')}</text>) :
-          [0, .5, 1].map((ratio, i) => <text key={ratio} className="chart-axis-label" x={CHART_LEFT + innerWidth * ratio} y={HEIGHT - 7} textAnchor={i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}>{timeZone === 'Asia/Shanghai' ? ['09:30', '11:30/13:00', '15:00'][i] : ['09:30', '12:45', '16:00'][i]}</text>)) : axisIndexes.map((index, i) => (
+          [0, .5, 1].map((ratio, i) => {
+            const label = timeZone === 'UTC'
+              ? (() => {
+                  const idx = i === 0 ? 0 : i === 2 ? data.length - 1 : Math.floor((data.length - 1) / 2);
+                  const point = data[idx];
+                  if (!point) return '';
+                  const hhmm = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(point.timestamp));
+                  return i === 2 ? `${hhmm} UTC` : hhmm;
+                })()
+              : timeZone === 'Asia/Shanghai' ? ['09:30', '11:30/13:00', '15:00'][i] : ['09:30', '12:45', '16:00'][i];
+            return <text key={ratio} className="chart-axis-label" x={CHART_LEFT + innerWidth * ratio} y={HEIGHT - 7} textAnchor={i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}>{label}</text>;
+          })) : axisIndexes.map((index, i) => (
           <text key={data[index].timestamp} className="chart-axis-label" x={getX(index)} y={HEIGHT - 7} textAnchor={i === 0 ? 'start' : i === axisIndexes.length - 1 ? 'end' : 'middle'}>
             {dateAxisFormat.format(new Date(data[index].timestamp))}
           </text>
