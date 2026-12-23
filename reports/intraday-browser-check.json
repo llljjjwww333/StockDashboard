@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-11-01T13:27:45.991Z",
+  "live_results": [
+    {
+      "ticker": "600519",
+      "period": "1d",
+      "points": 242,
+      "sessions": 1,
+      "price_segments": 1
+    },
+    {
+      "ticker": "600519",
+      "period": "5d",
+      "points": 1210,
+      "sessions": 5,
+      "price_segments": 5
+    },
+    {
+      "ticker": "AAPL",
+      "period": "1d",
+      "points": 391,
+      "sessions": 1,
+      "price_segments": 1
+    },
+    {
+      "ticker": "AAPL",
+      "period": "5d",
+      "points": 1955,
+      "sessions": 5,
+      "price_segments": 5
+    }
+  ],
+  "layouts": [
+    {
+      "viewport": 375,
+      "page": 375
+    },
+    {
+      "viewport": 1024,
+      "page": 1024
+    },
+    {
+      "viewport": 1440,
+      "page": 1440
+    }
+  ],
+  "daily_candles_separate_from_intraday": true,
+  "bilingual_periods": true,
+  "javascript_errors": []
+}

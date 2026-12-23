@@ -1,0 +1,22 @@
+{
+  "controlled": true,
+  "buildDir": "E:\\Stock Dashboard\\frontend\\dist",
+  "report": [
+    {
+      "width": 1440,
+      "scenario": "same-version",
+      "appVisible": false,
+      "errors": [
+        "Failed to fetch dynamically imported module: http://127.0.0.1:5175/assets/ProfessionalChart-tk32vIEu.js"
+      ]
+    },
+    {
+      "width": 390,
+      "scenario": "same-version",
+      "appVisible": false,
+      "errors": [
+        "Failed to fetch dynamically imported module: http://127.0.0.1:5175/assets/ProfessionalChart-tk32vIEu.js"
+      ]
+    }
+  ]
+}

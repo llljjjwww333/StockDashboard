@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "errors": [],
+    "offlineRequests": 0,
+    "existingNewsRetained": true,
+    "searchResumed": true,
+    "streamOutageDistinct": true
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "offlineRequests": 0,
+    "existingNewsRetained": true,
+    "searchResumed": true,
+    "streamOutageDistinct": true
+  },
+  {
+    "width": 320,
+    "errors": [],
+    "offlineRequests": 0,
+    "existingNewsRetained": true,
+    "searchResumed": true,
+    "streamOutageDistinct": true
+  }
+]

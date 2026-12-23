@@ -1,0 +1,17 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "width": 1440,
+      "historyRequestsForOneRestore": 2,
+      "candles": 81,
+      "cameraRetained": true
+    },
+    {
+      "width": 390,
+      "historyRequestsForOneRestore": 2,
+      "candles": 81,
+      "cameraRetained": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "errors": [],
+    "flatIsNeutral": true,
+    "highLowRelativeToClose": true,
+    "zeroAmountDistinctFromMissing": true,
+    "invalidReferenceUncolored": true
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "flatIsNeutral": true,
+    "highLowRelativeToClose": true,
+    "zeroAmountDistinctFromMissing": true,
+    "invalidReferenceUncolored": true
+  },
+  {
+    "width": 320,
+    "errors": [],
+    "flatIsNeutral": true,
+    "highLowRelativeToClose": true,
+    "zeroAmountDistinctFromMissing": true,
+    "invalidReferenceUncolored": true
+  }
+]

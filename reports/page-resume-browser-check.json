@@ -1,0 +1,32 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "scenario": "pending-visibility-restore",
+      "callsBefore": 2,
+      "callsAfter": 3,
+      "socketsBefore": 2,
+      "socketsAfter": 3,
+      "candles": 81,
+      "cameraRetained": true
+    },
+    {
+      "scenario": "pending-phase-change-restore",
+      "callsBefore": 2,
+      "callsAfter": 3,
+      "socketsBefore": 2,
+      "socketsAfter": 3,
+      "candles": 81,
+      "cameraRetained": true
+    },
+    {
+      "scenario": "persisted-page-restore",
+      "callsBefore": 1,
+      "callsAfter": 2,
+      "socketsBefore": 2,
+      "socketsAfter": 3,
+      "candles": 81,
+      "cameraRetained": true
+    }
+  ]
+}

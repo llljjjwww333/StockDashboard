@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "stocks": 100,
+    "initialTagRequests": 6,
+    "totalTagRequests": 26,
+    "errors": [],
+    "offscreenRefreshPaused": true,
+    "refreshOnReveal": true,
+    "freshReturnReusesCache": true
+  },
+  {
+    "width": 390,
+    "stocks": 100,
+    "initialTagRequests": 2,
+    "totalTagRequests": 8,
+    "errors": [],
+    "offscreenRefreshPaused": true,
+    "refreshOnReveal": true,
+    "freshReturnReusesCache": true
+  },
+  {
+    "width": 320,
+    "stocks": 100,
+    "initialTagRequests": 2,
+    "totalTagRequests": 8,
+    "errors": [],
+    "offscreenRefreshPaused": true,
+    "refreshOnReveal": true,
+    "freshReturnReusesCache": true
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "width": 1440,
+    "errors": [],
+    "recovered": [
+      "quote",
+      "history",
+      "news",
+      "market",
+      "indices",
+      "trend",
+      "boards",
+      "members"
+    ],
+    "retainedCachedNews": true,
+    "manualRefreshBypassesFreshHistory": true,
+    "singleRequestWhileBusy": true
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "recovered": [
+      "quote",
+      "history",
+      "news",
+      "market",
+      "indices",
+      "trend",
+      "boards",
+      "members"
+    ],
+    "retainedCachedNews": true,
+    "manualRefreshBypassesFreshHistory": true,
+    "singleRequestWhileBusy": true
+  },
+  {
+    "width": 320,
+    "errors": [],
+    "recovered": [
+      "quote",
+      "history",
+      "news",
+      "market",
+      "indices",
+      "trend",
+      "boards",
+      "members"
+    ],
+    "retainedCachedNews": true,
+    "manualRefreshBypassesFreshHistory": true,
+    "singleRequestWhileBusy": true
+  }
+]

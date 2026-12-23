@@ -1,0 +1,20 @@
+[
+  {
+    "width": 1440,
+    "stocks": 100,
+    "initialTagRequests": 100,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "stocks": 100,
+    "initialTagRequests": 100,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "stocks": 100,
+    "initialTagRequests": 100,
+    "errors": []
+  }
+]

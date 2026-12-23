@@ -1,0 +1,44 @@
+[
+  {
+    "width": 1440,
+    "layout": {
+      "width": 678,
+      "scrollWidth": 678,
+      "articleScrolls": true,
+      "footerVisible": true
+    },
+    "errors": [],
+    "summaryBeforeExternal": true,
+    "sourcePopup": true,
+    "focusAndScrollRestored": true,
+    "searchHighlight": true
+  },
+  {
+    "width": 390,
+    "layout": {
+      "width": 350,
+      "scrollWidth": 350,
+      "articleScrolls": true,
+      "footerVisible": true
+    },
+    "errors": [],
+    "summaryBeforeExternal": true,
+    "sourcePopup": true,
+    "focusAndScrollRestored": true,
+    "searchHighlight": true
+  },
+  {
+    "width": 320,
+    "layout": {
+      "width": 280,
+      "scrollWidth": 280,
+      "articleScrolls": true,
+      "footerVisible": true
+    },
+    "errors": [],
+    "summaryBeforeExternal": true,
+    "sourcePopup": true,
+    "focusAndScrollRestored": true,
+    "searchHighlight": true
+  }
+]

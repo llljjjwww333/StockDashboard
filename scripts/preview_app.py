@@ -4,6 +4,7 @@ from contextlib import suppress
 from pathlib import Path
 import urllib.error
 import urllib.request
+import re
 
 from fastapi import FastAPI, Request, WebSocket
 from fastapi.responses import Response
@@ -28,7 +29,7 @@ async def fresh_frontend_html(request: Request, call_next):
 
 @app.get("/api/v1/{path:path}")
 async def market_get(path: str, request: Request):
-    if not (path.startswith("stocks/") or path.startswith("market/") or path == "news"):
+    if not (path.startswith("stocks/") or path.startswith("market/") or path == "news" or re.fullmatch(r'ai/jobs/[a-f0-9-]{36}', path)):
         return Response(status_code=404)
     query = request.url.query
     url = "http://127.0.0.1:8000/api/v1/" + path + ("?" + query if query else "")
@@ -71,15 +72,17 @@ async def quote_socket(client: WebSocket):
 
 
 @app.post("/api/v1/ai/{path:path}")
+@app.delete("/api/v1/ai/{path:path}")
 async def ai_post(path: str, request: Request):
-    if path not in {"analyze", "providers/test"}:
+    if path not in {"jobs", "analyze", "providers/test", "strategies/generate", "portfolios/review", "portfolios/design"} and not re.fullmatch(r'jobs/[a-f0-9-]{36}', path):
         return Response(status_code=404)
     body = await request.body()
-    if len(body) > 32768:
+    limit = 524288 if path in {"jobs", "analyze", "strategies/generate", "portfolios/review", "portfolios/design"} else 32768
+    if len(body) > limit:
         return Response(status_code=413)
     def forward():
         upstream = urllib.request.Request("http://127.0.0.1:8000/api/v1/ai/" + path,
-            data=body, headers={"Content-Type": "application/json"}, method="POST")
+            data=body, headers={"Content-Type": "application/json"}, method=request.method)
         try:
             with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(upstream, timeout=90) as result:
                 return Response(result.read(), status_code=result.status, media_type="application/json",

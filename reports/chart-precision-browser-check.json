@@ -1,0 +1,53 @@
+{
+  "controlled": true,
+  "results": [
+    {
+      "ticker": "510300",
+      "width": 1440,
+      "ma": "MA20 4.091",
+      "macd": "MACD(12,26,9)\nDIF -0.0005\nDEA -0.0002\n柱 -0.0007",
+      "atr": "ATR(14)\nATR 0.0029",
+      "rsi": "RSI(14)\nRSI 49.22",
+      "ai": "4.090",
+      "annotation": "支撑 4.090",
+      "detail": "支撑 · 4.090",
+      "canvas": [
+        "  MACD(12,26,9) -0.0008   DIF -0.0001   DEA 0.0003",
+        "  ATR(14)   ATR 0.0032",
+        "  RSI(14)   RSI 41.03"
+      ]
+    },
+    {
+      "ticker": "PENNY",
+      "width": 390,
+      "ma": "MA20 0.4091",
+      "macd": "MACD(12,26,9)\nDIF -0.00005\nDEA -0.00002\n柱 -0.00007",
+      "atr": "ATR(14)\nATR 0.00029",
+      "rsi": "RSI(14)\nRSI 49.22",
+      "ai": "0.4090",
+      "annotation": "支撑 0.4090",
+      "detail": "支撑 · 0.4090",
+      "canvas": [
+        "  MACD(12,26,9) -0.00008   DIF -0.00001   DEA 0.00003",
+        "  ATR(14)   ATR 0.00032",
+        "  RSI(14)   RSI 41.03"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "width": 1024,
+      "ma": "MA20 170.91",
+      "macd": "MACD(12,26,9)\nDIF -0.0054\nDEA -0.0018\n柱 -0.0072",
+      "atr": "ATR(14)\nATR 0.0287",
+      "rsi": "RSI(14)\nRSI 49.22",
+      "ai": "170.90",
+      "annotation": "支撑 170.90",
+      "detail": "支撑 · 170.90",
+      "canvas": [
+        "  MACD(12,26,9) -0.0078   DIF -0.0011   DEA 0.0029",
+        "  ATR(14)   ATR 0.0318",
+        "  RSI(14)   RSI 41.03"
+      ]
+    }
+  ]
+}

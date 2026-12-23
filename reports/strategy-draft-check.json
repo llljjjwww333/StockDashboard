@@ -1,0 +1,28 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "unsavedRulesSurviveReload": true,
+    "separateDraftsSurviveSwitch": true,
+    "newStrategySurvivesReload": true,
+    "savedLibraryUnchangedUntilSave": true,
+    "backtestUsesCurrentDraft": true,
+    "backtestCannotPickStrategy": true,
+    "duplicateParametersCollapsed": true,
+    "riskEditCannotReactivateOutdatedRules": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "unsavedRulesSurviveReload": true,
+    "separateDraftsSurviveSwitch": true,
+    "newStrategySurvivesReload": true,
+    "savedLibraryUnchangedUntilSave": true,
+    "backtestUsesCurrentDraft": true,
+    "backtestCannotPickStrategy": true,
+    "duplicateParametersCollapsed": true,
+    "riskEditCannotReactivateOutdatedRules": true,
+    "errors": []
+  }
+]

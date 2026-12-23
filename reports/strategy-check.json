@@ -1,0 +1,44 @@
+[
+  {
+    "width": 1440,
+    "results": true,
+    "configurationChange": true,
+    "validation": true,
+    "breakout": true,
+    "noOverflow": true,
+    "historyBack": true,
+    "english": true,
+    "emptyDisabled": true,
+    "offlineCached": true,
+    "excludesCurrentDay": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "results": true,
+    "configurationChange": true,
+    "validation": true,
+    "breakout": true,
+    "noOverflow": true,
+    "historyBack": true,
+    "english": true,
+    "emptyDisabled": true,
+    "offlineCached": true,
+    "excludesCurrentDay": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "results": true,
+    "configurationChange": true,
+    "validation": true,
+    "breakout": true,
+    "noOverflow": true,
+    "historyBack": true,
+    "english": true,
+    "emptyDisabled": true,
+    "offlineCached": true,
+    "excludesCurrentDay": true,
+    "errors": []
+  }
+]

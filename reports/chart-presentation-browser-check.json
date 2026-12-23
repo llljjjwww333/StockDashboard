@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-11-04T05:25:34.265Z",
+  "engine": "lightweight-charts",
+  "toolbar_merged": true,
+  "five_day_segments": 5,
+  "theme_and_language_switch": true,
+  "layouts": [
+    {
+      "viewport": 1920,
+      "page": 1920,
+      "width": 1084,
+      "height": 536,
+      "toolbarHeight": 62,
+      "toolsFit": true,
+      "canvasLayers": 11
+    },
+    {
+      "viewport": 1440,
+      "page": 1440,
+      "width": 844,
+      "height": 536,
+      "toolbarHeight": 62,
+      "toolsFit": true,
+      "canvasLayers": 11
+    },
+    {
+      "viewport": 1200,
+      "page": 1200,
+      "width": 604,
+      "height": 536,
+      "toolbarHeight": 62,
+      "toolsFit": true,
+      "canvasLayers": 11
+    },
+    {
+      "viewport": 1024,
+      "page": 1024,
+      "width": 718,
+      "height": 536,
+      "toolbarHeight": 62,
+      "toolsFit": true,
+      "canvasLayers": 11
+    },
+    {
+      "viewport": 375,
+      "page": 375,
+      "width": 333,
+      "height": 446,
+      "toolbarHeight": 117,
+      "toolsFit": true,
+      "canvasLayers": 11
+    }
+  ],
+  "javascript_errors": []
+}

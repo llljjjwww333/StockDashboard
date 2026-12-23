@@ -1,0 +1,97 @@
+{
+  "controlled": true,
+  "buildDir": "E:\\Stock Dashboard\\.local\\chart-module-review",
+  "checked_at": "2026-11-06T05:09:50.981Z",
+  "report": [
+    {
+      "width": 1440,
+      "scenario": "new-version",
+      "failureKind": "js",
+      "navigations": 2,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "scenario": "same-version",
+      "failureKind": "js",
+      "navigations": 2,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "scenario": "persistent-failure",
+      "failureKind": "js",
+      "navigations": 2,
+      "versionProbes": 2,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "scenario": "leave-during-probe",
+      "failureKind": "js",
+      "navigations": 1,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "scenario": "dialog-during-probe",
+      "failureKind": "js",
+      "navigations": 1,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "scenario": "new-version",
+      "failureKind": "js",
+      "navigations": 2,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "scenario": "same-version",
+      "failureKind": "js",
+      "navigations": 2,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "scenario": "persistent-failure",
+      "failureKind": "js",
+      "navigations": 2,
+      "versionProbes": 2,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "scenario": "leave-during-probe",
+      "failureKind": "js",
+      "navigations": 1,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "scenario": "dialog-during-probe",
+      "failureKind": "js",
+      "navigations": 1,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "base": "http://127.0.0.1:5176",
+    "engine": "chromium",
+    "width": 1366,
+    "height": 900,
+    "noAiProfileRequiredForExplicitGoal": true,
+    "exactGoalRetained": true,
+    "allParametersFilled": true,
+    "defaultsDisclosed": true,
+    "branchesEditable": true,
+    "reloadPreservesPlan": true,
+    "backtestStages": [
+      "initial",
+      "breakout",
+      "trim-ma",
+      "stop"
+    ],
+    "backtestNoRegeneration": true,
+    "deploymentSamePlan": true,
+    "simulationFirstFillShares": 300,
+    "newsMode": "keep",
+    "newsRiskPausesNewBuys": false,
+    "urgentExitSkipsAi": true,
+    "noRepeatedStageFill": true,
+    "errors": []
+  }
+]

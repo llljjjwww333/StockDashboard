@@ -1,0 +1,35 @@
+[
+  {
+    "width": 1440,
+    "size": {
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    "errors": [],
+    "visibleNavigation": true,
+    "localFilterPreservesSubscriptions": true,
+    "undoWhileFiltered": true
+  },
+  {
+    "width": 390,
+    "size": {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "errors": [],
+    "visibleNavigation": true,
+    "localFilterPreservesSubscriptions": true,
+    "undoWhileFiltered": true
+  },
+  {
+    "width": 320,
+    "size": {
+      "width": 320,
+      "scrollWidth": 320
+    },
+    "errors": [],
+    "visibleNavigation": true,
+    "localFilterPreservesSubscriptions": true,
+    "undoWhileFiltered": true
+  }
+]

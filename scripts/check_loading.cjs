@@ -11,6 +11,11 @@ const { readyCandles, candleCount } = require('./chart_assertions.cjs');
   let hold = false;
   try {
     const page = await browser.newPage({ viewport: { width: 1024, height: 1000 } });
+    await page.addInitScript(() => {
+      const schedule = window.setTimeout.bind(window);
+      // Keep the batched write pending so reload must exercise pagehide.
+      window.setTimeout = (callback, delay, ...args) => schedule(callback, delay === 300 ? 60000 : delay, ...args);
+    });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     const bar = (timestamp, close) => ({ timestamp, open: close - 1, high: close + 2, low: close - 2, close, volume: 1000 });
@@ -28,6 +33,8 @@ const { readyCandles, candleCount } = require('./chart_assertions.cjs');
     await page.locator('.market-chart[data-period="1d"]').waitFor();
     const first = Date.now();
     await page.getByRole('button', { name: 'K线', exact: true }).click();
+    const candleInterval = page.getByRole('combobox', { name: 'K线周期', exact: true });
+    await candleInterval.selectOption('1d');
     await page.locator(`${readyCandles}[data-period="1mo"]`).waitFor();
     const coldDailyMs = Date.now() - first;
     assert.equal(await candleCount(page), 1);
@@ -44,6 +51,8 @@ const { readyCandles, candleCount } = require('./chart_assertions.cjs');
     hold = true;
     const back = Date.now();
     await page.getByRole('button', { name: 'K线', exact: true }).click();
+    assert.equal(await candleInterval.inputValue(), '5m');
+    await candleInterval.selectOption('1d');
     await page.locator(`${readyCandles}[data-period="3mo"]`).waitFor({ timeout: 1500 });
     const cachedReturnMs = Date.now() - back;
     for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'K线', exact: true }).click();
@@ -53,6 +62,7 @@ const { readyCandles, candleCount } = require('./chart_assertions.cjs');
     await page.locator('.primary-nav').getByRole('button', { name: '研究台', exact: true }).click();
     await page.locator(`${readyCandles}[data-period="3mo"]`).waitFor({ timeout: 1500 });
     const reload = Date.now();
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('marketdesk:market-cache:v1')), null);
     await page.reload();
     await page.locator(`${readyCandles}[data-period="3mo"]`).waitFor({ timeout: 3000 });
     const restoredAfterReloadMs = Date.now() - reload;
@@ -66,7 +76,7 @@ const { readyCandles, candleCount } = require('./chart_assertions.cjs');
     assert.deepEqual(errors, []);
     const report = { checked_at: new Date().toISOString(), scope: 'Controlled delayed and held history responses',
       cold_daily_ms: coldDailyMs, cached_return_ms: cachedReturnMs, session_restore_ms: restoredAfterReloadMs,
-      rendered_while_network_held: true, single_bar_drawn: true, mode_kept_after_navigation: true,
+      rendered_while_network_held: true, pending_cache_flushed_on_reload: true, single_bar_drawn: true, mode_kept_after_navigation: true,
       repeated_candle_clicks_stay_candles: true, javascript_errors: errors };
     fs.writeFileSync('reports/loading-browser-check.json', JSON.stringify(report, null, 2) + '\n');
     console.log(JSON.stringify(report, null, 2));

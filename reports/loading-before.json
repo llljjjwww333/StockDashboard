@@ -1,0 +1,42 @@
+[
+  {
+    "ticker": "600519",
+    "period": "1d",
+    "seconds": 0.817,
+    "points": 121,
+    "source": "Tencent Finance",
+    "stale": false
+  },
+  {
+    "ticker": "600519",
+    "period": "1mo",
+    "seconds": 0.718,
+    "points": 18,
+    "source": "Tencent Finance",
+    "stale": false
+  },
+  {
+    "ticker": "920117",
+    "period": "1d",
+    "seconds": 0.253,
+    "points": 121,
+    "source": "Tencent Finance",
+    "stale": false
+  },
+  {
+    "ticker": "920117",
+    "period": "1mo",
+    "seconds": 0.304,
+    "points": 1,
+    "source": "Tencent Finance",
+    "stale": false
+  },
+  {
+    "ticker": "AAPL",
+    "period": "1d",
+    "seconds": 0.409,
+    "points": 391,
+    "source": "Tencent Finance",
+    "stale": false
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "width": 1440,
+      "height": 900,
+      "quoteUpdates": 20,
+      "wheelBackgroundDelta": 0,
+      "touchBackgroundDelta": 0,
+      "editorScroll": 0,
+      "selectionAndDraftPreserved": true,
+      "pendingTestDoesNotLeak": true,
+      "appearanceAndDraftPreserved": true,
+      "focusRestoredFromBothEntrances": true,
+      "escapeCloseAndBackdropClose": true
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "quoteUpdates": 20,
+      "wheelBackgroundDelta": 0,
+      "touchBackgroundDelta": 0,
+      "editorScroll": 204,
+      "selectionAndDraftPreserved": true,
+      "pendingTestDoesNotLeak": true,
+      "appearanceAndDraftPreserved": true,
+      "focusRestoredFromBothEntrances": true,
+      "escapeCloseAndBackdropClose": true
+    },
+    {
+      "width": 390,
+      "height": 540,
+      "quoteUpdates": 20,
+      "wheelBackgroundDelta": 0,
+      "touchBackgroundDelta": 0,
+      "editorScroll": 286,
+      "selectionAndDraftPreserved": true,
+      "pendingTestDoesNotLeak": true,
+      "appearanceAndDraftPreserved": true,
+      "focusRestoredFromBothEntrances": true,
+      "escapeCloseAndBackdropClose": true
+    }
+  ]
+}

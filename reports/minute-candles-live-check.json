@@ -1,0 +1,237 @@
+{
+  "checked_at": "2026-11-02T04:48:56Z",
+  "results": [
+    {
+      "ticker": "600519",
+      "period": "1d",
+      "interval": "1m",
+      "source": "Eastmoney",
+      "points": 120,
+      "price_type": "ohlc",
+      "seconds": 0.031,
+      "last_bar": {
+        "timestamp": "2026-11-02T11:30:00+08:00",
+        "open": 1434.64,
+        "high": 1436.0,
+        "low": 1433.62,
+        "close": 1435.97,
+        "volume": 19800,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "600519",
+      "period": "1d",
+      "interval": "5m",
+      "source": "Eastmoney",
+      "points": 24,
+      "price_type": "ohlc",
+      "seconds": 0.032,
+      "last_bar": {
+        "timestamp": "2026-11-02T11:30:00+08:00",
+        "open": 1436.19,
+        "high": 1437.62,
+        "low": 1433.59,
+        "close": 1435.97,
+        "volume": 107400,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "600519",
+      "period": "1d",
+      "interval": "15m",
+      "source": "Eastmoney",
+      "points": 8,
+      "price_type": "ohlc",
+      "seconds": 0.031,
+      "last_bar": {
+        "timestamp": "2026-11-02T11:30:00+08:00",
+        "open": 1435.7,
+        "high": 1437.62,
+        "low": 1433.59,
+        "close": 1435.97,
+        "volume": 300900,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "600519",
+      "period": "1d",
+      "interval": "30m",
+      "source": "Eastmoney",
+      "points": 4,
+      "price_type": "ohlc",
+      "seconds": 0.031,
+      "last_bar": {
+        "timestamp": "2026-11-02T11:30:00+08:00",
+        "open": 1433.18,
+        "high": 1437.77,
+        "low": 1433.18,
+        "close": 1435.97,
+        "volume": 521300,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "600519",
+      "period": "1d",
+      "interval": "1h",
+      "source": "Eastmoney",
+      "points": 2,
+      "price_type": "ohlc",
+      "seconds": 0.047,
+      "last_bar": {
+        "timestamp": "2026-11-02T11:30:00+08:00",
+        "open": 1431.47,
+        "high": 1437.77,
+        "low": 1424.8,
+        "close": 1435.97,
+        "volume": 973900,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "600519",
+      "period": "1mo",
+      "interval": "1d",
+      "source": "Tencent Finance",
+      "points": 18,
+      "price_type": "ohlc",
+      "seconds": 0.031,
+      "last_bar": {
+        "timestamp": "2026-11-02T00:00:00+08:00",
+        "open": 1410.0,
+        "high": 1443.55,
+        "low": 1395.02,
+        "close": 1435.97,
+        "volume": 5491600,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "600519",
+      "period": "5d",
+      "interval": "5m",
+      "source": "Eastmoney",
+      "points": 216,
+      "sessions": 5
+    },
+    {
+      "ticker": "AAPL",
+      "period": "1d",
+      "interval": "1m",
+      "source": "Yahoo Finance",
+      "points": 390,
+      "price_type": "ohlc",
+      "seconds": 0.032,
+      "last_bar": {
+        "timestamp": "2026-10-30T19:59:00+00:00",
+        "open": 344.67999267578125,
+        "high": 345.05999755859375,
+        "low": 344.5199890136719,
+        "close": 344.79998779296875,
+        "volume": 939788,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "1d",
+      "interval": "5m",
+      "source": "Yahoo Finance",
+      "points": 78,
+      "price_type": "ohlc",
+      "seconds": 0.078,
+      "last_bar": {
+        "timestamp": "2026-10-30T19:55:00+00:00",
+        "open": 344.6050109863281,
+        "high": 345.1099853515625,
+        "low": 344.1499938964844,
+        "close": 344.79998779296875,
+        "volume": 2400193,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "1d",
+      "interval": "15m",
+      "source": "Yahoo Finance",
+      "points": 26,
+      "price_type": "ohlc",
+      "seconds": 0.062,
+      "last_bar": {
+        "timestamp": "2026-10-30T19:45:00+00:00",
+        "open": 344.1600036621094,
+        "high": 346.0,
+        "low": 343.8299865722656,
+        "close": 344.79998779296875,
+        "volume": 5846745,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "1d",
+      "interval": "30m",
+      "source": "Yahoo Finance",
+      "points": 13,
+      "price_type": "ohlc",
+      "seconds": 0.063,
+      "last_bar": {
+        "timestamp": "2026-10-30T19:30:00+00:00",
+        "open": 343.5199890136719,
+        "high": 346.0,
+        "low": 343.1400146484375,
+        "close": 344.79998779296875,
+        "volume": 8563238,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "1d",
+      "interval": "1h",
+      "source": "Yahoo Finance",
+      "points": 7,
+      "price_type": "ohlc",
+      "seconds": 0.062,
+      "last_bar": {
+        "timestamp": "2026-10-30T19:30:00+00:00",
+        "open": 343.5199890136719,
+        "high": 346.0,
+        "low": 343.1400146484375,
+        "close": 344.79998779296875,
+        "volume": 8563238,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "1mo",
+      "interval": "1d",
+      "source": "Tencent Finance",
+      "points": 22,
+      "price_type": "ohlc",
+      "seconds": 0.078,
+      "last_bar": {
+        "timestamp": "2026-10-30T00:00:00-04:00",
+        "open": 346.72,
+        "high": 349.19,
+        "low": 334.35,
+        "close": 344.63,
+        "volume": 67841555,
+        "average_price": null
+      }
+    },
+    {
+      "ticker": "AAPL",
+      "period": "5d",
+      "interval": "5m",
+      "source": "Yahoo Finance",
+      "points": 390,
+      "sessions": 5
+    }
+  ]
+}

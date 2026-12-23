@@ -1,0 +1,22 @@
+{
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5175",
+  "report": [
+    {
+      "width": 1440,
+      "initialTagCalls": 12,
+      "afterThreeStockSwitches": 15,
+      "afterThreeRestores": 51,
+      "afterReload": 63,
+      "historyRefreshesDuringRestores": 3
+    },
+    {
+      "width": 390,
+      "initialTagCalls": 12,
+      "afterThreeStockSwitches": 15,
+      "afterThreeRestores": 51,
+      "afterReload": 63,
+      "historyRefreshesDuringRestores": 3
+    }
+  ]
+}

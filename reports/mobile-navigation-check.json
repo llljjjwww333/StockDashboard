@@ -1,0 +1,128 @@
+[
+  {
+    "width": 1440,
+    "layout": {
+      "nav": {
+        "x": 0,
+        "y": 64,
+        "width": 219,
+        "height": 147,
+        "top": 64,
+        "right": 219,
+        "bottom": 211,
+        "left": 0
+      },
+      "top": {
+        "x": 1372,
+        "y": 828,
+        "width": 48,
+        "height": 52,
+        "top": 828,
+        "right": 1420,
+        "bottom": 880,
+        "left": 1372
+      },
+      "last": {
+        "x": 249,
+        "y": 765,
+        "width": 1162,
+        "height": 94,
+        "top": 765,
+        "right": 1411,
+        "bottom": 859,
+        "left": 249
+      },
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    "errors": [],
+    "topFocus": true,
+    "modalHidden": true,
+    "readingRestored": true,
+    "focusModeHidden": true
+  },
+  {
+    "width": 390,
+    "layout": {
+      "nav": {
+        "x": 0,
+        "y": 842,
+        "width": 390,
+        "height": 58,
+        "top": 842,
+        "right": 390,
+        "bottom": 900,
+        "left": 0
+      },
+      "top": {
+        "x": 330,
+        "y": 772,
+        "width": 48,
+        "height": 52,
+        "top": 772,
+        "right": 378,
+        "bottom": 824,
+        "left": 330
+      },
+      "last": {
+        "x": 13,
+        "y": 698.15625,
+        "width": 364,
+        "height": 108.84375,
+        "top": 698.15625,
+        "right": 377,
+        "bottom": 807,
+        "left": 13
+      },
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "errors": [],
+    "topFocus": true,
+    "modalHidden": true,
+    "readingRestored": true,
+    "focusModeHidden": true
+  },
+  {
+    "width": 320,
+    "layout": {
+      "nav": {
+        "x": 0,
+        "y": 842,
+        "width": 320,
+        "height": 58,
+        "top": 842,
+        "right": 320,
+        "bottom": 900,
+        "left": 0
+      },
+      "top": {
+        "x": 260,
+        "y": 772,
+        "width": 48,
+        "height": 52,
+        "top": 772,
+        "right": 308,
+        "bottom": 824,
+        "left": 260
+      },
+      "last": {
+        "x": 13,
+        "y": 698.15625,
+        "width": 294,
+        "height": 108.84375,
+        "top": 698.15625,
+        "right": 307,
+        "bottom": 807,
+        "left": 13
+      },
+      "width": 320,
+      "scrollWidth": 320
+    },
+    "errors": [],
+    "topFocus": true,
+    "modalHidden": true,
+    "readingRestored": true,
+    "focusModeHidden": true
+  }
+]

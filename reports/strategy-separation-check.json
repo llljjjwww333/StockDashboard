@@ -1,0 +1,53 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "base": "http://127.0.0.1:5176",
+    "designOrigin": "http://127.0.0.1:8002",
+    "generationCalls": 1,
+    "explicitGenerationOnly": true,
+    "generatedRulesAutoSaved": true,
+    "detailsVisible": true,
+    "independentBacktest": true,
+    "repeatedRunsReuseRules": true,
+    "ruleEditsApplied": true,
+    "staleGoalBlocksRun": true,
+    "backtestStrategySwitch": true,
+    "historicalReplayMatches": true,
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "base": "http://127.0.0.1:5176",
+    "designOrigin": "http://127.0.0.1:8002",
+    "generationCalls": 1,
+    "explicitGenerationOnly": true,
+    "generatedRulesAutoSaved": true,
+    "detailsVisible": true,
+    "independentBacktest": true,
+    "repeatedRunsReuseRules": true,
+    "ruleEditsApplied": true,
+    "staleGoalBlocksRun": true,
+    "backtestStrategySwitch": true,
+    "historicalReplayMatches": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "base": "http://127.0.0.1:5176",
+    "designOrigin": "http://127.0.0.1:8002",
+    "generationCalls": 1,
+    "explicitGenerationOnly": true,
+    "generatedRulesAutoSaved": true,
+    "detailsVisible": true,
+    "independentBacktest": true,
+    "repeatedRunsReuseRules": true,
+    "ruleEditsApplied": true,
+    "staleGoalBlocksRun": true,
+    "backtestStrategySwitch": true,
+    "historicalReplayMatches": true,
+    "errors": []
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "scope": "Browser navigation and reload state; unit, build, controlled browser and public artifact checks",
+  "checks": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "frontend_unit_tests": { "passed": 95, "failed": 0, "skipped": 0 },
+    "new_navigation_tests": 7,
+    "tracked_change_whitespace_check": "passed",
+    "new_test_syntax_check": "passed"
+  },
+  "covered_core_scenarios": [
+    "Back and Forward across views and stocks; StrictMode replay; branching after Back",
+    "Chart range, candle interval, immersive mode and board filters stored on the current entry",
+    "Scroll restoration across immediate repeated traversals without flushing on every scroll",
+    "Same-event default-board pinning, member page and anchor on departure",
+    "Removed favorite identity restored as a preview without restoring the watchlist",
+    "Stock metadata whitelist and unrelated history state / query / hash preservation",
+    "Foreign or URL-mismatched entries adopted without removing the Forward path",
+    "New app instance after reload retains board selection, member page, scroll and the return history path"
+  ],
+  "published_preview_build": {
+    "directory": "frontend/dist",
+    "entry_asset": "/assets/index-C-UAjSWG.js",
+    "replaced_this_turn": true,
+    "public_reachability_checked_this_turn": true,
+    "html_status": 200,
+    "asset_status": 200,
+    "asset_matches_local_sha256": true,
+    "report": "reports/navigation-public-check.json"
+  },
+  "browser_validation": {
+    "status": "passed",
+    "engine": "Headless Microsoft Edge",
+    "preview_url": "http://127.0.0.1:5175",
+    "viewports": [1440, 1024, 390],
+    "controlled_market_data": true,
+    "physical_device_validation": false,
+    "report": "reports/navigation-browser-check.json"
+  }
+}

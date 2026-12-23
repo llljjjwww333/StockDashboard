@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "errors": [],
+    "candleRows": 6,
+    "intradayRows": 3,
+    "rawSharesAndPrecision": true,
+    "excludesWarmup": true,
+    "cachedDataExportable": true,
+    "emptyDisabled": true
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "candleRows": 6,
+    "intradayRows": 3,
+    "rawSharesAndPrecision": true,
+    "excludesWarmup": true,
+    "cachedDataExportable": true,
+    "emptyDisabled": true
+  },
+  {
+    "width": 320,
+    "errors": [],
+    "candleRows": 6,
+    "intradayRows": 3,
+    "rawSharesAndPrecision": true,
+    "excludesWarmup": true,
+    "cachedDataExportable": true,
+    "emptyDisabled": true
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-08T12:36:23.114Z",
+  "controlled": true,
+  "results": [
+    {
+      "width": 1440,
+      "overlayKeepsPaneSizes": true,
+      "unchangedSeriesReused": true,
+      "addedAndRemovedPanelsPreserveOtherSizes": true,
+      "cameraRetained": true,
+      "cursorRetained": true,
+      "selectionResetRetainsLayout": true
+    },
+    {
+      "width": 390,
+      "overlayKeepsPaneSizes": true,
+      "unchangedSeriesReused": true,
+      "addedAndRemovedPanelsPreserveOtherSizes": true,
+      "cameraRetained": true,
+      "cursorRetained": true,
+      "selectionResetRetainsLayout": true
+    }
+  ]
+}

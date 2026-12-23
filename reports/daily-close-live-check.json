@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-09T14:26:11.134Z",
+  "url": "https://groups-recycling-songs-reasoning.trycloudflare.com",
+  "ticker": "920117",
+  "source": "Eastmoney",
+  "fetchedAt": "2026-11-09T14:26:09.676550+00:00",
+  "sourceCached": false,
+  "latestSourceDay": "2026-11-09",
+  "latestBacktestDay": "2026-11-09",
+  "sourceBars": 77,
+  "usedBars": 77,
+  "postCloseDayIncluded": true,
+  "noPaidAiCall": true,
+  "errors": []
+}

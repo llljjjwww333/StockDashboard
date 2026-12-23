@@ -1,0 +1,34 @@
+[
+  {
+    "mode": "local-write",
+    "width": 1440,
+    "errors": [],
+    "validProfileRetained": true,
+    "usableInCurrentPage": true,
+    "warningClearsAfterSuccessfulSave": true
+  },
+  {
+    "mode": "session-write",
+    "width": 1440,
+    "errors": [],
+    "validProfileRetained": true,
+    "usableInCurrentPage": true,
+    "warningClearsAfterSuccessfulSave": true
+  },
+  {
+    "mode": "session-read",
+    "width": 1440,
+    "errors": [],
+    "validProfileRetained": true,
+    "usableInCurrentPage": true,
+    "warningClearsAfterSuccessfulSave": false
+  },
+  {
+    "mode": "local-write",
+    "width": 320,
+    "errors": [],
+    "validProfileRetained": true,
+    "usableInCurrentPage": true,
+    "warningClearsAfterSuccessfulSave": true
+  }
+]

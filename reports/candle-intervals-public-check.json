@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-11-04T16:41:28.525Z",
+  "us_one_minute_candles": 132,
+  "cn_five_minute_candles_five_sessions": 240,
+  "daily_selection": true,
+  "mode_switch_preserves_range": true,
+  "selection_survives_reload": true,
+  "focused_select_does_not_navigate": true,
+  "javascript_errors": []
+}

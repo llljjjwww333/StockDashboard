@@ -1,0 +1,15 @@
+{
+  "base": "https://groups-recycling-songs-reasoning.trycloudflare.com",
+  "realHistory": true,
+  "source": "Eastmoney",
+  "adjustment": "qfq",
+  "cached": false,
+  "bars": 78,
+  "testedBars": 15,
+  "filledTrades": 0,
+  "parametersMatchGoal": true,
+  "goalUnchanged": true,
+  "generationRequests": 1,
+  "backtestRegeneration": false,
+  "errors": []
+}

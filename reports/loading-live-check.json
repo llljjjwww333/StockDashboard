@@ -1,0 +1,103 @@
+{
+  "checked_at": "2026-11-02T04:35:27Z",
+  "api": [
+    {
+      "ticker": "600519",
+      "period": "1d",
+      "seconds": 0.352,
+      "wire_bytes": 3692,
+      "raw_bytes": 18449,
+      "encoding": "gzip",
+      "cache_control": null,
+      "points": 121,
+      "source": "Tencent Finance",
+      "stale": false
+    },
+    {
+      "ticker": "600519",
+      "period": "1mo",
+      "seconds": 0.2732,
+      "wire_bytes": 700,
+      "raw_bytes": 2719,
+      "encoding": "gzip",
+      "cache_control": null,
+      "points": 18,
+      "source": "Tencent Finance",
+      "stale": false
+    },
+    {
+      "ticker": "920117",
+      "period": "1d",
+      "seconds": 0.2499,
+      "wire_bytes": 1611,
+      "raw_bytes": 15751,
+      "encoding": "gzip",
+      "cache_control": null,
+      "points": 121,
+      "source": "Tencent Finance",
+      "stale": false
+    },
+    {
+      "ticker": "920117",
+      "period": "1mo",
+      "seconds": 0.1826,
+      "wire_bytes": 638,
+      "raw_bytes": 2579,
+      "encoding": "gzip",
+      "cache_control": null,
+      "points": 18,
+      "source": "Eastmoney",
+      "stale": false
+    },
+    {
+      "ticker": "AAPL",
+      "period": "1d",
+      "seconds": 0.5389,
+      "wire_bytes": 6929,
+      "raw_bytes": 52588,
+      "encoding": "gzip",
+      "cache_control": null,
+      "points": 391,
+      "source": "Tencent Finance",
+      "stale": false
+    }
+  ],
+  "expired_cache": {
+    "seconds": 0.0712,
+    "wire_bytes": 3691,
+    "raw_bytes": 18448,
+    "encoding": "gzip",
+    "cache_control": null,
+    "stale": true
+  },
+  "background_refresh": {
+    "seconds": 0.0359,
+    "wire_bytes": 3692,
+    "raw_bytes": 18449,
+    "encoding": "gzip",
+    "cache_control": null,
+    "stale": false,
+    "fetched_at_changed": true
+  },
+  "preview_html": {
+    "seconds": 0.0209,
+    "wire_bytes": 607,
+    "raw_bytes": 607,
+    "encoding": null,
+    "cache_control": "no-store"
+  },
+  "preview_asset": {
+    "seconds": 0.0236,
+    "wire_bytes": 86442,
+    "raw_bytes": 265246,
+    "encoding": "gzip",
+    "cache_control": "public, max-age=31536000, immutable"
+  },
+  "preview_history": {
+    "seconds": 0.0403,
+    "wire_bytes": 6928,
+    "raw_bytes": 52587,
+    "encoding": "gzip",
+    "cache_control": "no-store"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "ticker": "600519",
+      "width": 1440,
+      "immediateCandleAndVolume": true,
+      "extraHistoryRequestsForQuotes": 0,
+      "historicalViewPreserved": true,
+      "cachedHistoryAndQuoteOutageDoNotRewind": true,
+      "bothChartTypes": true,
+      "analysisUsesDisplayedValues": true
+    },
+    {
+      "ticker": "510300",
+      "width": 390,
+      "immediateCandleAndVolume": true,
+      "extraHistoryRequestsForQuotes": 0,
+      "historicalViewPreserved": true,
+      "cachedHistoryAndQuoteOutageDoNotRewind": true,
+      "bothChartTypes": true,
+      "analysisUsesDisplayedValues": true
+    },
+    {
+      "ticker": "AAPL",
+      "width": 1024,
+      "immediateCandleAndVolume": true,
+      "extraHistoryRequestsForQuotes": 0,
+      "historicalViewPreserved": true,
+      "cachedHistoryAndQuoteOutageDoNotRewind": true,
+      "bothChartTypes": true,
+      "analysisUsesDisplayedValues": true
+    }
+  ]
+}

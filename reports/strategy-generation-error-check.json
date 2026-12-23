@@ -1,0 +1,36 @@
+[
+  {
+    "engine": "chromium",
+    "base": "http://127.0.0.1:5176",
+    "retainedLegacyStrategy": true,
+    "invalidComparisonBlocked": true,
+    "htmlGatewayErrorExplained": true,
+    "failedGenerationNotApplied": true,
+    "incompatibleAiResponseRejected": true,
+    "valid20DayPeriodsPreserved": true,
+    "ratioNumericThresholdApplied": true,
+    "stopLossApplied": true,
+    "backtestDoesNotGenerate": true,
+    "exactMultistageGoalPreserved": true,
+    "unsupportedRequirementsShown": true,
+    "unsupportedGoalDoesNotCallAi": true,
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "base": "http://127.0.0.1:5176",
+    "retainedLegacyStrategy": true,
+    "invalidComparisonBlocked": true,
+    "htmlGatewayErrorExplained": true,
+    "failedGenerationNotApplied": true,
+    "incompatibleAiResponseRejected": true,
+    "valid20DayPeriodsPreserved": true,
+    "ratioNumericThresholdApplied": true,
+    "stopLossApplied": true,
+    "backtestDoesNotGenerate": true,
+    "exactMultistageGoalPreserved": true,
+    "unsupportedRequirementsShown": true,
+    "unsupportedGoalDoesNotCallAi": true,
+    "errors": []
+  }
+]

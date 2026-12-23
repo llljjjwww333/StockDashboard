@@ -1,0 +1,104 @@
+{
+  "checked_at": "2026-11-06T14:32:01.065261+00:00",
+  "results": [
+    {
+      "ticker": "600519",
+      "quote_volume": 4284800,
+      "amount": 6199530000.0,
+      "price": 1453.0,
+      "as_of": "2026-11-06T16:14:58+08:00",
+      "quote_source": "Tencent Finance",
+      "minute_volume": 4284800,
+      "bars": 242,
+      "history_source": "Tencent Finance",
+      "first": [
+        {
+          "timestamp": "2026-11-06T09:30:00+08:00",
+          "open": 1450.0,
+          "high": 1450.0,
+          "low": 1450.0,
+          "close": 1450.0,
+          "volume": 156100,
+          "average_price": 1450.0
+        }
+      ],
+      "last": [
+        {
+          "timestamp": "2026-11-06T15:00:00+08:00",
+          "open": 1453.0,
+          "high": 1453.0,
+          "low": 1453.0,
+          "close": 1453.0,
+          "volume": 282600,
+          "average_price": 1446.8747202879947
+        }
+      ]
+    },
+    {
+      "ticker": "510300",
+      "quote_volume": 1262937000,
+      "amount": 5211670000.0,
+      "price": 4.124,
+      "as_of": "2026-11-06T16:14:52+08:00",
+      "quote_source": "Tencent Finance",
+      "minute_volume": 1262937000,
+      "bars": 242,
+      "history_source": "Tencent Finance",
+      "first": [
+        {
+          "timestamp": "2026-11-06T09:30:00+08:00",
+          "open": 4.113,
+          "high": 4.113,
+          "low": 4.113,
+          "close": 4.113,
+          "volume": 26009900,
+          "average_price": 4.11300001153407
+        }
+      ],
+      "last": [
+        {
+          "timestamp": "2026-11-06T15:00:00+08:00",
+          "open": 4.124,
+          "high": 4.124,
+          "low": 4.124,
+          "close": 4.124,
+          "volume": 17876300,
+          "average_price": 4.126629041614903
+        }
+      ]
+    },
+    {
+      "ticker": "SH000001",
+      "quote_volume": 47704256100,
+      "amount": 772634570000.0,
+      "price": 3649.18,
+      "as_of": "2026-11-06T16:14:01+08:00",
+      "quote_source": "Tencent Finance",
+      "minute_volume": 47704256100,
+      "bars": 242,
+      "history_source": "Tencent Finance",
+      "first": [
+        {
+          "timestamp": "2026-11-06T09:30:00+08:00",
+          "open": 3612.15,
+          "high": 3612.15,
+          "low": 3612.15,
+          "close": 3612.15,
+          "volume": 900873700,
+          "average_price": null
+        }
+      ],
+      "last": [
+        {
+          "timestamp": "2026-11-06T15:00:00+08:00",
+          "open": 3649.18,
+          "high": 3649.18,
+          "low": 3649.18,
+          "close": 3649.18,
+          "volume": 630027000,
+          "average_price": null
+        }
+      ]
+    }
+  ]
+}

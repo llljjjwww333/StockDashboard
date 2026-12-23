@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-11-04T11:46:55.737Z",
+  "responsive_sizes": [
+    {
+      "view": "overview",
+      "viewport": 375,
+      "document": 375
+    },
+    {
+      "view": "markets",
+      "viewport": 375,
+      "document": 375
+    },
+    {
+      "view": "index preview",
+      "viewport": 375,
+      "document": 375
+    },
+    {
+      "view": "news",
+      "viewport": 375,
+      "document": 375
+    },
+    {
+      "view": "overview",
+      "viewport": 768,
+      "document": 768
+    },
+    {
+      "view": "markets",
+      "viewport": 768,
+      "document": 768
+    },
+    {
+      "view": "index preview",
+      "viewport": 768,
+      "document": 768
+    },
+    {
+      "view": "news",
+      "viewport": 768,
+      "document": 768
+    },
+    {
+      "view": "overview",
+      "viewport": 1280,
+      "document": 1280
+    },
+    {
+      "view": "markets",
+      "viewport": 1280,
+      "document": 1280
+    },
+    {
+      "view": "index preview",
+      "viewport": 1280,
+      "document": 1280
+    },
+    {
+      "view": "news",
+      "viewport": 1280,
+      "document": 1280
+    }
+  ],
+  "javascript_errors": [],
+  "candles_and_ma20": true,
+  "search_us_and_etf": true,
+  "watchlist_reload_persistence": true,
+  "news_filter": true,
+  "no_link_news_dialog_fixture": true,
+  "live_snapshot_race_fixture": true
+}

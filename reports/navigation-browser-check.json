@@ -1,0 +1,45 @@
+{
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5175",
+  "report": [
+    {
+      "width": 1440,
+      "stockBackForward": true,
+      "independentChartRanges": true,
+      "dialogsCloseOnBack": true,
+      "removedFavoriteAsPreview": true,
+      "newsScrollRestored": true,
+      "newsReloadScrollRestored": true,
+      "boardAndMemberPagesRestored": true,
+      "memberFocusAndOffsetRestored": true,
+      "returnButtonTraversesHistory": true,
+      "reloadRetainsMarketState": true
+    },
+    {
+      "width": 1024,
+      "stockBackForward": true,
+      "independentChartRanges": true,
+      "dialogsCloseOnBack": true,
+      "removedFavoriteAsPreview": true,
+      "newsScrollRestored": true,
+      "newsReloadScrollRestored": true,
+      "boardAndMemberPagesRestored": true,
+      "memberFocusAndOffsetRestored": true,
+      "returnButtonTraversesHistory": true,
+      "reloadRetainsMarketState": true
+    },
+    {
+      "width": 390,
+      "stockBackForward": true,
+      "independentChartRanges": true,
+      "dialogsCloseOnBack": true,
+      "removedFavoriteAsPreview": true,
+      "newsScrollRestored": true,
+      "newsReloadScrollRestored": true,
+      "boardAndMemberPagesRestored": true,
+      "memberFocusAndOffsetRestored": true,
+      "returnButtonTraversesHistory": true,
+      "reloadRetainsMarketState": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-06T06:25:55.322202+00:00",
+  "source": "Eastmoney",
+  "industry": "白酒Ⅱ",
+  "board_count": 31,
+  "source_updated_at": "2026-11-06T06:25:55.255671+00:00",
+  "source_age_seconds": 0.067,
+  "first_read_seconds": 3.885,
+  "cached_read_seconds": 0.022,
+  "timestamp_preserved_on_cached_read": true,
+  "stale": false
+}

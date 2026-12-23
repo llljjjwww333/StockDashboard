@@ -42,9 +42,15 @@ const fs = require('node:fs');
     assert.equal(await page.getByRole('tab', { name: 'Appearance', exact: true }).getAttribute('aria-selected'), 'true');
     await page.getByRole('tab', { name: 'Appearance', exact: true }).press('ArrowDown');
     assert.equal(await page.getByRole('tab', { name: 'Language', exact: true }).getAttribute('aria-selected'), 'true');
+    await page.getByRole('tab', { name: 'Language', exact: true }).press('ArrowDown');
+    assert.equal(await page.getByRole('tab', { name: 'Watchlist backup', exact: true }).getAttribute('aria-selected'), 'true');
+    await page.getByRole('tab', { name: 'Watchlist backup', exact: true }).press('ArrowDown');
+    assert.equal(await page.getByRole('tab', { name: 'Help', exact: true }).getAttribute('aria-selected'), 'true');
+    await page.getByRole('tab', { name: 'Help', exact: true }).press('ArrowDown');
+    assert.equal(await page.getByRole('tab', { name: 'AI settings', exact: true }).getAttribute('aria-selected'), 'true');
     for (const width of [1440, 1024, 375]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const label of ['AI settings', 'Appearance', 'Language']) {
+      for (const label of ['AI settings', 'Appearance', 'Language', 'Watchlist backup', 'Help']) {
         await page.getByRole('tab', { name: label, exact: true }).click();
         const result = await page.evaluate(() => {
           const dialog = document.querySelector('.settings-dialog');
@@ -65,6 +71,7 @@ const fs = require('node:fs');
         await page.screenshot({ path: `.local/settings-sections-${width}-${label.replace(' ', '-')}.png` });
       }
     }
+    await page.getByRole('tab', { name: 'Language', exact: true }).click();
     await page.getByRole('button', { name: '中文', exact: true }).click();
     await page.getByRole('tab', { name: 'AI 配置', exact: true }).click();
     assert.equal(await page.getByLabel('接口名称').inputValue(), 'Unsaved draft');
@@ -81,7 +88,7 @@ const fs = require('node:fs');
     await page.getByRole('button', { name: '设置', exact: true }).click();
     assert.equal(await page.getByRole('tab', { name: 'AI 配置', exact: true }).getAttribute('aria-selected'), 'true');
     assert.deepEqual(errors, []);
-    const report = { checked_at: new Date().toISOString(), left_navigation_sections: ['AI settings', 'Appearance', 'Language'],
+    const report = { checked_at: new Date().toISOString(), left_navigation_sections: ['AI settings', 'Appearance', 'Language', 'Watchlist backup', 'Help'],
       list_before_editor: true, save_returns_to_list: true, edit_and_delete: true, cancel_does_not_save: true,
       unsaved_draft_retained: true, keyboard_navigation: true, layouts, javascript_errors: errors };
     fs.writeFileSync('reports/settings-sections-browser-check.json', JSON.stringify(report, null, 2) + '\n');

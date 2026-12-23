@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-11-01T12:55:03.575Z",
+  "immediate_switch": true,
+  "saved_across_reload": true,
+  "synchronized_tabs": true,
+  "chart_readout_localized": true,
+  "indicators": 15,
+  "analysis_request_languages": [
+    "en",
+    "zh"
+  ],
+  "controlled_model_output_languages": [
+    "en",
+    "zh"
+  ],
+  "layouts": [
+    {
+      "view": "Workspace",
+      "viewport": 375,
+      "page": 375
+    },
+    {
+      "view": "Markets",
+      "viewport": 375,
+      "page": 375
+    },
+    {
+      "view": "News",
+      "viewport": 375,
+      "page": 375
+    },
+    {
+      "view": "Workspace",
+      "viewport": 1024,
+      "page": 1024
+    },
+    {
+      "view": "Markets",
+      "viewport": 1024,
+      "page": 1024
+    },
+    {
+      "view": "News",
+      "viewport": 1024,
+      "page": 1024
+    },
+    {
+      "view": "Workspace",
+      "viewport": 1440,
+      "page": 1440
+    },
+    {
+      "view": "Markets",
+      "viewport": 1440,
+      "page": 1440
+    },
+    {
+      "view": "News",
+      "viewport": 1440,
+      "page": 1440
+    }
+  ],
+  "javascript_errors": []
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "endpoint": "quote",
+    "status": 200,
+    "seconds": 1.319,
+    "source": "Tencent Finance",
+    "stale": false,
+    "as_of": "2026-11-06T14:28:00+08:00",
+    "ticker": "SH000001"
+  },
+  {
+    "endpoint": "history",
+    "status": 200,
+    "seconds": 1.356,
+    "source": "Eastmoney",
+    "stale": false,
+    "price_type": "ohlc",
+    "bars": 209,
+    "last_timestamp": "2026-11-06T14:29:00+08:00"
+  },
+  {
+    "endpoint": "indices",
+    "status": 200,
+    "seconds": 2.03,
+    "source": null,
+    "stale": false,
+    "rows": 9
+  }
+]

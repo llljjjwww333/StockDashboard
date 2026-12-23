@@ -1,0 +1,22 @@
+{
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5175",
+  "report": [
+    {
+      "width": 390,
+      "afterStockSwitch": "normal",
+      "afterIntervalSwitch": "normal",
+      "singleRangeControlsHeight": 86,
+      "rangeButtons": 1,
+      "rangeLabel": "1日"
+    },
+    {
+      "width": 1440,
+      "afterStockSwitch": "normal",
+      "afterIntervalSwitch": "normal",
+      "singleRangeControlsHeight": 36,
+      "rangeButtons": 1,
+      "rangeLabel": "1日"
+    }
+  ]
+}

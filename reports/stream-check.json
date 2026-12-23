@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-11-01T07:32:07.778428+00:00",
+  "clients": 2,
+  "duration_seconds": 36,
+  "messages": [
+    8,
+    8
+  ],
+  "shared_fetch_timestamps": [
+    "2026-11-01T07:31:32.294608+00:00",
+    "2026-11-01T07:32:02.300932+00:00"
+  ],
+  "same_source_snapshots": true,
+  "scope": "Weekend shared delivery, not exchange tick latency"
+}

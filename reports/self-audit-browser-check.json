@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-11-04T03:38:31.206Z",
+  "scope": "Controlled browser regression",
+  "candle_preferences_survive_reload": true,
+  "focus_shortcuts_do_not_navigate": true,
+  "old_analysis_not_restored": true,
+  "quote_updates": 5,
+  "chart_date_formats_during_quote_updates": 0,
+  "requests_during_65s_hidden": 0,
+  "history_quote_requests_during_65s_news": 0,
+  "resume_on_visible": true,
+  "cached_history_survives_outage_without_banner": true,
+  "news_filter_and_dialog": true,
+  "layouts": [
+    {
+      "view": "研究台",
+      "viewport": 375,
+      "content": 375
+    },
+    {
+      "view": "市场",
+      "viewport": 375,
+      "content": 375
+    },
+    {
+      "view": "情报",
+      "viewport": 375,
+      "content": 375
+    },
+    {
+      "view": "研究台",
+      "viewport": 768,
+      "content": 768
+    },
+    {
+      "view": "市场",
+      "viewport": 768,
+      "content": 768
+    },
+    {
+      "view": "情报",
+      "viewport": 768,
+      "content": 768
+    },
+    {
+      "view": "研究台",
+      "viewport": 1024,
+      "content": 1024
+    },
+    {
+      "view": "市场",
+      "viewport": 1024,
+      "content": 1024
+    },
+    {
+      "view": "情报",
+      "viewport": 1024,
+      "content": 1024
+    },
+    {
+      "view": "研究台",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "view": "市场",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "view": "情报",
+      "viewport": 1440,
+      "content": 1440
+    }
+  ],
+  "javascript_errors": []
+}

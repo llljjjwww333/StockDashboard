@@ -1,0 +1,14 @@
+{
+  "frontend": "https://stock-dashboard-web-rf7v.onrender.com",
+  "api": "https://stock-dashboard-api-trec.onrender.com",
+  "health": {
+    "status": "healthy",
+    "market": "CRYPTO",
+    "commit": "76292f92d641"
+  },
+  "entry": "/assets/index-Fa3AbLAn.js",
+  "frontendDeployment": "success",
+  "backendDeployment": "success",
+  "fixedPublicOrigin": true,
+  "profileRetentionVerified": true
+}

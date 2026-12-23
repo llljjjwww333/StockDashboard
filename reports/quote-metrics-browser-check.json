@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-01T13:01:41.028Z",
+  "metric_count": 12,
+  "live_cn": {
+    "ticker": "600519",
+    "source": "Tencent Finance",
+    "as_of": "2026-10-30T16:14:55+08:00",
+    "volume_ratio": 1.36,
+    "pe_ratio": 21.18,
+    "pb_ratio": 6.42,
+    "market_cap": 1740176000000
+  },
+  "live_us": {
+    "ticker": "AAPL",
+    "source": "Tencent Finance",
+    "as_of": "2026-10-30T16:00:02-04:00",
+    "volume_ratio": null,
+    "pe_ratio": 39.52,
+    "pb_ratio": null,
+    "market_cap": 5029592253000
+  },
+  "no_cross_market_value_leak": true,
+  "bilingual_labels": true,
+  "layouts": [
+    {
+      "viewport": 375,
+      "page": 375
+    },
+    {
+      "viewport": 1024,
+      "page": 1024
+    },
+    {
+      "viewport": 1440,
+      "page": 1440
+    }
+  ],
+  "javascript_errors": []
+}

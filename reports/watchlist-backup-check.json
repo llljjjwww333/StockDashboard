@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1440,
+    "bounds": {
+      "width": 622,
+      "scrollWidth": 622
+    },
+    "errors": [],
+    "roundtrip": true,
+    "previewAndCancel": true,
+    "invalidFileAtomic": true,
+    "persisted": true
+  },
+  {
+    "width": 390,
+    "bounds": {
+      "width": 232,
+      "scrollWidth": 232
+    },
+    "errors": [],
+    "roundtrip": true,
+    "previewAndCancel": true,
+    "invalidFileAtomic": true,
+    "persisted": true
+  },
+  {
+    "width": 320,
+    "bounds": {
+      "width": 162,
+      "scrollWidth": 162
+    },
+    "errors": [],
+    "roundtrip": true,
+    "previewAndCancel": true,
+    "invalidFileAtomic": true,
+    "persisted": true
+  }
+]

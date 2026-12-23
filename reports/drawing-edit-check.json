@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-11-06T14:08:34.650Z",
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5173",
+  "results": [
+    {
+      "width": 1440,
+      "rawPriceAcrossAllScales": true,
+      "individualEditAndDelete": true,
+      "undoRedo": true,
+      "invalidPricesIgnored": true,
+      "textEditingIsolated": true,
+      "cameraRetained": true,
+      "fullscreenEscapeOrder": true,
+      "staleExternalSelectionClosed": true,
+      "englishLabels": true
+    },
+    {
+      "width": 768,
+      "rawPriceAcrossAllScales": true,
+      "individualEditAndDelete": true,
+      "undoRedo": true,
+      "invalidPricesIgnored": true,
+      "textEditingIsolated": true,
+      "cameraRetained": true,
+      "fullscreenEscapeOrder": true,
+      "staleExternalSelectionClosed": true,
+      "englishLabels": true
+    },
+    {
+      "width": 390,
+      "rawPriceAcrossAllScales": true,
+      "individualEditAndDelete": true,
+      "undoRedo": true,
+      "invalidPricesIgnored": true,
+      "textEditingIsolated": true,
+      "cameraRetained": true,
+      "fullscreenEscapeOrder": true,
+      "staleExternalSelectionClosed": true,
+      "englishLabels": true
+    },
+    {
+      "width": 320,
+      "rawPriceAcrossAllScales": true,
+      "individualEditAndDelete": true,
+      "undoRedo": true,
+      "invalidPricesIgnored": true,
+      "textEditingIsolated": true,
+      "cameraRetained": true,
+      "fullscreenEscapeOrder": true,
+      "staleExternalSelectionClosed": true,
+      "englishLabels": true
+    }
+  ]
+}

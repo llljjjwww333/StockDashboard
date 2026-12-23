@@ -1,0 +1,11 @@
+{
+  "public": "https://groups-recycling-songs-reasoning.trycloudflare.com",
+  "backendHealth": 200,
+  "buildMatches": true,
+  "entry": "/assets/index-CM_zfkc3.js",
+  "source": "goal_compiler",
+  "exactGoalRetained": true,
+  "planFieldsChecked": true,
+  "riskExitAll": true,
+  "wrongTickerRejected": true
+}

@@ -1,0 +1,19 @@
+{
+  "base": "https://groups-recycling-songs-reasoning.trycloudflare.com",
+  "liveHistory": true,
+  "histories": [
+    {
+      "url": "https://groups-recycling-songs-reasoning.trycloudflare.com/api/v1/stocks/920117/history?period=1y&interval=1d",
+      "status": 200
+    }
+  ],
+  "aiCalls": 0,
+  "source": "Eastmoney",
+  "adjustment": "qfq",
+  "cached": false,
+  "dailyBars": 77,
+  "testedBars": 49,
+  "strategyId": "live-backtest",
+  "rulesReused": true,
+  "errors": []
+}

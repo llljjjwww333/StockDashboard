@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-01T07:36:12.764Z",
+  "first_quote_ms": 483,
+  "update_tickers": [
+    "AAPL",
+    "600519",
+    "NVDA",
+    "TSLA",
+    "300059"
+  ],
+  "javascript_errors": [],
+  "api_failures": [],
+  "outage_placeholder_verified": true
+}

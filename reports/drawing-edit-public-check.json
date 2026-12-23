@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-06T07:38:33.939285+00:00",
+  "url": "https://barnes-distribute-organized-nil.trycloudflare.com",
+  "html_status": 200,
+  "asset": "/assets/index-BuxsIeMI.js",
+  "asset_status": 200,
+  "sha256": "a51d4c298088fd1886f43a67cac12552b1990a299473633eec10da34c8872e63",
+  "matches_local_build": true,
+  "chart_resources": [
+    {
+      "asset": "ProfessionalChart-D2SbEFtP.css",
+      "status": 200,
+      "matches_local_build": true
+    },
+    {
+      "asset": "ProfessionalChart-DbzUjN5z.js",
+      "status": 200,
+      "matches_local_build": true
+    }
+  ]
+}

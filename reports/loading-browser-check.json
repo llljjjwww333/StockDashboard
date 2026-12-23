@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-04T16:41:54.318Z",
+  "scope": "Controlled delayed and held history responses",
+  "cold_daily_ms": 1426,
+  "cached_return_ms": 124,
+  "session_restore_ms": 535,
+  "rendered_while_network_held": true,
+  "pending_cache_flushed_on_reload": true,
+  "single_bar_drawn": true,
+  "mode_kept_after_navigation": true,
+  "repeated_candle_clicks_stay_candles": true,
+  "javascript_errors": []
+}

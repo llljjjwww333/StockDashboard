@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-01T07:34:04.114725+00:00",
+  "snapshots": [
+    {
+      "market": "CN",
+      "summary": {
+        "market": "CN",
+        "mode": "full_market",
+        "breadth_ratio": 15.99,
+        "proxy_count": 7,
+        "vix": null,
+        "vix_change": null,
+        "activity_ratio": 15.99,
+        "universe_count": 5577
+      },
+      "breadth": {
+        "advancers": 892,
+        "decliners": 4602,
+        "flat": 83,
+        "total": 5577
+      },
+      "updated_at": "2026-11-01T07:31:39.712948+00:00",
+      "source": "Tencent Finance",
+      "stale": true,
+      "refreshing": true
+    },
+    {
+      "market": "US",
+      "summary": {
+        "market": "US",
+        "mode": "us_market_overview",
+        "breadth_ratio": 54.55,
+        "proxy_count": 11,
+        "vix": null,
+        "vix_change": null
+      },
+      "breadth": {
+        "advancers": 6,
+        "decliners": 5,
+        "flat": 0,
+        "total": 11
+      },
+      "updated_at": "2026-11-01T07:31:35.782838+00:00",
+      "source": "Tencent Finance / Yahoo Finance",
+      "stale": true,
+      "refreshing": true
+    }
+  ]
+}

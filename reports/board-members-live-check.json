@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-05T13:23:24.398010+00:00",
+  "results": [
+    {
+      "url": "http://127.0.0.1:8000/api/v1/market/cn/boards/BK0596/members?page=325&sort=amount",
+      "status": 200,
+      "page": 325,
+      "total": 3890,
+      "rows": 2,
+      "stale": false,
+      "prices": [
+        null,
+        null
+      ],
+      "changes": [
+        null,
+        null
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5175/api/v1/market/cn/boards/BK0596/members?page=325&sort=amount",
+      "status": 200,
+      "page": 325,
+      "total": 3890,
+      "rows": 2,
+      "stale": false,
+      "prices": [
+        null,
+        null
+      ],
+      "changes": [
+        null,
+        null
+      ]
+    },
+    {
+      "url": "https://barnes-distribute-organized-nil.trycloudflare.com/api/v1/market/cn/boards/BK0596/members?page=325&sort=amount",
+      "status": 200,
+      "page": 325,
+      "total": 3890,
+      "rows": 2,
+      "stale": false,
+      "prices": [
+        null,
+        null
+      ],
+      "changes": [
+        null,
+        null
+      ]
+    }
+  ]
+}

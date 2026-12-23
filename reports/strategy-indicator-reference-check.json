@@ -1,0 +1,110 @@
+{
+  "reference": "Backtrader 1.9.78.123",
+  "checks": [
+    {
+      "indicator": "sma",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 1.1368683772161603e-13,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "ema",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 4.263256414560601e-14,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "rsi",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 4.263256414560601e-14,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "atr",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 2.6645352591003757e-15,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "cci",
+      "reference": "pandas rolling-window mean absolute deviation",
+      "points": 300,
+      "maxAbsoluteError": 4.320099833421409e-12,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "adx",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 4.263256414560601e-14,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "plus",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 4.263256414560601e-14,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "minus",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 4.973799150320701e-14,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "macd",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 7.105427357601002e-14,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "signal",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 5.639932965095795e-14,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "bollUpper",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 2.1032064978498966e-12,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "bollLower",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 2.2168933355715126e-12,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    },
+    {
+      "indicator": "williams",
+      "reference": "Backtrader 1.9.78.123",
+      "points": 300,
+      "maxAbsoluteError": 1.4210854715202004e-14,
+      "mismatchCount": 0,
+      "firstMismatches": []
+    }
+  ],
+  "passed": true
+}

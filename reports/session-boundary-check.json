@@ -1,0 +1,68 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "market": "CN",
+    "unfinishedDayExcluded": true,
+    "preCloseCacheExcludedAfterClose": true,
+    "postCloseHistoryIncludesToday": true,
+    "futureRowsExcluded": true,
+    "signalsTradeOnFollowingBar": true,
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "market": "US",
+    "unfinishedDayExcluded": true,
+    "preCloseCacheExcludedAfterClose": true,
+    "postCloseHistoryIncludesToday": true,
+    "futureRowsExcluded": true,
+    "signalsTradeOnFollowingBar": true,
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "ruleFailureRetriesBeforeAiInterval": true,
+    "repeatedFailureDoesNotFloodLog": true,
+    "manualCashReleaseAllowsRuleFill": true,
+    "successfulDailySignalNotRepeated": true,
+    "pauseResumeDoesNotRepeatFill": true,
+    "nextSessionEvaluatesAgain": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "market": "CN",
+    "unfinishedDayExcluded": true,
+    "preCloseCacheExcludedAfterClose": true,
+    "postCloseHistoryIncludesToday": true,
+    "futureRowsExcluded": true,
+    "signalsTradeOnFollowingBar": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "market": "US",
+    "unfinishedDayExcluded": true,
+    "preCloseCacheExcludedAfterClose": true,
+    "postCloseHistoryIncludesToday": true,
+    "futureRowsExcluded": true,
+    "signalsTradeOnFollowingBar": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "ruleFailureRetriesBeforeAiInterval": true,
+    "repeatedFailureDoesNotFloodLog": true,
+    "manualCashReleaseAllowsRuleFill": true,
+    "successfulDailySignalNotRepeated": true,
+    "pauseResumeDoesNotRepeatFill": true,
+    "nextSessionEvaluatesAgain": true,
+    "errors": []
+  }
+]

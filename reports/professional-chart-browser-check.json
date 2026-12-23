@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-11-06T14:43:57.214Z",
+  "engine": "TradingView Lightweight Charts 5.2.1",
+  "zoom": true,
+  "pan": true,
+  "camera_preserved_on_live_tail_and_append": true,
+  "rolling_window_preserves_time_and_latest_view": true,
+  "crosshair_preserves_bar_on_rollover": true,
+  "price_scales": [
+    "normal",
+    "log",
+    "percent"
+  ],
+  "horizontal_lines_persist": true,
+  "fullscreen_escape": true,
+  "screenshot_bytes": 44531,
+  "grounded_ai_markers": 2,
+  "grounded_trendlines_in_both_charts": 2,
+  "focus_mode": true,
+  "linked_panes": 9,
+  "main_overlay_lines": 9,
+  "themes_and_language": true,
+  "etf_three_decimal_quote": true,
+  "five_levels_each_side": true,
+  "layouts": [
+    {
+      "viewport": 320,
+      "content": 320,
+      "canvas": 278
+    },
+    {
+      "viewport": 375,
+      "content": 375,
+      "canvas": 333
+    },
+    {
+      "viewport": 390,
+      "content": 390,
+      "canvas": 348
+    },
+    {
+      "viewport": 430,
+      "content": 430,
+      "canvas": 388
+    },
+    {
+      "viewport": 768,
+      "content": 768,
+      "canvas": 462
+    },
+    {
+      "viewport": 1024,
+      "content": 1024,
+      "canvas": 718
+    },
+    {
+      "viewport": 1440,
+      "content": 1440,
+      "canvas": 844
+    }
+  ],
+  "javascript_errors": []
+}

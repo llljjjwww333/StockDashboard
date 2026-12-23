@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-11-02T05:25:50.739Z",
+  "options": 15,
+  "main_overlay_lines": 9,
+  "subpanels": 7,
+  "warmup_ma60": true,
+  "candlesticks": true,
+  "saved_across_reload": true,
+  "volume_toggle": true,
+  "reset": true,
+  "layouts": [
+    {
+      "viewport": 375,
+      "page": 375
+    },
+    {
+      "viewport": 1024,
+      "page": 1024
+    }
+  ],
+  "javascript_errors": []
+}

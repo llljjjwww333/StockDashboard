@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-11-08T06:42:48.477Z",
+  "scope": "Controlled network, race and real Chromium touch input",
+  "old_stock_response_ignored": true,
+  "old_analysis_response_ignored": true,
+  "requests_during_65s_offline": 0,
+  "online_recovery_ms": 121,
+  "websocket_reconnected_without_backoff": true,
+  "snapshot_rejected_for_candles": true,
+  "chart_keyboard_navigation": true,
+  "no_crosshair_after_mouse_leave_race": true,
+  "touch": [
+    {
+      "width": 375,
+      "tapped_index": 30,
+      "dragged_index": 95,
+      "vertical_scroll_pixels": 135,
+      "linked_panel_touch": true
+    },
+    {
+      "width": 1024,
+      "tapped_index": 30,
+      "dragged_index": 95,
+      "vertical_scroll_pixels": 135,
+      "linked_panel_touch": true
+    }
+  ],
+  "javascript_errors": []
+}

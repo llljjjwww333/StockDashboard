@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-02T04:36:20.671Z",
+  "firstChartMs": 8675,
+  "cachedReturnMs": 41,
+  "repeated_candle_clicks_stay_candles": true,
+  "previous_daily_range_restored": true,
+  "layouts": [
+    {
+      "viewport": 375,
+      "content": 375
+    },
+    {
+      "viewport": 1024,
+      "content": 1024
+    },
+    {
+      "viewport": 1440,
+      "content": 1440
+    }
+  ],
+  "timings": [
+    {
+      "url": "https://outlined-applying-wyoming-arbitration.trycloudflare.com/api/v1/stocks/AAPL/history?period=1d&interval=1m",
+      "status": 200,
+      "responseMs": 1529.08
+    },
+    {
+      "url": "https://outlined-applying-wyoming-arbitration.trycloudflare.com/api/v1/stocks/AAPL/history?period=5d&interval=1m",
+      "status": 200,
+      "responseMs": 3159.822
+    },
+    {
+      "url": "https://outlined-applying-wyoming-arbitration.trycloudflare.com/api/v1/stocks/AAPL/history?period=1mo&interval=1d",
+      "status": 200,
+      "responseMs": 1064.73
+    },
+    {
+      "url": "https://outlined-applying-wyoming-arbitration.trycloudflare.com/api/v1/stocks/AAPL/history?period=1y&interval=1d",
+      "status": 200,
+      "responseMs": 1743.811
+    },
+    {
+      "url": "https://outlined-applying-wyoming-arbitration.trycloudflare.com/api/v1/stocks/AAPL/history?period=3mo&interval=1d",
+      "status": 200,
+      "responseMs": 1672.58
+    }
+  ],
+  "javascript_errors": []
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "width": 1440,
+    "count": 33,
+    "scroll": 1705,
+    "errors": [],
+    "reloadRestored": true,
+    "marketEntriesIndependent": true,
+    "editsReplaceHistory": true
+  },
+  {
+    "width": 390,
+    "count": 33,
+    "scroll": 2286,
+    "errors": [],
+    "reloadRestored": true,
+    "marketEntriesIndependent": true,
+    "editsReplaceHistory": true
+  }
+]

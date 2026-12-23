@@ -1,0 +1,966 @@
+{
+  "version": 2,
+  "id": "69a14f55-bcf4-44ae-a333-4584c84344e0",
+  "name": "920117分批量价策略 V1",
+  "createdAt": "2026-11-10T07:56:06.319Z",
+  "instrument": {
+    "ticker": "920117",
+    "name": "龙鑫智能",
+    "market": "CN"
+  },
+  "config": {
+    "kind": "custom",
+    "fast": 5,
+    "slow": 20,
+    "capital": 100000,
+    "feeBps": 5,
+    "slippageBps": 5,
+    "positionPct": 25,
+    "stopLossPct": 8,
+    "takeProfitPct": 0,
+    "lotSize": 100,
+    "bandWidth": 2,
+    "startDate": "",
+    "endDate": "",
+    "liquidateEnd": false,
+    "signalPeriod": 9,
+    "entryThreshold": 30,
+    "exitThreshold": 70,
+    "atrMultiplier": 2,
+    "adxThreshold": 25,
+    "volumeMultiplier": 1.5,
+    "momentumThreshold": 0,
+    "rules": null,
+    "plan": {
+      "version": 1,
+      "maFast": 5,
+      "maEntry": 20,
+      "maLong": 60,
+      "rsiPeriod": 14,
+      "macdFast": 12,
+      "macdSlow": 26,
+      "macdSignal": 9,
+      "volumePeriod": 5,
+      "initialMinPct": 6,
+      "initialMaxPct": 8,
+      "initialPct": 7,
+      "entryVolumeRatio": 1,
+      "breakoutLower": 24,
+      "breakoutUpper": 25.3,
+      "confirmBars": 3,
+      "breakoutVolumeRatio": 1.2,
+      "addTargetPct": 15,
+      "pullbackTolerancePct": 1,
+      "pullbackMaxVolumeRatio": 1,
+      "pullbackRsi": 45,
+      "pullbackTargetPct": 15,
+      "stopLossPct": 8,
+      "lowLookback": 20,
+      "stagnationBars": 3,
+      "stagnationMaxChangePct": 1,
+      "maResistanceTolerancePct": 1,
+      "trimRsi": 70,
+      "trimVolumeRatio": 1.2,
+      "wickFraction": 0.5,
+      "wickBodyRatio": 2,
+      "trimFraction": 0.5,
+      "clearVolumeRatio": 1.2,
+      "maxChasePct": 10,
+      "waitVolumeRatio": 1,
+      "maxPositionPct": 25,
+      "maxOrderPct": 10,
+      "initialEnabled": true,
+      "breakoutEnabled": true,
+      "pullbackEnabled": true,
+      "trimMaEnabled": true,
+      "trimRsiEnabled": true,
+      "clearEnabled": true,
+      "emergencyExitAll": true,
+      "includeNews": true,
+      "reviewTurnover": true,
+      "assumptions": [
+        "首仓6%–8%取中值7%，可修改。",
+        "量比采用此前5个交易日均量；量比=当日量/此前均量。MACD采用12/26/9；未指定时使用上述解析起始值，可修改。",
+        "放量突破/减仓采用量比≥1.2；缩量采用量比<1；均线回踩容差1%。",
+        "二次买点未给仓位，采用目标15%，同时受单次交易上限约束。",
+        "滞涨定义为3个交易日绝对涨跌≤1%，且距长期均线≤1%。长上影要求上影占振幅≥50%、上影至少为实体2倍。",
+        "MACD转正定义为DIF−DEA由≤0转>0，且大于前一日；RSI回升定义为从≤阈值上穿。",
+        "日收盘确认信号，下一交易日开盘执行；8%止损相对持仓加权成交均价，按日收盘确认。",
+        "每个加仓支路每轮持仓一次，减半的两个触发条件合并为一次减仓事件；受单次上限时分次完成，整手向下取可减数量，清仓后重置；退出优先于买入。普通单次交易受上限约束，止损/清仓一次退出。",
+        "MA及前期低点动态计算；原文中的约值只作当时参考，不作为永久固定价格。",
+        "A股首仓按100股整手选择落在首仓区间内、最接近选定比例的数量；无可行整手则等待，不突破上限。",
+        "新闻和换手率用于实时复核，缺失标记缺失。配置AI接口后，重大负面新闻可暂停新增买入；不扩大价格规则目标，不阻止止损/卖出。历史回测不编造历史新闻，不自动改写规则。"
+      ]
+    },
+    "regimeMethods": {
+      "trend": "ema",
+      "range": "bands",
+      "volatile": "breakout",
+      "defensive": "cash"
+    }
+  },
+  "period": "1y",
+  "source": "Eastmoney",
+  "adjustment": "qfq",
+  "stale": false,
+  "bars": [
+    {
+      "timestamp": "2026-07-16T00:00:00+08:00",
+      "open": 36.5,
+      "high": 40.6,
+      "low": 35.2,
+      "close": 35.34,
+      "volume": 18835300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-17T00:00:00+08:00",
+      "open": 30.01,
+      "high": 32.6,
+      "low": 27.13,
+      "close": 27.48,
+      "volume": 11648100,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-20T00:00:00+08:00",
+      "open": 28,
+      "high": 28.5,
+      "low": 24.13,
+      "close": 25.03,
+      "volume": 8139000,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-21T00:00:00+08:00",
+      "open": 25.33,
+      "high": 28.52,
+      "low": 25.19,
+      "close": 28.52,
+      "volume": 8416700,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-22T00:00:00+08:00",
+      "open": 26.51,
+      "high": 27.17,
+      "low": 24.77,
+      "close": 24.9,
+      "volume": 7645900,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-23T00:00:00+08:00",
+      "open": 24.71,
+      "high": 27.59,
+      "low": 24.71,
+      "close": 25.99,
+      "volume": 6205400,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-24T00:00:00+08:00",
+      "open": 25.23,
+      "high": 27.48,
+      "low": 24.9,
+      "close": 25.91,
+      "volume": 5600900,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-27T00:00:00+08:00",
+      "open": 26.6,
+      "high": 32,
+      "low": 26.5,
+      "close": 29.35,
+      "volume": 9460700,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-28T00:00:00+08:00",
+      "open": 28.5,
+      "high": 30.5,
+      "low": 27.68,
+      "close": 28.67,
+      "volume": 7926600,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-29T00:00:00+08:00",
+      "open": 28.2,
+      "high": 29.58,
+      "low": 27.03,
+      "close": 27.61,
+      "volume": 7559500,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-30T00:00:00+08:00",
+      "open": 26.9,
+      "high": 26.98,
+      "low": 24.76,
+      "close": 24.8,
+      "volume": 6682100,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-07-31T00:00:00+08:00",
+      "open": 25.88,
+      "high": 27.37,
+      "low": 25.55,
+      "close": 25.95,
+      "volume": 5929400,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-03T00:00:00+08:00",
+      "open": 25.38,
+      "high": 26.63,
+      "low": 25.2,
+      "close": 26.15,
+      "volume": 3739400,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-04T00:00:00+08:00",
+      "open": 26.5,
+      "high": 27.2,
+      "low": 25.75,
+      "close": 27.06,
+      "volume": 4416300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-05T00:00:00+08:00",
+      "open": 26.5,
+      "high": 35.17,
+      "low": 26.35,
+      "close": 35.17,
+      "volume": 9698700,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-06T00:00:00+08:00",
+      "open": 36,
+      "high": 38.44,
+      "low": 32.8,
+      "close": 33.38,
+      "volume": 12264800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-07T00:00:00+08:00",
+      "open": 32.4,
+      "high": 34.52,
+      "low": 31.68,
+      "close": 32.66,
+      "volume": 9324800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-10T00:00:00+08:00",
+      "open": 33,
+      "high": 36.36,
+      "low": 32.31,
+      "close": 34.49,
+      "volume": 10496000,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-11T00:00:00+08:00",
+      "open": 32,
+      "high": 36.78,
+      "low": 32,
+      "close": 33.33,
+      "volume": 10818000,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-12T00:00:00+08:00",
+      "open": 32.6,
+      "high": 33.76,
+      "low": 32.26,
+      "close": 33.19,
+      "volume": 7097500,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-13T00:00:00+08:00",
+      "open": 33.8,
+      "high": 34.68,
+      "low": 31.4,
+      "close": 31.53,
+      "volume": 7437800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-14T00:00:00+08:00",
+      "open": 32,
+      "high": 35.88,
+      "low": 31.54,
+      "close": 34.65,
+      "volume": 9729300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-17T00:00:00+08:00",
+      "open": 34,
+      "high": 35,
+      "low": 33.34,
+      "close": 34.39,
+      "volume": 6958800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-18T00:00:00+08:00",
+      "open": 34.18,
+      "high": 34.29,
+      "low": 32.01,
+      "close": 32.47,
+      "volume": 6345600,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-19T00:00:00+08:00",
+      "open": 30.99,
+      "high": 31.98,
+      "low": 30.58,
+      "close": 31.37,
+      "volume": 4763900,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-20T00:00:00+08:00",
+      "open": 31.25,
+      "high": 31.58,
+      "low": 29.11,
+      "close": 29.39,
+      "volume": 4652800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-21T00:00:00+08:00",
+      "open": 28.88,
+      "high": 30.57,
+      "low": 28.88,
+      "close": 29.88,
+      "volume": 3482500,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-24T00:00:00+08:00",
+      "open": 29.79,
+      "high": 31.6,
+      "low": 29.56,
+      "close": 30.13,
+      "volume": 3468100,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-25T00:00:00+08:00",
+      "open": 29.8,
+      "high": 30.19,
+      "low": 28.02,
+      "close": 29.67,
+      "volume": 3314300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-26T00:00:00+08:00",
+      "open": 29.68,
+      "high": 30.18,
+      "low": 29.12,
+      "close": 29.28,
+      "volume": 2668300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-27T00:00:00+08:00",
+      "open": 29.43,
+      "high": 30.77,
+      "low": 29.2,
+      "close": 30.65,
+      "volume": 3839300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-28T00:00:00+08:00",
+      "open": 30.5,
+      "high": 31.78,
+      "low": 29.03,
+      "close": 29.15,
+      "volume": 4599500,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-08-31T00:00:00+08:00",
+      "open": 28.21,
+      "high": 29.75,
+      "low": 28.2,
+      "close": 29.67,
+      "volume": 2903100,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-01T00:00:00+08:00",
+      "open": 29.3,
+      "high": 29.41,
+      "low": 28.37,
+      "close": 28.91,
+      "volume": 2772200,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-02T00:00:00+08:00",
+      "open": 28.53,
+      "high": 30.78,
+      "low": 28.51,
+      "close": 29.66,
+      "volume": 4106600,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-03T00:00:00+08:00",
+      "open": 29.66,
+      "high": 30.49,
+      "low": 29.06,
+      "close": 29.47,
+      "volume": 3409700,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-04T00:00:00+08:00",
+      "open": 29.6,
+      "high": 29.96,
+      "low": 27.75,
+      "close": 27.87,
+      "volume": 4035700,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-07T00:00:00+08:00",
+      "open": 28,
+      "high": 28.66,
+      "low": 27.51,
+      "close": 28.38,
+      "volume": 2779900,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-08T00:00:00+08:00",
+      "open": 28.11,
+      "high": 28.2,
+      "low": 27,
+      "close": 27.5,
+      "volume": 2982300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-09T00:00:00+08:00",
+      "open": 27.52,
+      "high": 27.78,
+      "low": 26.32,
+      "close": 26.5,
+      "volume": 2598500,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-10T00:00:00+08:00",
+      "open": 26.12,
+      "high": 26.94,
+      "low": 26.06,
+      "close": 26.24,
+      "volume": 1592200,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-11T00:00:00+08:00",
+      "open": 25.81,
+      "high": 28.66,
+      "low": 25.81,
+      "close": 27.75,
+      "volume": 5226900,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-14T00:00:00+08:00",
+      "open": 26.96,
+      "high": 29.38,
+      "low": 26.6,
+      "close": 28.35,
+      "volume": 5303800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-15T00:00:00+08:00",
+      "open": 27.8,
+      "high": 29,
+      "low": 27.78,
+      "close": 27.79,
+      "volume": 4756000,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-16T00:00:00+08:00",
+      "open": 27.8,
+      "high": 28.97,
+      "low": 27.68,
+      "close": 28.59,
+      "volume": 3879900,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-17T00:00:00+08:00",
+      "open": 28.4,
+      "high": 28.49,
+      "low": 27.08,
+      "close": 27.15,
+      "volume": 3663500,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-18T00:00:00+08:00",
+      "open": 27.75,
+      "high": 28.98,
+      "low": 27.33,
+      "close": 28.81,
+      "volume": 4329500,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-21T00:00:00+08:00",
+      "open": 30.38,
+      "high": 35.1,
+      "low": 30.3,
+      "close": 31.15,
+      "volume": 8694100,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-22T00:00:00+08:00",
+      "open": 31,
+      "high": 31.95,
+      "low": 29.81,
+      "close": 29.88,
+      "volume": 7142000,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-23T00:00:00+08:00",
+      "open": 30,
+      "high": 30.66,
+      "low": 29.54,
+      "close": 30.03,
+      "volume": 4352100,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-24T00:00:00+08:00",
+      "open": 29.69,
+      "high": 29.89,
+      "low": 28.5,
+      "close": 28.58,
+      "volume": 3378200,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-28T00:00:00+08:00",
+      "open": 28.6,
+      "high": 28.85,
+      "low": 26.54,
+      "close": 26.8,
+      "volume": 2929800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-29T00:00:00+08:00",
+      "open": 27.06,
+      "high": 28.28,
+      "low": 27,
+      "close": 27.22,
+      "volume": 3165700,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-09-30T00:00:00+08:00",
+      "open": 27.52,
+      "high": 27.74,
+      "low": 26.66,
+      "close": 27.16,
+      "volume": 2565800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-08T00:00:00+08:00",
+      "open": 27.26,
+      "high": 28.8,
+      "low": 27.2,
+      "close": 27.74,
+      "volume": 3936100,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-09T00:00:00+08:00",
+      "open": 27.14,
+      "high": 28.92,
+      "low": 26.6,
+      "close": 28.66,
+      "volume": 4989000,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-12T00:00:00+08:00",
+      "open": 28.2,
+      "high": 28.48,
+      "low": 26.5,
+      "close": 26.51,
+      "volume": 3789200,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-13T00:00:00+08:00",
+      "open": 25.85,
+      "high": 26.4,
+      "low": 25.12,
+      "close": 25.93,
+      "volume": 2540300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-14T00:00:00+08:00",
+      "open": 26.1,
+      "high": 27.17,
+      "low": 25.51,
+      "close": 25.69,
+      "volume": 2545800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-15T00:00:00+08:00",
+      "open": 24.01,
+      "high": 24.92,
+      "low": 24.01,
+      "close": 24.28,
+      "volume": 2423200,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-16T00:00:00+08:00",
+      "open": 24.59,
+      "high": 24.83,
+      "low": 23.33,
+      "close": 23.63,
+      "volume": 2497600,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-19T00:00:00+08:00",
+      "open": 23.31,
+      "high": 24.09,
+      "low": 22.75,
+      "close": 23.78,
+      "volume": 2146400,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-20T00:00:00+08:00",
+      "open": 24,
+      "high": 25.2,
+      "low": 23.8,
+      "close": 24.98,
+      "volume": 2806600,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-21T00:00:00+08:00",
+      "open": 24.89,
+      "high": 25.2,
+      "low": 24.25,
+      "close": 24.47,
+      "volume": 1827000,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-22T00:00:00+08:00",
+      "open": 24.7,
+      "high": 25.51,
+      "low": 24.08,
+      "close": 24.5,
+      "volume": 2128800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-23T00:00:00+08:00",
+      "open": 23.79,
+      "high": 25.3,
+      "low": 23.2,
+      "close": 25.3,
+      "volume": 2646300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-26T00:00:00+08:00",
+      "open": 24.88,
+      "high": 24.97,
+      "low": 23.96,
+      "close": 24.14,
+      "volume": 1733200,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-27T00:00:00+08:00",
+      "open": 24.18,
+      "high": 24.3,
+      "low": 22.77,
+      "close": 22.8,
+      "volume": 2038900,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-28T00:00:00+08:00",
+      "open": 22.97,
+      "high": 23.4,
+      "low": 22.7,
+      "close": 23.23,
+      "volume": 1474100,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-29T00:00:00+08:00",
+      "open": 23,
+      "high": 23.27,
+      "low": 22.31,
+      "close": 22.32,
+      "volume": 1229100,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-10-30T00:00:00+08:00",
+      "open": 21.63,
+      "high": 22.79,
+      "low": 21.54,
+      "close": 21.54,
+      "volume": 1231000,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-11-02T00:00:00+08:00",
+      "open": 21.98,
+      "high": 22.21,
+      "low": 21.42,
+      "close": 21.78,
+      "volume": 1362300,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-11-03T00:00:00+08:00",
+      "open": 21.53,
+      "high": 22.5,
+      "low": 21.41,
+      "close": 21.58,
+      "volume": 1624400,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-11-04T00:00:00+08:00",
+      "open": 21.74,
+      "high": 22.78,
+      "low": 21.45,
+      "close": 22.68,
+      "volume": 2174900,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-11-05T00:00:00+08:00",
+      "open": 22.5,
+      "high": 23.77,
+      "low": 22.27,
+      "close": 23.3,
+      "volume": 2975200,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-11-06T00:00:00+08:00",
+      "open": 22,
+      "high": 22.8,
+      "low": 21.81,
+      "close": 22.38,
+      "volume": 1924800,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-11-09T00:00:00+08:00",
+      "open": 22.48,
+      "high": 22.88,
+      "low": 22.33,
+      "close": 22.42,
+      "volume": 1178900,
+      "average_price": null
+    },
+    {
+      "timestamp": "2026-11-10T00:00:00+08:00",
+      "open": 23.07,
+      "high": 23.16,
+      "low": 22.4,
+      "close": 22.64,
+      "volume": 1251600,
+      "average_price": null
+    }
+  ],
+  "strategy": {
+    "id": "live-staged",
+    "revision": 1,
+    "goal": "仅针对920117龙鑫智能，初始全现金，不预设买入，不为交易而交易。\n买入：①收盘站上MA20(约23.7)且量比>1、MACD柱由负转正放大，视为下跌趋势修复，建首仓6%-8%；②放量突破24.0-25.3前期震荡区并站稳3个交易日，加仓至15%以内；③缩量回踩MA20不破且RSI回升过45，可作二次买点。股价高于MA20上方10%不追高。\n卖出：跌破买入价8%或收盘跌破近20日低点(约21.4)无条件止损；反弹至MA60(约27.7)滞涨，或RSI>70且放量长上影，减半仓；收盘跌破MA20且量比>1.2，清仓。\n仓位：单股不超过模拟账户25%，分批进出，单次不超过10%。\n持有/等待：当价格低于MA20且MA20低于MA60，三者呈空头排列、量能萎缩时，只观察不动手，等信号出现再动。\n动态调整：每日收盘复核MA5/20/60、RSI14、MACD、量比与换手率；跟踪公司公告与行业新闻(当前资讯无该股直接消息)，重大利好或利空时重估节奏，不编造数据与收益。\n",
+    "executionMode": "rules"
+  },
+  "result": {
+    "entrySignals": 0,
+    "exitSignals": 0,
+    "curve": [
+      {
+        "date": "2026-10-21T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 98220.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-10-22T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 98340.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-10-23T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 101540.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-10-26T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 96900.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-10-27T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 91540.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-10-28T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 93260.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-10-29T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 89620.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-10-30T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 86500.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-11-02T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 87460.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-11-03T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 86660.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-11-04T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 91060.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-11-05T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 93540.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-11-06T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 89860.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-11-09T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 90020.41511,
+        "drawdown": 0,
+        "exposure": 0
+      },
+      {
+        "date": "2026-11-10T00:00:00+08:00",
+        "equity": 100000,
+        "benchmark": 90900.41511,
+        "drawdown": 0,
+        "exposure": 0
+      }
+    ],
+    "trades": [],
+    "closed": [],
+    "totalReturn": 0,
+    "benchmarkReturn": -0.09099584890000001,
+    "maxDrawdown": 0,
+    "annualReturn": null,
+    "volatility": null,
+    "sharpe": null,
+    "profitFactor": null,
+    "grossProfit": 0,
+    "grossLoss": 0,
+    "totalFees": 0,
+    "averageExposure": 0,
+    "averageHolding": null,
+    "monthly": [
+      {
+        "month": "2026-10",
+        "strategy": 0,
+        "benchmark": -0.13499584889999994
+      },
+      {
+        "month": "2026-11",
+        "strategy": 0,
+        "benchmark": 0.05086680791536846
+      }
+    ],
+    "finalEquity": 100000,
+    "cash": 100000,
+    "shares": 0,
+    "unrealizedPnl": 0,
+    "skippedEntries": 0,
+    "warmupBars": 63,
+    "testedBars": 15,
+    "wins": 0,
+    "closedTrades": 0,
+    "invested": false,
+    "start": "2026-10-21T00:00:00+08:00",
+    "end": "2026-11-10T00:00:00+08:00",
+    "bars": 78
+  }
+}

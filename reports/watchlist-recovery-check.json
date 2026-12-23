@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-06T14:30:03.499Z",
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5175",
+  "connectedSymbolErrorRecovered": true,
+  "silentSymbolRecovered": true,
+  "cachedStreamRecovered": true,
+  "healthySymbolsNotPolled": true,
+  "pollingStopsOnStreamRecovery": true,
+  "delayedFallbackDoesNotRegressPrice": true,
+  "socketNotRestarted": true,
+  "batches": [
+    [
+      "300059",
+      "601318"
+    ],
+    [
+      "300059"
+    ],
+    [
+      "300059"
+    ],
+    [
+      "300059"
+    ],
+    [
+      "300059"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "legacyNoSilentFallback": true,
+    "generatedRulesBacktested": true,
+    "sourceVersionRetained": true,
+    "ruleEditApplied": true,
+    "environmentDoesNotMutateRules": true,
+    "noRuleTemplateInBacktest": true,
+    "reloadPreservesRules": true,
+    "simulationSameDefinition": true,
+    "realSavedReportReproduced": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "legacyNoSilentFallback": true,
+    "generatedRulesBacktested": true,
+    "sourceVersionRetained": true,
+    "ruleEditApplied": true,
+    "environmentDoesNotMutateRules": true,
+    "noRuleTemplateInBacktest": true,
+    "reloadPreservesRules": true,
+    "simulationSameDefinition": true,
+    "realSavedReportReproduced": true,
+    "errors": []
+  }
+]

@@ -1,0 +1,247 @@
+{
+  "checked_at": "2026-11-08T06:37:42.839Z",
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5175",
+  "results": [
+    {
+      "width": 1440,
+      "ticker": "600519",
+      "language": "zh",
+      "quoteVolume": "4.28万手",
+      "barVolume": "40手",
+      "obvVolume": "819手",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 1440,
+      "ticker": "510300",
+      "language": "zh",
+      "quoteVolume": "1262.94万手",
+      "barVolume": "40手",
+      "obvVolume": "819手",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 1440,
+      "ticker": "SH000001",
+      "language": "zh",
+      "quoteVolume": "4.77亿手",
+      "barVolume": "40手",
+      "obvVolume": "819手",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 1440,
+      "ticker": "AAPL",
+      "language": "zh",
+      "quoteVolume": "428.48万股",
+      "barVolume": "4000股",
+      "obvVolume": "8.19万股",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 1440,
+      "ticker": "600519",
+      "language": "en",
+      "quoteVolume": "42.85K lots",
+      "barVolume": "40 lots",
+      "obvVolume": "819 lots",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 1440,
+      "ticker": "510300",
+      "language": "en",
+      "quoteVolume": "12.63M lots",
+      "barVolume": "40 lots",
+      "obvVolume": "819 lots",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 1440,
+      "ticker": "SH000001",
+      "language": "en",
+      "quoteVolume": "477.04M lots",
+      "barVolume": "40 lots",
+      "obvVolume": "819 lots",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 1440,
+      "ticker": "AAPL",
+      "language": "en",
+      "quoteVolume": "4.28M shares",
+      "barVolume": "4K shares",
+      "obvVolume": "81.9K shares",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 390,
+      "ticker": "600519",
+      "language": "zh",
+      "quoteVolume": "4.28万手",
+      "barVolume": "40手",
+      "obvVolume": "819手",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 390,
+      "ticker": "510300",
+      "language": "zh",
+      "quoteVolume": "1262.94万手",
+      "barVolume": "40手",
+      "obvVolume": "819手",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 390,
+      "ticker": "SH000001",
+      "language": "zh",
+      "quoteVolume": "4.77亿手",
+      "barVolume": "40手",
+      "obvVolume": "819手",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 390,
+      "ticker": "AAPL",
+      "language": "zh",
+      "quoteVolume": "428.48万股",
+      "barVolume": "4000股",
+      "obvVolume": "8.19万股",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 390,
+      "ticker": "600519",
+      "language": "en",
+      "quoteVolume": "42.85K lots",
+      "barVolume": "40 lots",
+      "obvVolume": "819 lots",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 390,
+      "ticker": "510300",
+      "language": "en",
+      "quoteVolume": "12.63M lots",
+      "barVolume": "40 lots",
+      "obvVolume": "819 lots",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 390,
+      "ticker": "SH000001",
+      "language": "en",
+      "quoteVolume": "477.04M lots",
+      "barVolume": "40 lots",
+      "obvVolume": "819 lots",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 390,
+      "ticker": "AAPL",
+      "language": "en",
+      "quoteVolume": "4.28M shares",
+      "barVolume": "4K shares",
+      "obvVolume": "81.9K shares",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 320,
+      "ticker": "600519",
+      "language": "zh",
+      "quoteVolume": "4.28万手",
+      "barVolume": "40手",
+      "obvVolume": "819手",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 320,
+      "ticker": "510300",
+      "language": "zh",
+      "quoteVolume": "1262.94万手",
+      "barVolume": "40手",
+      "obvVolume": "819手",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 320,
+      "ticker": "SH000001",
+      "language": "zh",
+      "quoteVolume": "4.77亿手",
+      "barVolume": "40手",
+      "obvVolume": "819手",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 320,
+      "ticker": "AAPL",
+      "language": "zh",
+      "quoteVolume": "428.48万股",
+      "barVolume": "4000股",
+      "obvVolume": "8.19万股",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 320,
+      "ticker": "600519",
+      "language": "en",
+      "quoteVolume": "42.85K lots",
+      "barVolume": "40 lots",
+      "obvVolume": "819 lots",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 320,
+      "ticker": "510300",
+      "language": "en",
+      "quoteVolume": "12.63M lots",
+      "barVolume": "40 lots",
+      "obvVolume": "819 lots",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 320,
+      "ticker": "SH000001",
+      "language": "en",
+      "quoteVolume": "477.04M lots",
+      "barVolume": "40 lots",
+      "obvVolume": "819 lots",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    },
+    {
+      "width": 320,
+      "ticker": "AAPL",
+      "language": "en",
+      "quoteVolume": "4.28M shares",
+      "barVolume": "4K shares",
+      "obvVolume": "81.9K shares",
+      "candleAndLineAgree": true,
+      "nativeRawValuesMeasured": false
+    }
+  ]
+}

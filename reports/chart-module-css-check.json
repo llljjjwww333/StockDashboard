@@ -1,0 +1,43 @@
+{
+  "controlled": true,
+  "buildDir": "E:\\Stock Dashboard\\frontend\\dist",
+  "checked_at": "2026-11-06T05:05:44.946Z",
+  "report": [
+    {
+      "width": 1440,
+      "scenario": "new-version",
+      "failureKind": "css",
+      "navigations": 2,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "scenario": "same-version",
+      "failureKind": "css",
+      "navigations": 2,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "scenario": "new-version",
+      "failureKind": "css",
+      "navigations": 2,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "scenario": "same-version",
+      "failureKind": "css",
+      "navigations": 2,
+      "versionProbes": 1,
+      "appVisible": true,
+      "errors": []
+    }
+  ]
+}

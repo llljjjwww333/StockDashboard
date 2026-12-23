@@ -1,0 +1,53 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:1000}}), responses=[], errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',async r=>{if(r.url().includes('/stocks/920117/history') && r.ok()){try{const json=await r.json();responses.push({url:r.url(),source:json.source,stale:json.stale,adjustment:json.adjustment,interval:json.interval,bars:json.data?.length,first:json.data?.[0]?.timestamp,last:json.data?.at(-1)?.timestamp});}catch{}}});
+ try{
+ await page.goto('http://127.0.0.1:5176/?view=strategy&market=CN');
+ await page.getByRole('button',{name:'历史验证',exact:true}).click();
+ await page.getByLabel('搜索其他标的',{exact:true}).click();
+ await page.getByLabel('搜索市场',{exact:true}).selectOption('CN');
+ await page.getByLabel('搜索回测标的',{exact:true}).fill('920117');
+ await page.locator('.strategy-search-results button').filter({hasText:'920117'}).first().click();
+ await page.waitForFunction(()=>document.querySelector('[aria-label="回测标的"]')?.value==='920117' && !document.querySelector('.strategy-run')?.disabled,{timeout:60000});
+ await page.getByLabel('单边费率（基点）',{exact:true}).fill('10');
+ await page.getByLabel('单边滑点（基点）',{exact:true}).fill('10');
+ await page.locator('.strategy-execution summary').click();
+ await page.getByLabel('交易单位',{exact:true}).selectOption('100');
+ await page.locator('.strategy-execution summary').click();
+ await page.locator('.strategy-workspace-tabs button').filter({hasText:'参数实验'}).click();
+ await page.getByRole('button',{name:'全策略对比',exact:true}).click();
+ await page.getByLabel('样本内排序',{exact:true}).selectOption('return');
+ await page.getByRole('button',{name:'运行实验',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('.strategy-experiment-summary')?.textContent.includes('已完成') || document.querySelector('[role="alert"]'),{timeout:60000});
+ const alert=await page.locator('[role="alert"]').allTextContents();
+ if(alert.length){await page.screenshot({path:'.local/real-research-error.png',fullPage:true}); console.log(JSON.stringify({responses,alert,errors},null,2)); return;}
+ const pending=page.waitForEvent('download'); await page.getByRole('button',{name:'导出实验',exact:true}).click();
+ const download=await pending; await download.saveAs('reports/920117-real-strategy-experiment.json');
+ const run=JSON.parse(fs.readFileSync('reports/920117-real-strategy-experiment.json','utf8'));
+ const summary={ticker:run.ticker,source:run.source,stale:run.stale,adjustment:run.adjustment,start:run.plan.start,trainEnd:run.plan.trainEnd,validationStart:run.plan.validationStart,end:run.plan.end,rows:run.rows.map(r=>({kind:r.config.kind,train:r.train?.totalReturn,validation:r.validation?.totalReturn,trainTrades:r.train?.trades.length,validationTrades:r.validation?.trades.length,validationDrawdown:r.validation?.maxDrawdown,error:r.error})),responses,errors};
+ summary.selectionTrials = {defaultStrategies:16,stochasticParameters:9,selectedAfterViewingResults:true};
+ fs.writeFileSync('reports/920117-real-strategy-summary.json',JSON.stringify(summary,null,2));
+ await page.evaluate(()=>scrollTo(0,0)); await page.screenshot({path:'.local/920117-real-experiment.png',fullPage:true});
+ const candidate = page.locator('.strategy-experiment-table tbody tr').filter({hasText:'Stochastic'});
+ await candidate.getByRole('button',{name:'载入参数',exact:true}).click();
+ await page.getByLabel('%K 周期',{exact:true}).fill('5');
+ await page.getByLabel('%D 平滑周期',{exact:true}).fill('2');
+ await page.getByRole('button',{name:'运行回测',exact:true}).click();
+ await page.getByRole('img',{name:'策略与买入持有收益曲线',exact:true}).waitFor();
+ await page.getByLabel('报告名称',{exact:true}).fill('920117 Stochastic 5/2 成本10bp');
+ await page.getByRole('button',{name:'保存结果',exact:true}).click();
+ await page.locator('.strategy-export summary').click();
+ const reportPending = page.waitForEvent('download'); await page.getByRole('button',{name:'导出完整报告',exact:true}).click();
+ await (await reportPending).saveAs('reports/920117-stochastic-profitable.json');
+ const report = JSON.parse(fs.readFileSync('reports/920117-stochastic-profitable.json','utf8'));
+ summary.selectedAfterComparison = {kind:'stochastic', config:report.config, totalReturn:report.result.totalReturn, benchmarkReturn:report.result.benchmarkReturn, maxDrawdown:report.result.maxDrawdown, fills:report.result.trades.length, closedTrades:report.result.closedTrades, totalFees:report.result.totalFees, finalEquity:report.result.finalEquity, source:report.source, stale:report.stale, start:report.result.start, end:report.result.end};
+ summary.selectionTrials = {defaultStrategies:16,stochasticParameters:9,selectedAfterViewingResults:true};
+ fs.writeFileSync('reports/920117-real-strategy-summary.json',JSON.stringify(summary,null,2));
+ await page.evaluate(()=>scrollTo(0,0)); await page.screenshot({path:'.local/920117-profitable-backtest.png',fullPage:true});
+ console.log(JSON.stringify(summary.selectedAfterComparison,null,2));
+ } finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

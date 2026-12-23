@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "corrupt",
+    "width": 1440,
+    "errors": [],
+    "appUsable": true
+  },
+  {
+    "mode": "shape",
+    "width": 320,
+    "errors": [],
+    "appUsable": true
+  },
+  {
+    "mode": "write",
+    "width": 1440,
+    "errors": [],
+    "appUsable": true
+  },
+  {
+    "mode": "write",
+    "width": 320,
+    "errors": [],
+    "appUsable": true
+  },
+  {
+    "mode": "json",
+    "width": 1440,
+    "errors": [],
+    "appUsable": true
+  },
+  {
+    "mode": "read",
+    "width": 320,
+    "errors": [],
+    "appUsable": true
+  }
+]

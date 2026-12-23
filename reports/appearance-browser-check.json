@@ -1,0 +1,95 @@
+{
+  "checked_at": "2026-11-04T03:39:09.000Z",
+  "combinations": [
+    {
+      "theme": "dark",
+      "colors": "green-up",
+      "background": "rgb(9, 11, 13)",
+      "scheme": "dark",
+      "up": "rgb(67, 211, 160)",
+      "down": "rgb(255, 107, 107)",
+      "pixels": [
+        19547,
+        22137
+      ],
+      "green": "rgb(67, 211, 160)",
+      "red": "rgb(255, 107, 107)",
+      "positive": true,
+      "negative": true
+    },
+    {
+      "theme": "dark",
+      "colors": "red-up",
+      "background": "rgb(9, 11, 13)",
+      "scheme": "dark",
+      "up": "rgb(255, 107, 107)",
+      "down": "rgb(67, 211, 160)",
+      "pixels": [
+        19547,
+        22137
+      ],
+      "green": "rgb(67, 211, 160)",
+      "red": "rgb(255, 107, 107)",
+      "positive": true,
+      "negative": true
+    },
+    {
+      "theme": "light",
+      "colors": "green-up",
+      "background": "rgb(246, 247, 249)",
+      "scheme": "light",
+      "up": "rgb(8, 120, 79)",
+      "down": "rgb(200, 50, 67)",
+      "pixels": [
+        19533,
+        22133
+      ],
+      "green": "rgb(8, 120, 79)",
+      "red": "rgb(200, 50, 67)",
+      "positive": true,
+      "negative": true
+    },
+    {
+      "theme": "light",
+      "colors": "red-up",
+      "background": "rgb(246, 247, 249)",
+      "scheme": "light",
+      "up": "rgb(200, 50, 67)",
+      "down": "rgb(8, 120, 79)",
+      "pixels": [
+        19547,
+        22137
+      ],
+      "green": "rgb(8, 120, 79)",
+      "red": "rgb(200, 50, 67)",
+      "positive": true,
+      "negative": true
+    }
+  ],
+  "saved_across_reload": true,
+  "layouts": [
+    {
+      "width": 375,
+      "bounds": {
+        "x": 12,
+        "y": 100,
+        "width": 351,
+        "height": 800
+      },
+      "viewport": 375,
+      "page": 375
+    },
+    {
+      "width": 1024,
+      "bounds": {
+        "x": 102,
+        "y": 100,
+        "width": 820,
+        "height": 800
+      },
+      "viewport": 1024,
+      "page": 1024
+    }
+  ],
+  "javascript_errors": []
+}

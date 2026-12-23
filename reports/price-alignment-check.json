@@ -1,0 +1,175 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "width": 1440,
+      "observations": [
+        {
+          "mode": "normal",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "log",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "percent",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "percent-after-pan",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "percent-after-refresh",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "observations": [
+        {
+          "mode": "normal",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "log",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "percent",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "percent-after-pan",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "percent-after-refresh",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        }
+      ]
+    }
+  ]
+}

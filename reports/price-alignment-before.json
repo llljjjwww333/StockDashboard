@@ -1,0 +1,111 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "width": 1440,
+      "observations": [
+        {
+          "mode": "normal",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "log",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "percent",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 35.21376936316696
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 28.067655236329955
+            }
+          ],
+          "maxErrorPixels": 35.21376936316696
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "observations": [
+        {
+          "mode": "normal",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "log",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 0
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 0
+            }
+          ],
+          "maxErrorPixels": 0
+        },
+        {
+          "mode": "percent",
+          "overlays": [
+            {
+              "name": "MA20",
+              "error": 28.529432013769366
+            }
+          ],
+          "trends": [
+            {
+              "name": "trend",
+              "error": 22.739805375347544
+            }
+          ],
+          "maxErrorPixels": 28.529432013769366
+        }
+      ]
+    }
+  ]
+}

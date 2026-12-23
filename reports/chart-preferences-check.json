@@ -1,0 +1,58 @@
+{
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5173",
+  "report": [
+    {
+      "width": 320,
+      "afterStockSwitch": "percent",
+      "afterIntervalSwitch": "percent",
+      "singleRangeControlsHeight": 74,
+      "rangeButtons": 0,
+      "rangeLabel": "1日",
+      "typeAndRangeChangesRetainScale": true,
+      "allScaleChoicesSurviveReload": true,
+      "renderedPercentAxisVerified": true,
+      "horizontalZoomRetainedOnScaleChange": true,
+      "crossTabChoiceSynced": true
+    },
+    {
+      "width": 390,
+      "afterStockSwitch": "percent",
+      "afterIntervalSwitch": "percent",
+      "singleRangeControlsHeight": 42,
+      "rangeButtons": 0,
+      "rangeLabel": "1日",
+      "typeAndRangeChangesRetainScale": true,
+      "allScaleChoicesSurviveReload": true,
+      "renderedPercentAxisVerified": true,
+      "horizontalZoomRetainedOnScaleChange": true,
+      "crossTabChoiceSynced": true
+    },
+    {
+      "width": 1024,
+      "afterStockSwitch": "percent",
+      "afterIntervalSwitch": "percent",
+      "singleRangeControlsHeight": 36,
+      "rangeButtons": 0,
+      "rangeLabel": "1日",
+      "typeAndRangeChangesRetainScale": true,
+      "allScaleChoicesSurviveReload": true,
+      "renderedPercentAxisVerified": true,
+      "horizontalZoomRetainedOnScaleChange": true,
+      "crossTabChoiceSynced": true
+    },
+    {
+      "width": 1440,
+      "afterStockSwitch": "percent",
+      "afterIntervalSwitch": "percent",
+      "singleRangeControlsHeight": 36,
+      "rangeButtons": 0,
+      "rangeLabel": "1日",
+      "typeAndRangeChangesRetainScale": true,
+      "allScaleChoicesSurviveReload": true,
+      "renderedPercentAxisVerified": true,
+      "horizontalZoomRetainedOnScaleChange": true,
+      "crossTabChoiceSynced": true
+    }
+  ]
+}

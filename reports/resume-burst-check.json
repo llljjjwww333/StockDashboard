@@ -1,0 +1,27 @@
+{
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5175",
+  "checked_at": "2026-11-08T06:22:56.436Z",
+  "report": [
+    {
+      "width": 1440,
+      "historyRequestsForOneRestore": 1,
+      "candles": 81,
+      "cameraRetained": true,
+      "quoteRequestsForOneRestore": 1,
+      "duplicateAfterCompletionIgnored": true,
+      "rapidSecondActivationRefreshed": true,
+      "scheduledRefreshContinues": true
+    },
+    {
+      "width": 390,
+      "historyRequestsForOneRestore": 1,
+      "candles": 81,
+      "cameraRetained": true,
+      "quoteRequestsForOneRestore": 1,
+      "duplicateAfterCompletionIgnored": true,
+      "rapidSecondActivationRefreshed": true,
+      "scheduledRefreshContinues": true
+    }
+  ]
+}

@@ -8,17 +8,33 @@ const fs = require('node:fs');
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
+  await page.route('**/api/v1/news?*', route => route.fulfill({ json: {
+    market: 'ALL', updated_at: '2026-11-01T08:00:00Z', keywords: [], items: [
+      ['Visible snapshot market', 'Browser wire'], ['Other company', 'Browser wire'], ['Different source market', 'Other wire'],
+    ].map(([title, source]) => ({ title, source, summary: 'Test data', published_at: '2026-11-01T08:00:00Z', market: 'ALL' })),
+  } }));
   await page.route('**/api/v1/stocks/*/history?*', async route => {
     const url = new URL(route.request().url());
     const response = await route.fetch({ url: 'http://127.0.0.1:8002' + url.pathname + url.search });
-    await route.fulfill({ response });
+    const period = url.searchParams.get('period');
+    if (!response.ok() || !['1mo', '1y'].includes(period)) return route.fulfill({ response });
+    const history = await response.json();
+    for (const bar of history.data) for (const field of ['open', 'high', 'low', 'close']) bar[field] += 50;
+    if (period === '1mo') history.data = history.data.slice(0, 30);
+    else {
+      const first = history.data[0];
+      const earlier = Array.from({ length: 60 }, (_, i) => ({ ...first,
+        timestamp: new Date(Date.parse(first.timestamp) - (60 - i) * 86400000).toISOString() }));
+      history.data = [...earlier, ...history.data];
+    }
+    await route.fulfill({ response, json: history });
   });
   await page.route('**/api/v1/ai/**', async route => {
     const path = new URL(route.request().url()).pathname;
     const response = await route.fetch({ url: 'http://127.0.0.1:8002' + path, timeout: 90000 });
     await route.fulfill({ response });
   });
-  await page.goto('http://127.0.0.1:5173');
+  await page.goto(process.env.PREVIEW_URL || 'http://127.0.0.1:5173');
   await page.getByRole('button', { name: '1月', exact: true }).click();
   await page.locator('.market-chart svg').waitFor({ timeout: 25000 });
   const settings = async () => {
@@ -37,6 +53,13 @@ const fs = require('node:fs');
   await page.getByRole('button', { name: '保存并使用' }).click();
   assert(!(await page.evaluate(() => localStorage.getItem('marketdesk:ai-profiles:v1'))).includes('fixture-secret-key'));
   await close();
+  const indicators = page.getByRole('button', { name: /^指标/ });
+  await indicators.click();
+  await page.getByRole('checkbox', { name: 'MA60', exact: true }).check();
+  await indicators.click();
+  const ma60 = page.locator('.indicator-legend span').filter({ hasText: /^MA60 \d/ });
+  await ma60.waitFor();
+  const displayedMa60 = Number((await ma60.innerText()).split(' ').at(-1));
   await page.getByRole('button', { name: 'AI 分析', exact: true }).click();
   await page.getByRole('region', { name: 'AI 分析结果' }).waitFor({ timeout: 20000 });
   assert.equal(await page.locator('.chart-annotation').count(), 2);
@@ -69,6 +92,12 @@ const fs = require('node:fs');
   await page.locator('.analysis-summary').waitFor();
   assert.equal(await page.locator('.chart-annotation').count(), 2);
   await page.locator('.primary-nav button').filter({ hasText: '情报' }).click();
+  const search = page.getByRole('textbox', { name: '筛选财经新闻' });
+  await page.getByLabel('新闻来源', { exact: true }).selectOption('Browser wire');
+  await search.fill('no matching story');
+  assert(await page.getByRole('button', { name: 'AI 分析', exact: true }).isDisabled());
+  await search.fill('  Market  ');
+  assert.equal(await page.locator('.news-feed button').count(), 1);
   await page.getByRole('button', { name: 'AI 分析', exact: true }).click();
   await page.locator('.news-page .analysis-summary').waitFor();
   await page.screenshot({ path: '.local/ai-news-test.png', fullPage: true });
@@ -90,8 +119,13 @@ const fs = require('node:fs');
   await page.getByText('API Key 无效', { exact: true }).waitFor();
   const calls = await (await page.request.get('http://127.0.0.1:8002/test-calls')).json();
   assert(calls.some(c => c.scope === 'chart' && c.period === '1d' && c.interval === '1m' && c.bar_count === 40));
-  assert(calls.some(c => c.scope === 'chart' && c.period === '1mo' && c.bar_count === 80));
-  assert(calls.some(c => c.protocol === 'anthropic' && c.scope === 'news' && c.news_count === 2));
+  const daily = calls.find(c => c.scope === 'chart' && c.period === '1mo');
+  assert.equal(daily?.bar_count, 30);
+  assert.equal(daily.first_close, 350.2);
+  assert.equal(Number(daily.indicators.ma60.toFixed(2)), displayedMa60);
+  assert.equal(daily.indicators.macd_histogram, 2 * (daily.indicators.macd - daily.indicators.macd_signal));
+  const newsCall = calls.find(c => c.protocol === 'anthropic' && c.scope === 'news');
+  assert.deepEqual(newsCall?.news_titles, ['Visible snapshot market']);
   assert.equal(errors.length, 0, errors.join('\n'));
   const report = { checked_at: new Date().toISOString(), scope: 'Controlled provider and data, no real API keys or model efficacy claims',
     provider_test: true, profile_switch: true, chart_annotations: true, invalid_annotations_rejected: true,

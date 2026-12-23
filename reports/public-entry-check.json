@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-11-09T07:42:30.346Z",
+  "url": "https://hash-tickets-realm-song.trycloudflare.com",
+  "httpStatus": 200,
+  "summary": "AAPL · 多状态自适应 14 / 60 / 25 / 3 / 3\n2026-02-11 — 2026-11-06\n187 交易日\nTencent Finance · qfq · 缓存\n\n保存结果\n导出\n参数快照",
+  "metrics": "策略收益\n-14.63%\n买入持有\n24.73%\n最大回撤\n18.24%\n夏普比率\n-1.15\n已平仓胜率\n25.00%\n盈利因子\n0.16",
+  "strategies": 16,
+  "sweepRows": 9,
+  "strategyRows": 16,
+  "experimentSummary": "AAPL · 多状态自适应\n样本内 2026-02-11 — 2026-08-18\n样本外 2026-08-19 — 2026-11-06\n16 / 16 组完成 · 已完成",
+  "aiBuilderAvailable": true,
+  "adaptiveBacktest": true,
+  "independentSimulation": true,
+  "simulationSearch": true,
+  "simulationReload": true,
+  "generationEndpointStatus": 422,
+  "errors": [],
+  "realProviderData": true,
+  "historyCached": true
+}

@@ -1,0 +1,84 @@
+{
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5173",
+  "report": [
+    {
+      "width": 1440,
+      "undoRedoAndClear": true,
+      "keyboardShortcuts": true,
+      "settingsTypingIsolated": true,
+      "chartZoomRetained": true,
+      "historyAcrossPeriodsAndStocks": true,
+      "savedLinesSurviveReload": true,
+      "externalEditsDoNotReuseUndo": true,
+      "corruptExternalEditsIgnored": true,
+      "englishLabels": true,
+      "compactMenu": false
+    },
+    {
+      "width": 1024,
+      "undoRedoAndClear": true,
+      "keyboardShortcuts": true,
+      "settingsTypingIsolated": true,
+      "chartZoomRetained": true,
+      "historyAcrossPeriodsAndStocks": true,
+      "savedLinesSurviveReload": true,
+      "externalEditsDoNotReuseUndo": true,
+      "corruptExternalEditsIgnored": true,
+      "englishLabels": true,
+      "compactMenu": false
+    },
+    {
+      "width": 768,
+      "undoRedoAndClear": true,
+      "keyboardShortcuts": true,
+      "settingsTypingIsolated": true,
+      "chartZoomRetained": true,
+      "historyAcrossPeriodsAndStocks": true,
+      "savedLinesSurviveReload": true,
+      "externalEditsDoNotReuseUndo": true,
+      "corruptExternalEditsIgnored": true,
+      "englishLabels": true,
+      "compactMenu": false
+    },
+    {
+      "width": 640,
+      "undoRedoAndClear": true,
+      "keyboardShortcuts": true,
+      "settingsTypingIsolated": true,
+      "chartZoomRetained": true,
+      "historyAcrossPeriodsAndStocks": true,
+      "savedLinesSurviveReload": true,
+      "externalEditsDoNotReuseUndo": true,
+      "corruptExternalEditsIgnored": true,
+      "englishLabels": true,
+      "compactMenu": false
+    },
+    {
+      "width": 390,
+      "undoRedoAndClear": true,
+      "keyboardShortcuts": true,
+      "settingsTypingIsolated": true,
+      "chartZoomRetained": true,
+      "historyAcrossPeriodsAndStocks": true,
+      "savedLinesSurviveReload": true,
+      "externalEditsDoNotReuseUndo": true,
+      "corruptExternalEditsIgnored": true,
+      "englishLabels": true,
+      "compactMenu": true
+    },
+    {
+      "width": 320,
+      "undoRedoAndClear": true,
+      "keyboardShortcuts": true,
+      "settingsTypingIsolated": true,
+      "chartZoomRetained": true,
+      "historyAcrossPeriodsAndStocks": true,
+      "savedLinesSurviveReload": true,
+      "externalEditsDoNotReuseUndo": true,
+      "corruptExternalEditsIgnored": true,
+      "englishLabels": true,
+      "compactMenu": true
+    }
+  ]
+}

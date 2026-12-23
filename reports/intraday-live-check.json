@@ -1,0 +1,218 @@
+[
+  {
+    "ticker": "600519",
+    "source": "Tencent Finance",
+    "as_of": "2026-10-30T15:00:00+08:00",
+    "fetched_at": "2026-11-01T13:21:12.203370+00:00",
+    "stale": false,
+    "interval": "1m",
+    "price_type": "snapshot",
+    "adjustment": "none",
+    "reference_price": 1354.0,
+    "period": "1d",
+    "count": 242,
+    "days": [
+      "2026-10-30"
+    ],
+    "first": {
+      "timestamp": "2026-10-30T09:30:00+08:00",
+      "open": 1363.0,
+      "high": 1363.0,
+      "low": 1363.0,
+      "close": 1363.0,
+      "volume": 153400,
+      "average_price": 1363.0
+    },
+    "last": {
+      "timestamp": "2026-10-30T15:00:00+08:00",
+      "open": 1392.05,
+      "high": 1392.05,
+      "low": 1392.05,
+      "close": 1392.05,
+      "volume": 254600,
+      "average_price": 1377.900081582592
+    }
+  },
+  {
+    "ticker": "600519",
+    "source": "Tencent Finance",
+    "as_of": "2026-10-30T15:00:00+08:00",
+    "fetched_at": "2026-11-01T13:21:13.432819+00:00",
+    "stale": false,
+    "interval": "1m",
+    "price_type": "snapshot",
+    "adjustment": "none",
+    "reference_price": 1335.0,
+    "period": "5d",
+    "count": 1210,
+    "days": [
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30"
+    ],
+    "first": {
+      "timestamp": "2026-10-26T09:30:00+08:00",
+      "open": 1325.4,
+      "high": 1325.4,
+      "low": 1325.4,
+      "close": 1325.4,
+      "volume": 90500,
+      "average_price": 1325.4
+    },
+    "last": {
+      "timestamp": "2026-10-30T15:00:00+08:00",
+      "open": 1392.05,
+      "high": 1392.05,
+      "low": 1392.05,
+      "close": 1392.05,
+      "volume": 254600,
+      "average_price": 1377.900081582592
+    }
+  },
+  {
+    "ticker": "AAPL",
+    "source": "Tencent Finance",
+    "as_of": "2026-10-30T16:00:00-04:00",
+    "fetched_at": "2026-11-01T13:21:14.323590+00:00",
+    "stale": false,
+    "interval": "1m",
+    "price_type": "snapshot",
+    "adjustment": "none",
+    "reference_price": 348.91,
+    "period": "1d",
+    "count": 391,
+    "days": [
+      "2026-10-30"
+    ],
+    "first": {
+      "timestamp": "2026-10-30T09:30:00-04:00",
+      "open": 348.32,
+      "high": 348.32,
+      "low": 348.32,
+      "close": 348.32,
+      "volume": 2544270,
+      "average_price": null
+    },
+    "last": {
+      "timestamp": "2026-10-30T16:00:00-04:00",
+      "open": 344.63,
+      "high": 344.63,
+      "low": 344.63,
+      "close": 344.63,
+      "volume": 20878616,
+      "average_price": null
+    }
+  },
+  {
+    "ticker": "AAPL",
+    "source": "Tencent Finance",
+    "as_of": "2026-10-30T16:00:00-04:00",
+    "fetched_at": "2026-11-01T13:21:15.717292+00:00",
+    "stale": false,
+    "interval": "1m",
+    "price_type": "snapshot",
+    "adjustment": "none",
+    "reference_price": 347.73,
+    "period": "5d",
+    "count": 1955,
+    "days": [
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30"
+    ],
+    "first": {
+      "timestamp": "2026-10-26T09:30:00-04:00",
+      "open": 344.18,
+      "high": 344.18,
+      "low": 344.18,
+      "close": 344.18,
+      "volume": 765363,
+      "average_price": null
+    },
+    "last": {
+      "timestamp": "2026-10-30T16:00:00-04:00",
+      "open": 344.63,
+      "high": 344.63,
+      "low": 344.63,
+      "close": 344.63,
+      "volume": 20878616,
+      "average_price": null
+    }
+  },
+  {
+    "ticker": "510300",
+    "source": "Tencent Finance",
+    "as_of": "2026-10-30T15:00:00+08:00",
+    "fetched_at": "2026-11-01T13:21:15.664903+00:00",
+    "stale": false,
+    "interval": "1m",
+    "price_type": "snapshot",
+    "adjustment": "none",
+    "reference_price": 4.111,
+    "period": "1d",
+    "count": 242,
+    "days": [
+      "2026-10-30"
+    ],
+    "first": {
+      "timestamp": "2026-10-30T09:30:00+08:00",
+      "open": 4.059,
+      "high": 4.059,
+      "low": 4.059,
+      "close": 4.059,
+      "volume": 10884400,
+      "average_price": 4.059000036749844
+    },
+    "last": {
+      "timestamp": "2026-10-30T15:00:00+08:00",
+      "open": 4.065,
+      "high": 4.065,
+      "low": 4.065,
+      "close": 4.065,
+      "volume": 12550200,
+      "average_price": 4.07663281966117
+    }
+  },
+  {
+    "ticker": "510300",
+    "source": "Tencent Finance",
+    "as_of": "2026-10-30T15:00:00+08:00",
+    "fetched_at": "2026-11-01T13:21:18.365899+00:00",
+    "stale": false,
+    "interval": "1m",
+    "price_type": "snapshot",
+    "adjustment": "none",
+    "reference_price": 4.178,
+    "period": "5d",
+    "count": 1210,
+    "days": [
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30"
+    ],
+    "first": {
+      "timestamp": "2026-10-26T09:30:00+08:00",
+      "open": 4.155,
+      "high": 4.155,
+      "low": 4.155,
+      "close": 4.155,
+      "volume": 15127500,
+      "average_price": 4.155000033052388
+    },
+    "last": {
+      "timestamp": "2026-10-30T15:00:00+08:00",
+      "open": 4.065,
+      "high": 4.065,
+      "low": 4.065,
+      "close": 4.065,
+      "volume": 12550200,
+      "average_price": 4.07663281966117
+    }
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "base": "http://127.0.0.1:5176",
+    "engine": "chromium",
+    "width": 1366,
+    "historyBars": 78,
+    "warmupBars": 63,
+    "earliest": "2026-10-21",
+    "testedBars": 15,
+    "screenshotDatesRecovered": true,
+    "oldReportCollapsed": true,
+    "parametersUnchanged": true,
+    "datesPersistAfterReload": true,
+    "shortHistoryCanLoadLongerRange": true,
+    "outsideEndRecovered": true,
+    "noAiCalls": true,
+    "errors": []
+  },
+  {
+    "base": "http://127.0.0.1:5176",
+    "engine": "webkit",
+    "width": 1024,
+    "historyBars": 78,
+    "warmupBars": 63,
+    "earliest": "2026-10-21",
+    "testedBars": 15,
+    "screenshotDatesRecovered": true,
+    "oldReportCollapsed": true,
+    "parametersUnchanged": true,
+    "datesPersistAfterReload": true,
+    "shortHistoryCanLoadLongerRange": true,
+    "outsideEndRecovered": true,
+    "noAiCalls": true,
+    "errors": []
+  },
+  {
+    "base": "http://127.0.0.1:5176",
+    "engine": "webkit",
+    "width": 390,
+    "historyBars": 78,
+    "warmupBars": 63,
+    "earliest": "2026-10-21",
+    "testedBars": 15,
+    "screenshotDatesRecovered": true,
+    "oldReportCollapsed": true,
+    "parametersUnchanged": true,
+    "datesPersistAfterReload": true,
+    "shortHistoryCanLoadLongerRange": true,
+    "outsideEndRecovered": true,
+    "noAiCalls": true,
+    "errors": []
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-01T13:49:09.365Z",
+  "status": 200,
+  "cache": "no-store",
+  "chartHeight": 390,
+  "axisFont": "12px",
+  "candleBodyWidth": "28",
+  "aiInHeader": 1,
+  "oldToolbar": 0,
+  "periods": [
+    "分时",
+    "五日",
+    "1月",
+    "3月",
+    "1年"
+  ],
+  "font": "\"DM Sans\", \"Noto Sans SC\", \"Segoe UI\", \"Microsoft YaHei\", \"PingFang SC\", sans-serif",
+  "errors": []
+}

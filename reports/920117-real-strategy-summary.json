@@ -1,0 +1,178 @@
+{
+  "ticker": "920117",
+  "source": "Eastmoney",
+  "stale": false,
+  "adjustment": "qfq",
+  "start": "2026-08-24",
+  "trainEnd": "2026-10-09",
+  "validationStart": "2026-10-12",
+  "end": "2026-11-06",
+  "rows": [
+    {
+      "kind": "adaptive",
+      "error": "历史不足。"
+    },
+    {
+      "kind": "sma",
+      "train": -0.12701169934999945,
+      "validation": 0,
+      "trainTrades": 4,
+      "validationTrades": 0,
+      "validationDrawdown": 0
+    },
+    {
+      "kind": "ema",
+      "train": -0.14431003696999978,
+      "validation": 0,
+      "trainTrades": 4,
+      "validationTrades": 0,
+      "validationDrawdown": 0
+    },
+    {
+      "kind": "macd",
+      "error": "历史不足。"
+    },
+    {
+      "kind": "breakout",
+      "train": 0,
+      "validation": 0,
+      "trainTrades": 0,
+      "validationTrades": 0,
+      "validationDrawdown": 0
+    },
+    {
+      "kind": "keltner",
+      "train": 0,
+      "validation": 0,
+      "trainTrades": 0,
+      "validationTrades": 0,
+      "validationDrawdown": 0
+    },
+    {
+      "kind": "supertrend",
+      "train": 0,
+      "validation": 0,
+      "trainTrades": 0,
+      "validationTrades": 0,
+      "validationDrawdown": 0
+    },
+    {
+      "kind": "adx",
+      "error": "历史不足。"
+    },
+    {
+      "kind": "momentum",
+      "error": "历史不足。"
+    },
+    {
+      "kind": "bands",
+      "train": 0,
+      "validation": -0.09036818359999987,
+      "trainTrades": 0,
+      "validationTrades": 1,
+      "validationDrawdown": 0.14652702458844002
+    },
+    {
+      "kind": "rsi",
+      "train": 0,
+      "validation": 0,
+      "trainTrades": 0,
+      "validationTrades": 0,
+      "validationDrawdown": 0
+    },
+    {
+      "kind": "stochastic",
+      "train": 0.020541528350000116,
+      "validation": 0.06123287943000011,
+      "trainTrades": 4,
+      "validationTrades": 5,
+      "validationDrawdown": 0.04575822412393782
+    },
+    {
+      "kind": "cci",
+      "train": 0.0799320439800002,
+      "validation": -0.14334459179999992,
+      "trainTrades": 2,
+      "validationTrades": 1,
+      "validationDrawdown": 0.17526459179999987
+    },
+    {
+      "kind": "williams",
+      "train": -0.03751047365999982,
+      "validation": -0.13382558229999997,
+      "trainTrades": 2,
+      "validationTrades": 1,
+      "validationDrawdown": 0.1666409580051743
+    },
+    {
+      "kind": "volume",
+      "error": "历史不足。"
+    },
+    {
+      "kind": "obv",
+      "error": "历史不足。"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:5176/api/v1/stocks/920117/history?period=1y&interval=1d",
+      "source": "Eastmoney",
+      "stale": false,
+      "adjustment": "qfq",
+      "interval": "1d",
+      "bars": 77,
+      "first": "2026-07-16T00:00:00+08:00",
+      "last": "2026-11-09T00:00:00+08:00"
+    }
+  ],
+  "errors": [],
+  "selectionTrials": {
+    "defaultStrategies": 16,
+    "stochasticParameters": 9,
+    "selectedAfterViewingResults": true
+  },
+  "selectedAfterComparison": {
+    "kind": "stochastic",
+    "config": {
+      "kind": "stochastic",
+      "fast": 5,
+      "slow": 2,
+      "capital": 100000,
+      "feeBps": 10,
+      "slippageBps": 10,
+      "positionPct": 100,
+      "stopLossPct": 0,
+      "takeProfitPct": 0,
+      "lotSize": 100,
+      "bandWidth": 2,
+      "startDate": "2026-08-24",
+      "endDate": "2026-11-06",
+      "liquidateEnd": false,
+      "signalPeriod": 9,
+      "entryThreshold": 20,
+      "exitThreshold": 80,
+      "atrMultiplier": 2,
+      "adxThreshold": 25,
+      "volumeMultiplier": 1.5,
+      "momentumThreshold": 0,
+      "rules": null,
+      "regimeMethods": {
+        "trend": "ema",
+        "range": "bands",
+        "volatile": "breakout",
+        "defensive": "cash"
+      }
+    },
+    "totalReturn": 0.032326657140000714,
+    "benchmarkReturn": -0.24649712306999982,
+    "maxDrawdown": 0.10894865463248804,
+    "fills": 12,
+    "closedTrades": 6,
+    "totalFees": 1240.664286,
+    "finalEquity": 103232.66571400008,
+    "source": "Eastmoney",
+    "stale": false,
+    "start": "2026-08-24T00:00:00+08:00",
+    "end": "2026-11-06T00:00:00+08:00"
+  }
+}

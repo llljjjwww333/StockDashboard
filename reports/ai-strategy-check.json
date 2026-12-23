@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "endToEndProviderTransport": true,
+    "evidenceFromServer": true,
+    "dailySnapshotAndIndicators": true,
+    "editableCompositeRules": true,
+    "editorRetainedAcrossTabs": true,
+    "applyBacktestSaveExportReplay": true,
+    "noSecretsInExports": true,
+    "customRiskSweep": true,
+    "invalidProviderOutputRejected": true,
+    "cancelledLateResultIgnored": true,
+    "chatAndMessages": true,
+    "contextSwitches": true,
+    "invalidRuleCannotApply": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "endToEndProviderTransport": true,
+    "evidenceFromServer": true,
+    "dailySnapshotAndIndicators": true,
+    "editableCompositeRules": true,
+    "editorRetainedAcrossTabs": true,
+    "applyBacktestSaveExportReplay": true,
+    "noSecretsInExports": true,
+    "customRiskSweep": true,
+    "invalidProviderOutputRejected": true,
+    "cancelledLateResultIgnored": true,
+    "chatAndMessages": true,
+    "contextSwitches": true,
+    "invalidRuleCannotApply": true,
+    "errors": []
+  }
+]

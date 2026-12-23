@@ -1,0 +1,12 @@
+{
+  "public": "https://variables-fact-tin-stan.trycloudflare.com",
+  "entry": "/assets/index-CVQj4KsE.js",
+  "matchesCurrentBuild": true,
+  "newsCount": 200,
+  "liveSources": [
+    "PANews",
+    "ChainCatcher",
+    "CoinDesk",
+    "Cointelegraph"
+  ]
+}

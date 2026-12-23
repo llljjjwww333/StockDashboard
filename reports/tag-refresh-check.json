@@ -1,0 +1,28 @@
+{
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5175",
+  "report": [
+    {
+      "width": 1440,
+      "initialTagCalls": 7,
+      "afterThreeStockSwitches": 7,
+      "afterThreeRestores": 7,
+      "afterReload": 7,
+      "historyRefreshesDuringRestores": 3,
+      "expiryRefreshesVisibleTags": true,
+      "cachedTagsSurviveApiOutage": true,
+      "oldSourceSnapshotDoesNotCauseRequestLoop": true
+    },
+    {
+      "width": 390,
+      "initialTagCalls": 2,
+      "afterThreeStockSwitches": 2,
+      "afterThreeRestores": 2,
+      "afterReload": 2,
+      "historyRefreshesDuringRestores": 3,
+      "expiryRefreshesVisibleTags": true,
+      "cachedTagsSurviveApiOutage": true,
+      "oldSourceSnapshotDoesNotCauseRequestLoop": true
+    }
+  ]
+}

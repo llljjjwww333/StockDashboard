@@ -1,0 +1,77 @@
+[
+  {
+    "width": 1440,
+    "views": [
+      {
+        "view": "overview",
+        "noExtraHistory": true,
+        "headingVisible": true,
+        "nextTabInMain": true
+      },
+      {
+        "view": "markets",
+        "noExtraHistory": true,
+        "headingVisible": true,
+        "nextTabInMain": true
+      },
+      {
+        "view": "news",
+        "noExtraHistory": true,
+        "headingVisible": true,
+        "nextTabInMain": true
+      }
+    ],
+    "outline": "solid",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "views": [
+      {
+        "view": "overview",
+        "noExtraHistory": true,
+        "headingVisible": true,
+        "nextTabInMain": true
+      },
+      {
+        "view": "markets",
+        "noExtraHistory": true,
+        "headingVisible": true,
+        "nextTabInMain": true
+      },
+      {
+        "view": "news",
+        "noExtraHistory": true,
+        "headingVisible": true,
+        "nextTabInMain": true
+      }
+    ],
+    "outline": "solid",
+    "errors": []
+  },
+  {
+    "width": 320,
+    "views": [
+      {
+        "view": "overview",
+        "noExtraHistory": true,
+        "headingVisible": true,
+        "nextTabInMain": true
+      },
+      {
+        "view": "markets",
+        "noExtraHistory": true,
+        "headingVisible": true,
+        "nextTabInMain": true
+      },
+      {
+        "view": "news",
+        "noExtraHistory": true,
+        "headingVisible": true,
+        "nextTabInMain": true
+      }
+    ],
+    "outline": "solid",
+    "errors": []
+  }
+]

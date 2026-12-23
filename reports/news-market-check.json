@@ -1,0 +1,59 @@
+[
+  {
+    "width": 1440,
+    "markets": [
+      "ALL",
+      "US",
+      "CN",
+      "CN",
+      "CN",
+      "ALL"
+    ],
+    "size": {
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    "errors": [],
+    "lateOtherMarketIgnored": true,
+    "selectedMarketInAnalysis": true,
+    "historyAndReload": true
+  },
+  {
+    "width": 390,
+    "markets": [
+      "ALL",
+      "US",
+      "CN",
+      "CN",
+      "CN",
+      "ALL"
+    ],
+    "size": {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "errors": [],
+    "lateOtherMarketIgnored": true,
+    "selectedMarketInAnalysis": true,
+    "historyAndReload": true
+  },
+  {
+    "width": 320,
+    "markets": [
+      "ALL",
+      "US",
+      "CN",
+      "CN",
+      "CN",
+      "ALL"
+    ],
+    "size": {
+      "width": 320,
+      "scrollWidth": 320
+    },
+    "errors": [],
+    "lateOtherMarketIgnored": true,
+    "selectedMarketInAnalysis": true,
+    "historyAndReload": true
+  }
+]

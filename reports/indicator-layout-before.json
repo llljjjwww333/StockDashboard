@@ -1,0 +1,37 @@
+{
+  "width": 1440,
+  "before": {
+    "weights": {
+      "main": 8,
+      "volume": 3.4,
+      "macd": 2.6,
+      "rsi": 1.7
+    },
+    "seriesRetained": true,
+    "range": {
+      "from": 4.293742636363632,
+      "to": 99.65737899999999
+    },
+    "cursor": {
+      "time": 1780905600
+    },
+    "count": 4
+  },
+  "after": {
+    "weights": {
+      "main": 4.6,
+      "volume": 1,
+      "macd": 1.35,
+      "rsi": 1.35
+    },
+    "seriesRetained": false,
+    "range": {
+      "from": 4.293742636363632,
+      "to": 99.65737899999999
+    },
+    "cursor": {
+      "time": 1780905600
+    },
+    "count": 4
+  }
+}

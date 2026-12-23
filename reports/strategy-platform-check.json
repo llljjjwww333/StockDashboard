@@ -1,0 +1,43 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "strategies": 16,
+    "parameterFields": true,
+    "catalogFilterSearch": true,
+    "allStrategiesRunnable": true,
+    "gridSweep": 9,
+    "heatmapAndExport": true,
+    "consistentSampleDates": true,
+    "trainingOnlyRanking": true,
+    "invalidPreservesResults": true,
+    "cancellation": true,
+    "batchStrategies": 16,
+    "applyAndSave": true,
+    "persistedReplay": true,
+    "englishLight": true,
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "strategies": 16,
+    "parameterFields": true,
+    "catalogFilterSearch": true,
+    "allStrategiesRunnable": true,
+    "gridSweep": 9,
+    "heatmapAndExport": true,
+    "consistentSampleDates": true,
+    "trainingOnlyRanking": true,
+    "invalidPreservesResults": true,
+    "cancellation": true,
+    "batchStrategies": 16,
+    "applyAndSave": true,
+    "persistedReplay": true,
+    "englishLight": true,
+    "errors": []
+  },
+  {
+    "rejectsSnapshotInBacktestAndExperiments": true
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "ticker": "600519",
+      "start": "2026-10-01T10:30:00+08:00",
+      "expectedPhase": "休市",
+      "historyRequestsIn41Seconds": 2,
+      "requestGaps": [
+        30018
+      ],
+      "oldHolidayQuoteNotMislabeled": true,
+      "earlyCloseAndLateClose": false,
+      "width": 1440
+    },
+    {
+      "ticker": "510300",
+      "start": "2026-02-23T10:30:00+08:00",
+      "expectedPhase": "休市",
+      "historyRequestsIn41Seconds": 2,
+      "requestGaps": [
+        30110
+      ],
+      "oldHolidayQuoteNotMislabeled": true,
+      "earlyCloseAndLateClose": false,
+      "width": 390
+    },
+    {
+      "ticker": "600519",
+      "start": "2026-02-24T10:30:00+08:00",
+      "expectedPhase": "交易时段",
+      "historyRequestsIn41Seconds": 7,
+      "requestGaps": [
+        5015,
+        14921,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "oldHolidayQuoteNotMislabeled": false,
+      "earlyCloseAndLateClose": false,
+      "width": 1024
+    },
+    {
+      "ticker": "AAPL",
+      "start": "2026-11-26T10:30:00-05:00",
+      "expectedPhase": "休市",
+      "historyRequestsIn41Seconds": 2,
+      "requestGaps": [
+        30025
+      ],
+      "oldHolidayQuoteNotMislabeled": true,
+      "earlyCloseAndLateClose": false,
+      "width": 390
+    },
+    {
+      "ticker": "AAPL",
+      "start": "2026-11-27T12:59:00-05:00",
+      "expectedPhase": "交易时段",
+      "historyRequestsIn41Seconds": 7,
+      "requestGaps": [
+        5053,
+        14878,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "oldHolidayQuoteNotMislabeled": false,
+      "earlyCloseAndLateClose": true,
+      "width": 1440
+    },
+    {
+      "ticker": "AAPL",
+      "start": "2026-07-02T14:00:00-04:00",
+      "expectedPhase": "交易时段",
+      "historyRequestsIn41Seconds": 7,
+      "requestGaps": [
+        5057,
+        14851,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "oldHolidayQuoteNotMislabeled": false,
+      "earlyCloseAndLateClose": false,
+      "width": 1024
+    }
+  ]
+}

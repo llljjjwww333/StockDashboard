@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-11-06T14:10:53.794119+00:00",
+  "url": "https://barnes-distribute-organized-nil.trycloudflare.com",
+  "html_status": 200,
+  "assets": [
+    {
+      "asset": "/assets/ProfessionalChart-Dxm-WK2i.css",
+      "status": 200,
+      "sha256": "dea0409dd693e64775fa26ed03d8e0fb664b926e5c1c8b9048eca3d784eaefa1",
+      "matches_local_build": true
+    },
+    {
+      "asset": "/assets/ProfessionalChart-_FMKk5Ei.js",
+      "status": 200,
+      "sha256": "2374a455abe92852e31031f825cdba5568525231966a4e1d0dcd4b8d696b9441",
+      "matches_local_build": true
+    },
+    {
+      "asset": "/assets/index-CQ5Hfzmo.css",
+      "status": 200,
+      "sha256": "8d10208fa1b024a2cf23f04dc4700517e37df6920b625c3e30ed59091aeddac2",
+      "matches_local_build": true
+    },
+    {
+      "asset": "/assets/index-CototSp8.js",
+      "status": 200,
+      "sha256": "8ac623c1234dd3672cd6e548769c97b33b1cc75bc7048ff8b5e3795fc4a8ba6c",
+      "matches_local_build": true
+    }
+  ],
+  "matches_local_build": true
+}

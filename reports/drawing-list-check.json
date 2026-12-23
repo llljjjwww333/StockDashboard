@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-11-06T14:11:15.187Z",
+  "controlled": true,
+  "preview_url": "http://127.0.0.1:5175",
+  "results": [
+    {
+      "width": 1440,
+      "offscreenLineRetrieved": true,
+      "overlappingLinesEditedSeparately": true,
+      "rawPrices": true,
+      "keyboardNavigation": true,
+      "boundedScrollableList": true,
+      "clearUndoAndSingleDelete": true,
+      "cameraRetained": true,
+      "outsideDismissAndEscape": true,
+      "fullscreenEscapeOrder": true,
+      "shortViewport": false,
+      "externalListUpdates": true,
+      "lightThemeAndEnglish": true
+    },
+    {
+      "width": 768,
+      "offscreenLineRetrieved": true,
+      "overlappingLinesEditedSeparately": true,
+      "rawPrices": true,
+      "keyboardNavigation": true,
+      "boundedScrollableList": true,
+      "clearUndoAndSingleDelete": true,
+      "cameraRetained": true,
+      "outsideDismissAndEscape": true,
+      "fullscreenEscapeOrder": true,
+      "shortViewport": true,
+      "externalListUpdates": true,
+      "lightThemeAndEnglish": true
+    },
+    {
+      "width": 390,
+      "offscreenLineRetrieved": true,
+      "overlappingLinesEditedSeparately": true,
+      "rawPrices": true,
+      "keyboardNavigation": true,
+      "boundedScrollableList": true,
+      "clearUndoAndSingleDelete": true,
+      "cameraRetained": true,
+      "outsideDismissAndEscape": true,
+      "fullscreenEscapeOrder": true,
+      "shortViewport": true,
+      "externalListUpdates": true,
+      "lightThemeAndEnglish": true
+    },
+    {
+      "width": 320,
+      "offscreenLineRetrieved": true,
+      "overlappingLinesEditedSeparately": true,
+      "rawPrices": true,
+      "keyboardNavigation": true,
+      "boundedScrollableList": true,
+      "clearUndoAndSingleDelete": true,
+      "cameraRetained": true,
+      "outsideDismissAndEscape": true,
+      "fullscreenEscapeOrder": true,
+      "shortViewport": true,
+      "externalListUpdates": true,
+      "lightThemeAndEnglish": true
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "width": 1440,
+    "riskAndDates": true,
+    "allMetrics": true,
+    "drawdownInspector": true,
+    "monthlyReturns": true,
+    "fills": true,
+    "roundLots": true,
+    "saveCompareExportImport": true,
+    "rejectsInvalidImport": true,
+    "ignoresForgedPerformance": true,
+    "navigationAndReload": true,
+    "searchesOtherInstruments": true,
+    "storageFailureRecovery": true,
+    "englishAndLight": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "riskAndDates": true,
+    "allMetrics": true,
+    "drawdownInspector": true,
+    "monthlyReturns": true,
+    "fills": true,
+    "roundLots": true,
+    "saveCompareExportImport": true,
+    "rejectsInvalidImport": true,
+    "ignoresForgedPerformance": true,
+    "navigationAndReload": true,
+    "searchesOtherInstruments": true,
+    "storageFailureRecovery": true,
+    "englishAndLight": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "riskAndDates": true,
+    "allMetrics": true,
+    "drawdownInspector": true,
+    "monthlyReturns": true,
+    "fills": true,
+    "roundLots": true,
+    "saveCompareExportImport": true,
+    "rejectsInvalidImport": true,
+    "ignoresForgedPerformance": true,
+    "navigationAndReload": true,
+    "searchesOtherInstruments": true,
+    "storageFailureRecovery": true,
+    "englishAndLight": true,
+    "noOverflow": true,
+    "errors": []
+  },
+  {
+    "readBlocked": true,
+    "noAutomaticOverwrite": true,
+    "runRemainsAvailable": true,
+    "unreadLibraryPreserved": true
+  }
+]

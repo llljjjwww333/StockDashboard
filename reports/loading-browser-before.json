@@ -1,0 +1,20 @@
+{
+  "firstChartMs": 8613,
+  "timings": [
+    {
+      "url": "https://outlined-applying-wyoming-arbitration.trycloudflare.com/api/v1/stocks/AAPL/history?period=1d&interval=1m",
+      "status": 200,
+      "responseMs": 3307.654
+    },
+    {
+      "url": "https://outlined-applying-wyoming-arbitration.trycloudflare.com/api/v1/stocks/AAPL/history?period=1mo&interval=1d",
+      "status": 200,
+      "responseMs": 1567.213
+    },
+    {
+      "url": "https://outlined-applying-wyoming-arbitration.trycloudflare.com/api/v1/stocks/AAPL/history?period=1y&interval=1d",
+      "status": 200,
+      "responseMs": 1678.108
+    }
+  ]
+}

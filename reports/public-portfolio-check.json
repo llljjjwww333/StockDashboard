@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-09T14:24:49.832Z",
+  "url": "https://groups-recycling-songs-reasoning.trycloudflare.com",
+  "httpStatus": 200,
+  "fundsFirst": true,
+  "independentModules": true,
+  "realStockSearch": true,
+  "individualStrategyView": true,
+  "manualTicket": true,
+  "profitableSnapshotDownload": true,
+  "accountReload": true,
+  "designEndpoint": 422,
+  "reviewEndpoint": 422,
+  "noRealModelCall": true,
+  "errors": []
+}

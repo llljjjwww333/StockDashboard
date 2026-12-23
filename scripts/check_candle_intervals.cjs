@@ -24,7 +24,9 @@ const { readyCandles, candleCount } = require('./chart_assertions.cjs');
     await page.locator('.market-chart[data-mode="line"]').waitFor({ timeout: 45000 });
     await page.getByRole('button', { name: 'K线', exact: true }).click();
     const selector = page.getByRole('combobox', { name: 'K线周期', exact: true });
-    assert.equal(await selector.inputValue(), '1d');
+    assert.equal(await selector.inputValue(), '1m');
+    await page.locator(`${readyCandles}[data-period="1d"][data-interval="1m"]`).waitFor({ timeout: 30000 });
+    await selector.selectOption('1d');
     await page.locator(`${readyCandles}[data-interval="1d"]`).waitFor({ timeout: 30000 });
     for (const ticker of ['AAPL', '600519']) {
       await page.locator('.watch-select').filter({ hasText: ticker }).click();

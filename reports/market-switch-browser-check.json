@@ -1,0 +1,67 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "name": "switch-without-cn-favorites",
+      "ticker": "SH000001",
+      "market": "A 股",
+      "route": "?ticker=SH000001&period=1mo&chart=candles&interval=1d&view=overview&market=CN",
+      "favorites": 1
+    },
+    {
+      "name": "switch-without-us-favorites",
+      "ticker": "SPY",
+      "market": "美股",
+      "route": "?ticker=SPY&period=1mo&chart=candles&interval=1d&view=overview&market=US",
+      "favorites": 1
+    },
+    {
+      "name": "cn-market-link-without-cn-favorites",
+      "ticker": "SH000001",
+      "market": "A 股",
+      "route": "?market=CN&view=overview&ticker=SH000001&period=1d&chart=line",
+      "favorites": 1
+    },
+    {
+      "name": "switch-in-news-then-return",
+      "ticker": "SH000001",
+      "market": "A 股",
+      "route": "?view=overview&market=CN&ticker=SH000001&period=1mo&chart=candles&interval=1d",
+      "favorites": 1
+    },
+    {
+      "name": "cn-news-link-then-open-chart",
+      "ticker": "SH000001",
+      "market": "A 股",
+      "route": "?view=overview&market=CN&ticker=SH000001&period=1d&chart=line",
+      "favorites": 1
+    },
+    {
+      "name": "switch-in-news-prefers-existing-favorite",
+      "ticker": "600519",
+      "market": "A 股",
+      "route": "?view=overview&market=CN&ticker=600519&period=1mo&chart=candles&interval=1d",
+      "favorites": 2
+    },
+    {
+      "name": "remove-current-favorite",
+      "ticker": "AAPL",
+      "market": "美股",
+      "route": "?ticker=AAPL&period=1mo&chart=candles&interval=1d&view=overview&market=US",
+      "favorites": 1,
+      "analysisRetained": true,
+      "cameraRetained": true,
+      "quote": "$152.00"
+    },
+    {
+      "name": "remove-final-favorite",
+      "ticker": "600519",
+      "market": "A 股",
+      "route": "?ticker=600519&period=1mo&chart=candles&interval=1d&view=overview&market=CN",
+      "favorites": 0,
+      "analysisRetained": true,
+      "cameraRetained": true,
+      "quote": "¥152.00"
+    }
+  ]
+}

@@ -1,0 +1,1189 @@
+{
+  "checked_at": "2026-11-08T07:01:50.580Z",
+  "left_navigation_sections": [
+    "AI settings",
+    "Appearance",
+    "Language",
+    "Watchlist backup",
+    "Help"
+  ],
+  "list_before_editor": true,
+  "save_returns_to_list": true,
+  "edit_and_delete": true,
+  "cancel_does_not_save": true,
+  "unsaved_draft_retained": true,
+  "keyboard_navigation": true,
+  "layouts": [
+    {
+      "label": "AI settings",
+      "width": 1440,
+      "nav": {
+        "x": 311,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 455,
+        "bottom": 845,
+        "left": 311
+      },
+      "panel": {
+        "x": 455,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 1129,
+        "bottom": 845,
+        "left": 455
+      },
+      "tabs": [
+        {
+          "x": 321,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 444,
+          "bottom": 188,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 444,
+          "bottom": 236,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 444,
+          "bottom": 284,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 444,
+          "bottom": 348,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 444,
+          "bottom": 396,
+          "left": 321
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Appearance",
+      "width": 1440,
+      "nav": {
+        "x": 311,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 455,
+        "bottom": 845,
+        "left": 311
+      },
+      "panel": {
+        "x": 455,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 1129,
+        "bottom": 845,
+        "left": 455
+      },
+      "tabs": [
+        {
+          "x": 321,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 444,
+          "bottom": 188,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 444,
+          "bottom": 236,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 444,
+          "bottom": 284,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 444,
+          "bottom": 348,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 444,
+          "bottom": 396,
+          "left": 321
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Language",
+      "width": 1440,
+      "nav": {
+        "x": 311,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 455,
+        "bottom": 845,
+        "left": 311
+      },
+      "panel": {
+        "x": 455,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 1129,
+        "bottom": 845,
+        "left": 455
+      },
+      "tabs": [
+        {
+          "x": 321,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 444,
+          "bottom": 188,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 444,
+          "bottom": 236,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 444,
+          "bottom": 284,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 444,
+          "bottom": 348,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 444,
+          "bottom": 396,
+          "left": 321
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Watchlist backup",
+      "width": 1440,
+      "nav": {
+        "x": 311,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 455,
+        "bottom": 845,
+        "left": 311
+      },
+      "panel": {
+        "x": 455,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 1129,
+        "bottom": 845,
+        "left": 455
+      },
+      "tabs": [
+        {
+          "x": 321,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 444,
+          "bottom": 188,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 444,
+          "bottom": 236,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 444,
+          "bottom": 284,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 444,
+          "bottom": 348,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 444,
+          "bottom": 396,
+          "left": 321
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Help",
+      "width": 1440,
+      "nav": {
+        "x": 311,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 455,
+        "bottom": 845,
+        "left": 311
+      },
+      "panel": {
+        "x": 455,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 1129,
+        "bottom": 845,
+        "left": 455
+      },
+      "tabs": [
+        {
+          "x": 321,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 444,
+          "bottom": 188,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 444,
+          "bottom": 236,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 444,
+          "bottom": 284,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 444,
+          "bottom": 348,
+          "left": 321
+        },
+        {
+          "x": 321,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 444,
+          "bottom": 396,
+          "left": 321
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "AI settings",
+      "width": 1024,
+      "nav": {
+        "x": 103,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 247,
+        "bottom": 845,
+        "left": 103
+      },
+      "panel": {
+        "x": 247,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 921,
+        "bottom": 845,
+        "left": 247
+      },
+      "tabs": [
+        {
+          "x": 113,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 236,
+          "bottom": 188,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 236,
+          "bottom": 236,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 236,
+          "bottom": 284,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 236,
+          "bottom": 348,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 236,
+          "bottom": 396,
+          "left": 113
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Appearance",
+      "width": 1024,
+      "nav": {
+        "x": 103,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 247,
+        "bottom": 845,
+        "left": 103
+      },
+      "panel": {
+        "x": 247,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 921,
+        "bottom": 845,
+        "left": 247
+      },
+      "tabs": [
+        {
+          "x": 113,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 236,
+          "bottom": 188,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 236,
+          "bottom": 236,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 236,
+          "bottom": 284,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 236,
+          "bottom": 348,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 236,
+          "bottom": 396,
+          "left": 113
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Language",
+      "width": 1024,
+      "nav": {
+        "x": 103,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 247,
+        "bottom": 845,
+        "left": 103
+      },
+      "panel": {
+        "x": 247,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 921,
+        "bottom": 845,
+        "left": 247
+      },
+      "tabs": [
+        {
+          "x": 113,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 236,
+          "bottom": 188,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 236,
+          "bottom": 236,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 236,
+          "bottom": 284,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 236,
+          "bottom": 348,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 236,
+          "bottom": 396,
+          "left": 113
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Watchlist backup",
+      "width": 1024,
+      "nav": {
+        "x": 103,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 247,
+        "bottom": 845,
+        "left": 103
+      },
+      "panel": {
+        "x": 247,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 921,
+        "bottom": 845,
+        "left": 247
+      },
+      "tabs": [
+        {
+          "x": 113,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 236,
+          "bottom": 188,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 236,
+          "bottom": 236,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 236,
+          "bottom": 284,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 236,
+          "bottom": 348,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 236,
+          "bottom": 396,
+          "left": 113
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Help",
+      "width": 1024,
+      "nav": {
+        "x": 103,
+        "y": 130,
+        "width": 144,
+        "height": 715,
+        "top": 130,
+        "right": 247,
+        "bottom": 845,
+        "left": 103
+      },
+      "panel": {
+        "x": 247,
+        "y": 130,
+        "width": 674,
+        "height": 715,
+        "top": 130,
+        "right": 921,
+        "bottom": 845,
+        "left": 247
+      },
+      "tabs": [
+        {
+          "x": 113,
+          "y": 146,
+          "width": 123,
+          "height": 42,
+          "top": 146,
+          "right": 236,
+          "bottom": 188,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 194,
+          "width": 123,
+          "height": 42,
+          "top": 194,
+          "right": 236,
+          "bottom": 236,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 242,
+          "width": 123,
+          "height": 42,
+          "top": 242,
+          "right": 236,
+          "bottom": 284,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 290,
+          "width": 123,
+          "height": 58,
+          "top": 290,
+          "right": 236,
+          "bottom": 348,
+          "left": 113
+        },
+        {
+          "x": 113,
+          "y": 354,
+          "width": 123,
+          "height": 42,
+          "top": 354,
+          "right": 236,
+          "bottom": 396,
+          "left": 113
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "AI settings",
+      "width": 375,
+      "nav": {
+        "x": 13,
+        "y": 122,
+        "width": 104,
+        "height": 723,
+        "top": 122,
+        "right": 117,
+        "bottom": 845,
+        "left": 13
+      },
+      "panel": {
+        "x": 117,
+        "y": 122,
+        "width": 245,
+        "height": 723,
+        "top": 122,
+        "right": 362,
+        "bottom": 845,
+        "left": 117
+      },
+      "tabs": [
+        {
+          "x": 19,
+          "y": 134,
+          "width": 91,
+          "height": 42,
+          "top": 134,
+          "right": 110,
+          "bottom": 176,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 182,
+          "width": 91,
+          "height": 42,
+          "top": 182,
+          "right": 110,
+          "bottom": 224,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 230,
+          "width": 91,
+          "height": 42,
+          "top": 230,
+          "right": 110,
+          "bottom": 272,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 278,
+          "width": 91,
+          "height": 52,
+          "top": 278,
+          "right": 110,
+          "bottom": 330,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 336,
+          "width": 91,
+          "height": 42,
+          "top": 336,
+          "right": 110,
+          "bottom": 378,
+          "left": 19
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Appearance",
+      "width": 375,
+      "nav": {
+        "x": 13,
+        "y": 122,
+        "width": 104,
+        "height": 723,
+        "top": 122,
+        "right": 117,
+        "bottom": 845,
+        "left": 13
+      },
+      "panel": {
+        "x": 117,
+        "y": 122,
+        "width": 245,
+        "height": 723,
+        "top": 122,
+        "right": 362,
+        "bottom": 845,
+        "left": 117
+      },
+      "tabs": [
+        {
+          "x": 19,
+          "y": 134,
+          "width": 91,
+          "height": 42,
+          "top": 134,
+          "right": 110,
+          "bottom": 176,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 182,
+          "width": 91,
+          "height": 42,
+          "top": 182,
+          "right": 110,
+          "bottom": 224,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 230,
+          "width": 91,
+          "height": 42,
+          "top": 230,
+          "right": 110,
+          "bottom": 272,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 278,
+          "width": 91,
+          "height": 52,
+          "top": 278,
+          "right": 110,
+          "bottom": 330,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 336,
+          "width": 91,
+          "height": 42,
+          "top": 336,
+          "right": 110,
+          "bottom": 378,
+          "left": 19
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Language",
+      "width": 375,
+      "nav": {
+        "x": 13,
+        "y": 122,
+        "width": 104,
+        "height": 723,
+        "top": 122,
+        "right": 117,
+        "bottom": 845,
+        "left": 13
+      },
+      "panel": {
+        "x": 117,
+        "y": 122,
+        "width": 245,
+        "height": 723,
+        "top": 122,
+        "right": 362,
+        "bottom": 845,
+        "left": 117
+      },
+      "tabs": [
+        {
+          "x": 19,
+          "y": 134,
+          "width": 91,
+          "height": 42,
+          "top": 134,
+          "right": 110,
+          "bottom": 176,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 182,
+          "width": 91,
+          "height": 42,
+          "top": 182,
+          "right": 110,
+          "bottom": 224,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 230,
+          "width": 91,
+          "height": 42,
+          "top": 230,
+          "right": 110,
+          "bottom": 272,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 278,
+          "width": 91,
+          "height": 52,
+          "top": 278,
+          "right": 110,
+          "bottom": 330,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 336,
+          "width": 91,
+          "height": 42,
+          "top": 336,
+          "right": 110,
+          "bottom": 378,
+          "left": 19
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Watchlist backup",
+      "width": 375,
+      "nav": {
+        "x": 13,
+        "y": 122,
+        "width": 104,
+        "height": 723,
+        "top": 122,
+        "right": 117,
+        "bottom": 845,
+        "left": 13
+      },
+      "panel": {
+        "x": 117,
+        "y": 122,
+        "width": 245,
+        "height": 723,
+        "top": 122,
+        "right": 362,
+        "bottom": 845,
+        "left": 117
+      },
+      "tabs": [
+        {
+          "x": 19,
+          "y": 134,
+          "width": 91,
+          "height": 42,
+          "top": 134,
+          "right": 110,
+          "bottom": 176,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 182,
+          "width": 91,
+          "height": 42,
+          "top": 182,
+          "right": 110,
+          "bottom": 224,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 230,
+          "width": 91,
+          "height": 42,
+          "top": 230,
+          "right": 110,
+          "bottom": 272,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 278,
+          "width": 91,
+          "height": 52,
+          "top": 278,
+          "right": 110,
+          "bottom": 330,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 336,
+          "width": 91,
+          "height": 42,
+          "top": 336,
+          "right": 110,
+          "bottom": 378,
+          "left": 19
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    },
+    {
+      "label": "Help",
+      "width": 375,
+      "nav": {
+        "x": 13,
+        "y": 122,
+        "width": 104,
+        "height": 723,
+        "top": 122,
+        "right": 117,
+        "bottom": 845,
+        "left": 13
+      },
+      "panel": {
+        "x": 117,
+        "y": 122,
+        "width": 245,
+        "height": 723,
+        "top": 122,
+        "right": 362,
+        "bottom": 845,
+        "left": 117
+      },
+      "tabs": [
+        {
+          "x": 19,
+          "y": 134,
+          "width": 91,
+          "height": 42,
+          "top": 134,
+          "right": 110,
+          "bottom": 176,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 182,
+          "width": 91,
+          "height": 42,
+          "top": 182,
+          "right": 110,
+          "bottom": 224,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 230,
+          "width": 91,
+          "height": 42,
+          "top": 230,
+          "right": 110,
+          "bottom": 272,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 278,
+          "width": 91,
+          "height": 52,
+          "top": 278,
+          "right": 110,
+          "bottom": 330,
+          "left": 19
+        },
+        {
+          "x": 19,
+          "y": 336,
+          "width": 91,
+          "height": 42,
+          "top": 336,
+          "right": 110,
+          "bottom": 378,
+          "left": 19
+        }
+      ],
+      "overflow": false,
+      "visiblePanels": 1
+    }
+  ],
+  "javascript_errors": []
+}

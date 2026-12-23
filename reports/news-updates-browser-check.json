@@ -1,0 +1,25 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "width": 1440,
+      "quoteUpdates": 30,
+      "formatsForQuotes": 0,
+      "formatsWhileReading": 0,
+      "filterAndAnalysisSnapshot": true,
+      "newsRefresh": true,
+      "focusAndScrollRetained": true,
+      "languageSwitch": true
+    },
+    {
+      "width": 390,
+      "quoteUpdates": 30,
+      "formatsForQuotes": 0,
+      "formatsWhileReading": 0,
+      "filterAndAnalysisSnapshot": true,
+      "newsRefresh": true,
+      "focusAndScrollRetained": true,
+      "languageSwitch": true
+    }
+  ]
+}

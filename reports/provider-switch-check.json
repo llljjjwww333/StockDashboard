@@ -1,0 +1,41 @@
+[
+  {
+    "width": 1440,
+    "bounds": {
+      "width": 674,
+      "scrollWidth": 674
+    },
+    "errors": [],
+    "switchWithoutEditing": true,
+    "cancelledTestKeepsDraft": true,
+    "lateTestIgnored": true,
+    "actualAnalysisUsesSelection": true,
+    "restoredAfterReload": true
+  },
+  {
+    "width": 390,
+    "bounds": {
+      "width": 260,
+      "scrollWidth": 260
+    },
+    "errors": [],
+    "switchWithoutEditing": true,
+    "cancelledTestKeepsDraft": true,
+    "lateTestIgnored": true,
+    "actualAnalysisUsesSelection": true,
+    "restoredAfterReload": true
+  },
+  {
+    "width": 320,
+    "bounds": {
+      "width": 190,
+      "scrollWidth": 190
+    },
+    "errors": [],
+    "switchWithoutEditing": true,
+    "cancelledTestKeepsDraft": true,
+    "lateTestIgnored": true,
+    "actualAnalysisUsesSelection": true,
+    "restoredAfterReload": true
+  }
+]

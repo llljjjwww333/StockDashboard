@@ -1,0 +1,90 @@
+{
+  "checked_at": "2026-11-02T04:49:28.628Z",
+  "results": [
+    {
+      "ticker": "AAPL",
+      "interval": "1m",
+      "candles": 390
+    },
+    {
+      "ticker": "AAPL",
+      "interval": "5m",
+      "candles": 78
+    },
+    {
+      "ticker": "AAPL",
+      "interval": "15m",
+      "candles": 26
+    },
+    {
+      "ticker": "AAPL",
+      "interval": "30m",
+      "candles": 13
+    },
+    {
+      "ticker": "AAPL",
+      "interval": "1h",
+      "candles": 7
+    },
+    {
+      "ticker": "AAPL",
+      "interval": "1d",
+      "candles": 22
+    },
+    {
+      "ticker": "600519",
+      "interval": "1m",
+      "candles": 120
+    },
+    {
+      "ticker": "600519",
+      "interval": "5m",
+      "candles": 24
+    },
+    {
+      "ticker": "600519",
+      "interval": "15m",
+      "candles": 8
+    },
+    {
+      "ticker": "600519",
+      "interval": "30m",
+      "candles": 4
+    },
+    {
+      "ticker": "600519",
+      "interval": "1h",
+      "candles": 2
+    },
+    {
+      "ticker": "600519",
+      "interval": "1d",
+      "candles": 18
+    }
+  ],
+  "layouts": [
+    {
+      "viewport": 375,
+      "content": 375
+    },
+    {
+      "viewport": 1024,
+      "content": 1024
+    },
+    {
+      "viewport": 1440,
+      "content": 1440
+    }
+  ],
+  "controlled_analysis_requests": [
+    {
+      "period": "1d",
+      "interval": "1m",
+      "chart_type": "candles"
+    }
+  ],
+  "same_interval_analysis_cleared_on_chart_type_change": true,
+  "minute_indicators_enabled": true,
+  "english_labels": true,
+  "javascript_errors": []
+}

@@ -41,8 +41,8 @@ const { readyCandles } = require('./chart_assertions.cjs');
       await page.screenshot({ path: `.local/intraday-five-${width}.png`, fullPage: true });
     }
     await page.getByRole('button', { name: 'K线', exact: true }).click();
-    await page.locator(`${readyCandles}[data-period="1mo"]`).waitFor({ timeout: 30000 });
-    assert.equal(await page.getByRole('button', { name: '1月', exact: true }).getAttribute('class'), 'active');
+    await page.locator(`${readyCandles}[data-period="5d"][data-interval="5m"]`).waitFor({ timeout: 30000 });
+    assert.equal(await page.getByRole('button', { name: '五日', exact: true }).getAttribute('class'), 'active');
     await page.getByRole('button', { name: '折线', exact: true }).click();
     await page.getByRole('button', { name: '五日', exact: true }).click();
     await page.locator('.market-chart[data-period="5d"]').waitFor({ timeout: 30000 });
@@ -57,7 +57,7 @@ const { readyCandles } = require('./chart_assertions.cjs');
     assert.equal(await page.locator('.chart-readout em').getAttribute('title'), 'Vs prev. close');
     assert.deepEqual(errors, []);
     const report = { checked_at: new Date().toISOString(), live_results: results, layouts,
-      daily_candles_separate_from_intraday: true, bilingual_periods: true, javascript_errors: errors };
+      five_day_range_preserved_in_candles: true, bilingual_periods: true, javascript_errors: errors };
     fs.writeFileSync('reports/intraday-browser-check.json', JSON.stringify(report, null, 2) + '\n');
     console.log(JSON.stringify(report, null, 2));
   } finally { await browser.close(); }

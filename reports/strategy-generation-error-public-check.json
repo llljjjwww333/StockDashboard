@@ -1,0 +1,36 @@
+[
+  {
+    "engine": "chromium",
+    "base": "https://groups-recycling-songs-reasoning.trycloudflare.com",
+    "retainedLegacyStrategy": true,
+    "invalidComparisonBlocked": true,
+    "htmlGatewayErrorExplained": true,
+    "failedGenerationNotApplied": true,
+    "incompatibleAiResponseRejected": true,
+    "valid20DayPeriodsPreserved": true,
+    "ratioNumericThresholdApplied": true,
+    "stopLossApplied": true,
+    "backtestDoesNotGenerate": true,
+    "exactMultistageGoalPreserved": true,
+    "unsupportedRequirementsShown": true,
+    "unsupportedGoalDoesNotCallAi": true,
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "base": "https://groups-recycling-songs-reasoning.trycloudflare.com",
+    "retainedLegacyStrategy": true,
+    "invalidComparisonBlocked": true,
+    "htmlGatewayErrorExplained": true,
+    "failedGenerationNotApplied": true,
+    "incompatibleAiResponseRejected": true,
+    "valid20DayPeriodsPreserved": true,
+    "ratioNumericThresholdApplied": true,
+    "stopLossApplied": true,
+    "backtestDoesNotGenerate": true,
+    "exactMultistageGoalPreserved": true,
+    "unsupportedRequirementsShown": true,
+    "unsupportedGoalDoesNotCallAi": true,
+    "errors": []
+  }
+]

@@ -1,0 +1,231 @@
+{
+  "checked_at": "2026-11-01T07:28:50.462090+00:00",
+  "results": [
+    {
+      "name": "yahoo_chart",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=5d&interval=1d",
+      "status": 200,
+      "bytes": 1731,
+      "details": {
+        "points": 5,
+        "market_timestamp": 1793390401
+      },
+      "ok": true,
+      "seconds": 2.968
+    },
+    {
+      "name": "yahoo_chart_secondary",
+      "url": "https://query2.finance.yahoo.com/v8/finance/chart/AAPL?range=5d&interval=1d",
+      "status": 200,
+      "bytes": 1731,
+      "details": {
+        "points": 5,
+        "market_timestamp": 1793390401
+      },
+      "ok": true,
+      "seconds": 2.531
+    },
+    {
+      "name": "yahoo_screener",
+      "url": "https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=day_gainers&count=5",
+      "status": 200,
+      "bytes": 17019,
+      "details": {
+        "rows": 5
+      },
+      "ok": true,
+      "seconds": 3.218
+    },
+    {
+      "name": "tencent_quote",
+      "url": "https://qt.gtimg.cn/q=sh600519",
+      "status": 200,
+      "bytes": 540,
+      "details": {
+        "ticker": "600519",
+        "price": 1392.05,
+        "market_timestamp": "20261030161455"
+      },
+      "ok": true,
+      "seconds": 0.422
+    },
+    {
+      "name": "tencent_history",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600519,day,,,30,qfq",
+      "status": 200,
+      "bytes": 3772,
+      "details": {
+        "points": 30,
+        "last_date": "2026-10-30"
+      },
+      "ok": true,
+      "seconds": 0.406
+    },
+    {
+      "name": "sina_intraday",
+      "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh600519&scale=5&ma=no&datalen=80",
+      "status": 200,
+      "bytes": 9546,
+      "details": {
+        "points": 80,
+        "last_date": "2026-10-30 15:00:00"
+      },
+      "ok": true,
+      "seconds": 0.218
+    },
+    {
+      "name": "eastmoney_search",
+      "url": "https://searchapi.eastmoney.com/api/suggest/get?input=600519&type=14&count=3",
+      "status": 200,
+      "bytes": 365,
+      "details": {
+        "rows": 1
+      },
+      "ok": true,
+      "seconds": 0.157
+    },
+    {
+      "name": "api_health",
+      "url": "http://127.0.0.1:8000/health",
+      "status": 200,
+      "bytes": 20,
+      "details": {
+        "status": "healthy"
+      },
+      "ok": true,
+      "seconds": 0.015
+    },
+    {
+      "name": "api_us_quote",
+      "url": "http://127.0.0.1:8000/api/v1/stocks/AAPL/quote",
+      "status": 200,
+      "bytes": 435,
+      "details": {
+        "ticker": "AAPL",
+        "source": "Tencent Finance",
+        "stale": false,
+        "as_of": "2026-10-30T16:00:02-04:00"
+      },
+      "ok": true,
+      "seconds": 0.313
+    },
+    {
+      "name": "api_cn_quote",
+      "url": "http://127.0.0.1:8000/api/v1/stocks/600519/quote",
+      "status": 200,
+      "bytes": 410,
+      "details": {
+        "ticker": "600519",
+        "source": "Tencent Finance",
+        "stale": false,
+        "as_of": "2026-10-30T16:14:55+08:00"
+      },
+      "ok": true,
+      "seconds": 0.766
+    },
+    {
+      "name": "api_us_history",
+      "url": "http://127.0.0.1:8000/api/v1/stocks/AAPL/history?period=1mo&interval=1d",
+      "status": 200,
+      "bytes": 3610,
+      "details": {
+        "ticker": "AAPL",
+        "source": "Tencent Finance",
+        "stale": false,
+        "as_of": "2026-10-30T00:00:00-04:00",
+        "data_count": 30
+      },
+      "ok": true,
+      "seconds": 0.046
+    },
+    {
+      "name": "api_cn_history",
+      "url": "http://127.0.0.1:8000/api/v1/stocks/600519/history?period=1mo&interval=1d",
+      "status": 200,
+      "bytes": 3429,
+      "details": {
+        "ticker": "600519",
+        "source": "Tencent Finance",
+        "stale": false,
+        "as_of": "2026-10-30T00:00:00",
+        "data_count": 30
+      },
+      "ok": true,
+      "seconds": 0.047
+    },
+    {
+      "name": "api_cn_intraday",
+      "url": "http://127.0.0.1:8000/api/v1/stocks/600519/history?period=1d&interval=5m",
+      "status": 200,
+      "bytes": 5418,
+      "details": {
+        "ticker": "600519",
+        "source": "Sina Finance",
+        "stale": false,
+        "as_of": "2026-10-30T15:00:00",
+        "data_count": 48
+      },
+      "ok": true,
+      "seconds": 0.078
+    },
+    {
+      "name": "api_search",
+      "url": "http://127.0.0.1:8000/api/v1/stocks/search?query=600519&market=CN",
+      "status": 200,
+      "bytes": 55,
+      "details": {
+        "results_count": 1
+      },
+      "ok": true,
+      "seconds": 0.329
+    },
+    {
+      "name": "api_news",
+      "url": "http://127.0.0.1:8000/api/v1/news?market=ALL&limit=20",
+      "status": 200,
+      "bytes": 12099,
+      "details": {
+        "stale": false,
+        "updated_at": "2026-11-01T07:28:49.417446+00:00",
+        "market": "ALL",
+        "items_count": 20
+      },
+      "ok": true,
+      "seconds": 1.468
+    },
+    {
+      "name": "api_us_hotspots",
+      "url": "http://127.0.0.1:8000/api/v1/market/hotspots?market=US",
+      "status": 200,
+      "bytes": 9636,
+      "details": {
+        "source": "Tencent Finance / Yahoo Finance",
+        "stale": false,
+        "updated_at": "2026-11-01T07:28:44.888537+00:00",
+        "market": "US",
+        "indices_count": 4,
+        "leaders_count": 5,
+        "mode": "us_market_overview"
+      },
+      "ok": true,
+      "seconds": 0.015
+    },
+    {
+      "name": "api_cn_hotspots",
+      "url": "http://127.0.0.1:8000/api/v1/market/hotspots?market=CN",
+      "status": 200,
+      "bytes": 8705,
+      "details": {
+        "source": "Tencent Finance",
+        "stale": true,
+        "updated_at": "2026-11-01T07:25:24.085636+00:00",
+        "market": "CN",
+        "indices_count": 5,
+        "leaders_count": 5,
+        "mode": "proxy"
+      },
+      "ok": true,
+      "seconds": 0.0
+    }
+  ]
+}

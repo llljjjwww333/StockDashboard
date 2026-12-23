@@ -1,0 +1,104 @@
+[
+  {
+    "width": 1440,
+    "requests": [
+      {
+        "query": "AAPL",
+        "market": "US"
+      },
+      {
+        "query": "AAPL",
+        "market": "US"
+      },
+      {
+        "query": "SLOW",
+        "market": "US"
+      },
+      {
+        "query": "NONE",
+        "market": "US"
+      },
+      {
+        "query": "茅台",
+        "market": "CN"
+      },
+      {
+        "query": "NONE",
+        "market": "US"
+      }
+    ],
+    "dimensions": {
+      "viewport": 1440,
+      "document": 1440
+    },
+    "errors": []
+  },
+  {
+    "width": 390,
+    "requests": [
+      {
+        "query": "AAPL",
+        "market": "US"
+      },
+      {
+        "query": "AAPL",
+        "market": "US"
+      },
+      {
+        "query": "SLOW",
+        "market": "US"
+      },
+      {
+        "query": "NONE",
+        "market": "US"
+      },
+      {
+        "query": "茅台",
+        "market": "CN"
+      },
+      {
+        "query": "NONE",
+        "market": "US"
+      }
+    ],
+    "dimensions": {
+      "viewport": 390,
+      "document": 390
+    },
+    "errors": []
+  },
+  {
+    "width": 320,
+    "requests": [
+      {
+        "query": "AAPL",
+        "market": "US"
+      },
+      {
+        "query": "AAPL",
+        "market": "US"
+      },
+      {
+        "query": "SLOW",
+        "market": "US"
+      },
+      {
+        "query": "NONE",
+        "market": "US"
+      },
+      {
+        "query": "茅台",
+        "market": "CN"
+      },
+      {
+        "query": "NONE",
+        "market": "US"
+      }
+    ],
+    "dimensions": {
+      "viewport": 320,
+      "document": 320
+    },
+    "errors": []
+  }
+]

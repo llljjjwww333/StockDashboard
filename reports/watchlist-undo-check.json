@@ -1,0 +1,41 @@
+[
+  {
+    "width": 1440,
+    "dimensions": {
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    "errors": [],
+    "restoredOrder": [
+      "AAPL",
+      "TSLA",
+      "NVDA"
+    ]
+  },
+  {
+    "width": 390,
+    "dimensions": {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "errors": [],
+    "restoredOrder": [
+      "AAPL",
+      "TSLA",
+      "NVDA"
+    ]
+  },
+  {
+    "width": 320,
+    "dimensions": {
+      "width": 320,
+      "scrollWidth": 320
+    },
+    "errors": [],
+    "restoredOrder": [
+      "AAPL",
+      "TSLA",
+      "NVDA"
+    ]
+  }
+]

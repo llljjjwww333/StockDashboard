@@ -1,0 +1,77 @@
+{
+  "controlled": true,
+  "report": [
+    {
+      "width": 1440,
+      "sorts": [
+        "strong",
+        "weak",
+        "amount"
+      ],
+      "directPages": [
+        101,
+        325
+      ],
+      "sortResetsPage": true,
+      "returnRetainsSortAndPages": true,
+      "shrinkingTotalClampsPage": true,
+      "supersededSortIgnored": true,
+      "unquotedMembersRemainVisible": true,
+      "englishLabels": true
+    },
+    {
+      "width": 1024,
+      "sorts": [
+        "strong",
+        "weak",
+        "amount"
+      ],
+      "directPages": [
+        101,
+        325
+      ],
+      "sortResetsPage": true,
+      "returnRetainsSortAndPages": true,
+      "shrinkingTotalClampsPage": true,
+      "supersededSortIgnored": true,
+      "unquotedMembersRemainVisible": true,
+      "englishLabels": true
+    },
+    {
+      "width": 390,
+      "sorts": [
+        "strong",
+        "weak",
+        "amount"
+      ],
+      "directPages": [
+        101,
+        325
+      ],
+      "sortResetsPage": true,
+      "returnRetainsSortAndPages": true,
+      "shrinkingTotalClampsPage": true,
+      "supersededSortIgnored": true,
+      "unquotedMembersRemainVisible": true,
+      "englishLabels": true
+    },
+    {
+      "width": 320,
+      "sorts": [
+        "strong",
+        "weak",
+        "amount"
+      ],
+      "directPages": [
+        101,
+        325
+      ],
+      "sortResetsPage": true,
+      "returnRetainsSortAndPages": true,
+      "shrinkingTotalClampsPage": true,
+      "supersededSortIgnored": true,
+      "unquotedMembersRemainVisible": true,
+      "englishLabels": true
+    }
+  ]
+}
