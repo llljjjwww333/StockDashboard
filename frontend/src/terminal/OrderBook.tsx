@@ -43,4 +43,8 @@ export const OrderBook = memo(function OrderBook({ ticker, quote }: Props) {
       <footer><span>{t('价差')} <b>{spread !== null && spread >= 0 ? spread.toFixed(digits) : '--'}</b></span><span>{t('委买占比')} <b>{bidShare.toFixed(1)}%</b></span></footer>
     </>
   </section>;
-}, (previous, next) => previous.ticker === next.ticker && (isCryptoTicker(next.ticker) || previous.quote === next.quote));
+}, (previous, next) =>
+  previous.ticker === next.ticker &&
+  (isCryptoTicker(next.ticker)
+    ? previous.quote?.snapshot?.order_book === next.quote?.snapshot?.order_book
+    : previous.quote === next.quote));

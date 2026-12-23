@@ -191,6 +191,7 @@ function App() {
   const liveQuote = httpQuote && httpQuote.snapshot !== storedQuote?.snapshot && !isOlderQuote(httpQuote, storedQuote)
     ? httpQuote : storedQuote;
   const streamCandles = useCryptoStreamStore(state => state.candles[`${selectedTickerSafe}:${interval}`]);
+  const streamDepth = useCryptoStreamStore(state => selectedTickerSafe ? state.depth[selectedTickerSafe] : undefined);
   const baseHistory = useMemo(() => liveDailyHistory(selectedTickerSafe, instrument.historyMeta, liveQuote),
     [selectedTickerSafe, instrument.historyMeta, liveQuote]);
   const displayedHistory = useMemo(() => mergeCryptoCandles(baseHistory, selectedTickerSafe, streamCandles),
@@ -374,6 +375,29 @@ function App() {
     }
   }, [response, httpQuote, updateQuote, view, quoteFailedAt, selectedTickerSafe, instrument.streamHealthy]);
 
+  useEffect(() => {
+    const data = marketState.data;
+    if (!data || data.stale || data.market !== 'CRYPTO') return;
+    const wanted = new Set(watchlist.map(s => s.ticker));
+    const store = useStockQuoteStore.getState();
+    const rows = [...data.indices, ...(data.sectors ?? []), ...data.active, ...data.leaders, ...data.laggards];
+    const seen = new Set<string>();
+    for (const row of rows) {
+      if (!wanted.has(row.ticker) || seen.has(row.ticker) || !(row.price > 0)) continue;
+      seen.add(row.ticker);
+      const current = store.quotes[row.ticker];
+      if (current && !current.stale && current.price > 0) continue;
+      const seeded = toStoredQuote({
+        ...row,
+        source: data.source,
+        as_of: data.updated_at,
+        fetched_at: data.updated_at,
+        stale: false,
+      }, marketState.savedAt);
+      if (!isOlderQuote(seeded, current)) store.updateStockQuote(row.ticker, seeded);
+    }
+  }, [marketState.data, marketState.savedAt, watchlist]);
+
   const changeMarket = (next: MarketType) => {
     historyPrefetch.cancel();
     setMarket(next);
@@ -513,19 +537,28 @@ function App() {
     setView('strategy');
   }, []);
 
+  const bootOrderBook = streamDepth?.book ?? quote?.order_book;
+  const bootOrderBookReady = Boolean(bootOrderBook?.bids?.length && bootOrderBook?.asks?.length);
+  const bootWatchlistLoaded = watchlist.filter(item => {
+    const q = quotes[item.ticker];
+    return Boolean(q && q.price > 0 && !q.stale);
+  }).length;
+
   return (
     <div className={`app-shell${immersive ? ' is-immersive' : ''}`}>
       <BootSplash
         online={online}
         view={view}
         ticker={selectedTickerSafe ?? 'BTCUSDT'}
-        quoteReady={price > 0}
-        quoteFresh={Boolean(quote && !quote.stale && !liveQuote?.stale)}
-        historyReady={Boolean(displayedHistory?.data.length)}
-        marketReady={Boolean(liveMarketData?.breadth)}
-        newsReady={Boolean(newsState.data?.items?.length)}
-        streamConnected={connectionStatus === 'connected'}
-        hasError={Boolean(instrument.quoteState.error || instrument.historyState.error || marketState.error)}
+        quoteReady={price > 0 && Boolean(quote && !quote.stale && !liveQuote?.stale)}
+        orderBookReady={bootOrderBookReady}
+        historyReady={Boolean(displayedHistory?.data.length && !instrument.historyState.loading && !displayedHistory.stale)}
+        marketReady={Boolean(liveMarketData?.breadth && liveMarketData.leaders.length > 0 && !marketState.loading && !liveMarketData.stale)}
+        newsReady={Boolean(newsState.data?.items?.length && !newsState.loading)}
+        newsFailed={Boolean(newsState.error && !newsState.loading)}
+        watchlistLoaded={bootWatchlistLoaded}
+        watchlistTotal={watchlist.length}
+        hasCachedFallback={Boolean(price > 0 || displayedHistory?.data.length || liveMarketData?.breadth)}
       />
       <a className="skip-link" href="#main-content" onClick={event => {
         event.preventDefault();

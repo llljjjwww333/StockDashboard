@@ -29,14 +29,14 @@
 
 .boot-panel {
   position: relative;
-  width: min(468px, 100%);
+  width: min(520px, 100%);
   padding: 28px 28px 22px;
   border: 1px solid var(--line);
   border-top: 2px solid var(--orange);
   border-radius: 6px;
   background: var(--ink);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
-  animation: boot-panel-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: boot-panel-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 :root[data-theme='light'] .boot-panel {
@@ -243,6 +243,21 @@
   overflow: hidden;
 }
 
+.boot-track.is-waiting::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.55), transparent);
+  animation: boot-wait-scan 1.4s ease-in-out infinite;
+}
+
+@keyframes boot-wait-scan {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(420%); }
+}
+
 .boot-fill {
   position: relative;
   height: 100%;
@@ -282,10 +297,10 @@
   to { transform: translateX(220%); }
 }
 
-/* 4-Column Telemetry Strip */
+/* Telemetry Stage Strip (5 real data modules) */
 .boot-stages {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
   gap: 8px;
   margin: 18px 0 0;
   padding: 14px 0 0;
@@ -320,7 +335,7 @@
   background: var(--green);
 }
 
-.boot-stage[data-status='cached'] .boot-dot {
+.boot-stage[data-status='degraded'] .boot-dot {
   background: var(--orange);
 }
 
@@ -361,7 +376,7 @@
   color: var(--green);
 }
 
-.boot-stage[data-status='cached'] .boot-stage-detail,
+.boot-stage[data-status='degraded'] .boot-stage-detail,
 .boot-stage[data-status='active'] .boot-stage-detail {
   color: var(--muted);
 }
@@ -409,7 +424,7 @@
   color: var(--orange);
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .boot-panel {
     padding: 22px 18px 18px;
   }
@@ -428,6 +443,7 @@
   .boot-logo-frame img,
   .boot-logo-frame::after,
   .boot-wave i,
+  .boot-track.is-waiting::before,
   .boot-fill::after,
   .boot-stage[data-status='active'] .boot-dot,
   .boot-cold-note {

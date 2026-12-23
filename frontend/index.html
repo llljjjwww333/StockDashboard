@@ -22,7 +22,7 @@
       html[data-theme='light'], html[data-theme='light'] body { background: #f2f4f8; color: #223042; }
       .zp-preboot { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse 62% 44% at 50% 0%, rgba(245, 158, 11, 0.055), transparent 68%), #090b0f; }
       html[data-theme='light'] .zp-preboot { background: radial-gradient(ellipse 62% 44% at 50% 0%, rgba(194, 94, 0, 0.06), transparent 68%), #f2f4f8; }
-      .zp-preboot-card { width: min(468px, 100%); box-sizing: border-box; padding: 28px 28px 22px; border: 1px solid #252e3a; border-top: 2px solid #f59e0b; border-radius: 6px; background: #0f1318; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52); }
+      .zp-preboot-card { width: min(520px, 100%); box-sizing: border-box; padding: 28px 28px 22px; border: 1px solid #252e3a; border-top: 2px solid #f59e0b; border-radius: 6px; background: #0f1318; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52); }
       html[data-theme='light'] .zp-preboot-card { border-color: #cfd7e3; border-top-color: #c25e00; background: #ffffff; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1); }
       .zp-preboot-head { display: flex; align-items: center; gap: 14px; }
       .zp-preboot-logo { width: 52px; height: 52px; flex-shrink: 0; border-radius: 9px; overflow: hidden; border: 1px solid #252e3a; background: #ffffff; }
@@ -37,7 +37,7 @@
       html[data-theme='light'] .zp-preboot-bar-head b { color: #121c29; }
       .zp-preboot-track { height: 5px; border-radius: 3px; background: #1a212b; overflow: hidden; }
       html[data-theme='light'] .zp-preboot-track { background: #e2e7ef; }
-      .zp-preboot-fill { height: 100%; width: 10%; border-radius: 3px; background: #f59e0b; }
+      .zp-preboot-fill { height: 100%; width: 0%; border-radius: 3px; background: #f59e0b; }
     </style>
   </head>
   <body>
@@ -52,8 +52,8 @@
             </div>
           </div>
           <div class="zp-preboot-bar-head">
-            <span>正在启动终端引擎…</span>
-            <b>10%</b>
+            <span>正在连接云端行情服务…</span>
+            <b>0%</b>
           </div>
           <div class="zp-preboot-track"><div class="zp-preboot-fill"></div></div>
         </div>

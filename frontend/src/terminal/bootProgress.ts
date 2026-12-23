@@ -1,7 +1,7 @@
-export type BootStageStatus = 'done' | 'cached' | 'active' | 'pending';
+export type BootStageStatus = 'done' | 'active' | 'pending' | 'degraded';
 
 export type BootStage = {
-  id: 'engine' | 'node' | 'market' | 'overview';
+  id: 'quote' | 'orderBook' | 'history' | 'market' | 'feed';
   label: string;
   status: BootStageStatus;
   detail: string;
@@ -11,19 +11,32 @@ export type BootSignals = {
   online: boolean;
   view: string;
   ticker: string;
+  /** Primary ticker has a fresh live price (> 0, not stale cache). */
   quoteReady: boolean;
-  quoteFresh: boolean;
+  /** Primary ticker has 10-level bids & asks ready to render. */
+  orderBookReady: boolean;
+  /** Primary chart has fresh non-empty OHLCV bars loaded. */
   historyReady: boolean;
+  /** Market overview (breadth + leaders/laggards) has fresh live data. */
   marketReady: boolean;
+  /** News feed items are loaded (or settled). */
   newsReady: boolean;
-  streamConnected: boolean;
-  hasError: boolean;
+  /** News request explicitly failed after attempting (so third-party RSS outage won't block forever). */
+  newsFailed: boolean;
+  /** Number of watchlist instruments with live price > 0. */
+  watchlistLoaded: number;
+  /** Total watchlist instruments displayed in sidebar. */
+  watchlistTotal: number;
+  /** Whether any stale cached data already exists for optional manual early entry. */
+  hasCachedFallback: boolean;
   elapsedMs: number;
 };
 
 export type BootSnapshot = {
   targetProgress: number;
   ready: boolean;
+  completedCount: number;
+  totalCount: number;
   headline: string;
   coldStartNotice: boolean;
   allowSkip: boolean;
@@ -31,158 +44,160 @@ export type BootSnapshot = {
   stages: BootStage[];
 };
 
-const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
-
 export function computeBootSnapshot(signals: BootSignals): BootSnapshot {
   const {
     online,
     view,
     ticker,
     quoteReady,
-    quoteFresh,
+    orderBookReady,
     historyReady,
     marketReady,
     newsReady,
-    streamConnected,
-    hasError,
+    newsFailed,
+    watchlistLoaded,
+    watchlistTotal,
+    hasCachedFallback,
     elapsedMs,
   } = signals;
 
-  const isOverview = view === 'overview';
-  const anyCachedOrLive = quoteReady || historyReady || marketReady || newsReady;
-  const nodeConnected = quoteFresh || streamConnected || (!isOverview && (marketReady || newsReady));
+  const watchTarget = Math.max(0, watchlistTotal);
+  const watchClamped = Math.min(watchTarget, Math.max(0, watchlistLoaded));
+  const watchlistReady = watchTarget === 0 || watchClamped >= watchTarget;
+  const watchRatio = watchTarget === 0 ? 1 : watchClamped / watchTarget;
 
-  const primaryReady = isOverview
-    ? quoteReady && historyReady
-    : view === 'markets'
-      ? marketReady
-      : view === 'news'
-        ? newsReady
-        : anyCachedOrLive || elapsedMs >= 650;
+  // Offline mode: cannot fetch live data, finish cleanly once browser confirms offline.
+  if (!online) {
+    const stages: BootStage[] = [
+      { id: 'quote', label: '实时报价', status: hasCachedFallback ? 'degraded' : 'pending', detail: hasCachedFallback ? '离线缓存' : '离线' },
+      { id: 'orderBook', label: '十档盘口', status: orderBookReady ? 'degraded' : 'pending', detail: orderBookReady ? '离线缓存' : '离线' },
+      { id: 'history', label: 'K线图表', status: historyReady ? 'degraded' : 'pending', detail: historyReady ? '离线缓存' : '离线' },
+      { id: 'market', label: '市场全景', status: marketReady ? 'degraded' : 'pending', detail: marketReady ? '离线缓存' : '离线' },
+      { id: 'feed', label: '自选快讯', status: hasCachedFallback ? 'degraded' : 'pending', detail: `${watchClamped}/${watchTarget}` },
+    ];
+    return {
+      targetProgress: 100,
+      ready: true,
+      completedCount: 5,
+      totalCount: 5,
+      headline: '当前处于离线状态，已切换至本地模式…',
+      coldStartNotice: false,
+      allowSkip: false,
+      skipLabel: '',
+      stages,
+    };
+  }
 
-  const secondaryReady = isOverview ? marketReady : true;
+  // Non-overview landing tabs wait strictly for their own real data + sidebar watchlist.
+  if (view !== 'overview') {
+    const primaryDone =
+      view === 'markets'
+        ? marketReady
+        : view === 'news'
+          ? newsReady || newsFailed
+          : quoteReady;
+    const primaryLabel = view === 'markets' ? '市场全景' : view === 'news' ? '实时情报' : '实时报价';
+    const progress = Math.round((primaryDone ? 65 : 0) + watchRatio * 35);
+    const ready = primaryDone && watchlistReady;
+    const stages: BootStage[] = [
+      { id: 'quote', label: primaryLabel, status: primaryDone ? 'done' : 'active', detail: primaryDone ? '已加载' : '加载中' },
+      { id: 'feed', label: '自选行情', status: watchlistReady ? 'done' : 'active', detail: `${watchClamped}/${watchTarget}` },
+    ];
+    const completedCount = (primaryDone ? 1 : 0) + (watchlistReady ? 1 : 0);
+    return {
+      targetProgress: ready ? 100 : progress,
+      ready,
+      completedCount,
+      totalCount: 2,
+      headline: ready ? '实时数据已就绪，正在进入…' : `正在加载${primaryLabel}与自选行情…`,
+      coldStartNotice: !ready && completedCount === 0 && elapsedMs >= 4000,
+      allowSkip: !ready && ((hasCachedFallback && elapsedMs >= 3500) || elapsedMs >= 18000),
+      skipLabel: hasCachedFallback ? '先看上次缓存' : '跳过等待，后台加载',
+      stages,
+    };
+  }
 
-  // Complete cleanly once primary + secondary data are loaded, or gracefully fall through
-  // when cached data is already painted / offline / backend temporarily errors.
-  const ready =
-    !online
-      ? elapsedMs >= 750
-      : hasError && elapsedMs >= 1600
-        ? true
-        : primaryReady && (secondaryReady || elapsedMs >= 1350)
-          ? quoteFresh || !isOverview || elapsedMs >= 950
-          : false;
+  // Overview (研究台): 100% strictly bound to all 5 real visible data modules.
+  const coreMarketDone = quoteReady && orderBookReady && historyReady && marketReady && watchlistReady;
+  const newsSettled = newsReady || (newsFailed && coreMarketDone);
+  const feedDone = watchlistReady && newsSettled;
+
+  // Exact real weights summing to 100% — zero fake timer progress.
+  const weightQuote = quoteReady ? 20 : 0;
+  const weightBook = orderBookReady ? 15 : 0;
+  const weightHistory = historyReady ? 25 : 0;
+  const weightMarket = marketReady ? 20 : 0;
+  const weightWatch = Math.round(watchRatio * 10);
+  const weightNews = newsSettled ? 10 : 0;
+
+  const totalProgress = weightQuote + weightBook + weightHistory + weightMarket + weightWatch + weightNews;
+  const ready = coreMarketDone && newsSettled;
 
   const stages: BootStage[] = [
     {
-      id: 'engine',
-      label: '终端引擎',
-      status: 'done',
-      detail: anyCachedOrLive && !quoteFresh ? '缓存命中' : '已就绪',
+      id: 'quote',
+      label: '实时报价',
+      status: quoteReady ? 'done' : 'active',
+      detail: quoteReady ? '已加载' : elapsedMs >= 4000 ? '等待响应' : '拉取中',
     },
     {
-      id: 'node',
-      label: '云端节点',
-      status: !online
-        ? 'cached'
-        : nodeConnected
-          ? 'done'
-          : anyCachedOrLive
-            ? 'active'
-            : 'active',
-      detail: !online
-        ? '离线模式'
-        : nodeConnected
-          ? '已连接'
-          : elapsedMs >= 3200
-            ? '唤醒中'
-            : '连接中',
+      id: 'orderBook',
+      label: '十档盘口',
+      status: orderBookReady ? 'done' : quoteReady ? 'active' : 'pending',
+      detail: orderBookReady ? '已加载' : quoteReady ? '同步中' : '等待中',
+    },
+    {
+      id: 'history',
+      label: 'K线图表',
+      status: historyReady ? 'done' : 'active',
+      detail: historyReady ? '已加载' : '拉取中',
     },
     {
       id: 'market',
-      label: '核心行情',
-      status: primaryReady
-        ? quoteFresh || !isOverview
-          ? 'done'
-          : 'cached'
-        : nodeConnected
-          ? 'active'
-          : 'pending',
-      detail: primaryReady
-        ? quoteFresh || !isOverview
-          ? '已同步'
-          : '本地缓存'
-        : nodeConnected
-          ? '拉取 K 线'
-          : '待命',
+      label: '市场全景',
+      status: marketReady ? 'done' : 'active',
+      detail: marketReady ? '已加载' : '拉取中',
     },
     {
-      id: 'overview',
-      label: '市场全景',
-      status: secondaryReady
-        ? quoteFresh || !isOverview
-          ? 'done'
-          : 'cached'
-        : primaryReady
-          ? 'active'
-          : 'pending',
-      detail: secondaryReady
-        ? quoteFresh || !isOverview
-          ? '已同步'
-          : '本地缓存'
-        : primaryReady
-          ? '汇总广度'
-          : '待命',
+      id: 'feed',
+      label: '自选快讯',
+      status: feedDone ? (newsFailed && !newsReady ? 'degraded' : 'done') : 'active',
+      detail: feedDone
+        ? (newsFailed && !newsReady ? '快讯降级' : '已加载')
+        : `${watchClamped}/${watchTarget}${newsReady ? ' · 讯✓' : ''}`,
     },
   ];
 
-  let targetProgress = 12;
+  const completedCount = stages.filter((s) => s.status === 'done' || s.status === 'degraded').length;
+
+  let headline = `正在加载 ${ticker} 实时行情与盘面数据…`;
   if (ready) {
-    targetProgress = 100;
-  } else if (!online) {
-    targetProgress = clamp(24 + (elapsedMs / 750) * 70, 24, 96);
-  } else {
-    if (nodeConnected) targetProgress = Math.max(targetProgress, 56);
-    if (quoteReady) targetProgress = Math.max(targetProgress, 64);
-    if (primaryReady) targetProgress = Math.max(targetProgress, 86);
-    if (primaryReady && secondaryReady) targetProgress = Math.max(targetProgress, 94);
-
-    // Smooth asymptotic creep so a sleeping Render cold start never appears frozen.
-    const creepCap = primaryReady ? 95 : nodeConnected ? 80 : 48;
-    const creepBase = primaryReady ? 86 : nodeConnected ? 56 : 12;
-    const timeConstant = nodeConnected ? 2200 : 8500;
-    const creep = creepBase + (creepCap - creepBase) * (1 - Math.exp(-Math.max(0, elapsedMs) / timeConstant));
-    targetProgress = clamp(Math.max(targetProgress, creep), 12, 96);
+    headline = '全部行情数据已加载完成，正在进入研究台…';
+  } else if (completedCount === 0) {
+    headline = elapsedMs >= 4000
+      ? '云端行情节点正在从休眠唤醒，请稍候…'
+      : `正在连接云端并拉取 ${ticker} 实时行情…`;
+  } else if (!quoteReady || !orderBookReady) {
+    headline = `正在同步 ${ticker} 实时报价与十档盘口…`;
+  } else if (!historyReady) {
+    headline = `正在加载 ${ticker} 分时 / K 线历史数据…`;
+  } else if (!marketReady) {
+    headline = '正在汇总全市场涨跌分布与领涨榜…';
+  } else if (!watchlistReady) {
+    headline = `正在同步自选交易对报价（${watchClamped}/${watchTarget}）…`;
+  } else if (!newsSettled) {
+    headline = '正在拉取最新市场快讯流…';
   }
-
-  let headline = `正在同步 ${ticker} 实时行情与盘口…`;
-  if (ready) {
-    headline = !online ? '离线模式就绪，正在进入研究台…' : '数据同步完成，正在进入研究台…';
-  } else if (!online) {
-    headline = '检测到当前离线，正在载入本地缓存…';
-  } else if (!nodeConnected && !anyCachedOrLive) {
-    headline = elapsedMs >= 3200
-      ? '云端行情节点正在从休眠唤醒…'
-      : '正在连接云端行情与策略服务…';
-  } else if (!primaryReady) {
-    headline = `正在同步 ${ticker} 报价与分时 K 线…`;
-  } else if (!secondaryReady) {
-    headline = '正在聚合全市场涨跌分布与快讯…';
-  } else if (!quoteFresh) {
-    headline = '已命中本地缓存，正在校验最新行情…';
-  }
-
-  const coldStartNotice = online && !nodeConnected && elapsedMs >= 3200 && !ready;
-  const allowSkip = !ready && ((anyCachedOrLive && elapsedMs >= 1100) || elapsedMs >= 7500);
-  const skipLabel = anyCachedOrLive ? '立即以缓存进入' : '跳过等待，后台继续加载';
 
   return {
-    targetProgress: Math.round(targetProgress * 10) / 10,
+    targetProgress: ready ? 100 : Math.min(99, totalProgress),
     ready,
+    completedCount,
+    totalCount: stages.length,
     headline,
-    coldStartNotice,
-    allowSkip,
-    skipLabel,
+    coldStartNotice: !ready && completedCount === 0 && elapsedMs >= 4000,
+    allowSkip: !ready && ((hasCachedFallback && elapsedMs >= 4000) || elapsedMs >= 20000),
+    skipLabel: hasCachedFallback ? '先看上次缓存，后台继续同步' : '手动进入（后台继续加载）',
     stages,
   };
 }

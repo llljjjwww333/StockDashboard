@@ -20,8 +20,9 @@ const WAVE_BARS = [
 export function BootSplash(props: BootSplashProps) {
   const startedAt = useRef(0);
   const [elapsedMs, setElapsedMs] = useState(0);
-  const [displayProgress, setDisplayProgress] = useState(10);
+  const [displayProgress, setDisplayProgress] = useState(0);
   const [dismissed, setDismissed] = useState(false);
+  const [painted, setPainted] = useState(false);
   const [exiting, setExiting] = useState(false);
   const [unmounted, setUnmounted] = useState(false);
 
@@ -34,7 +35,7 @@ export function BootSplash(props: BootSplashProps) {
     readyRef.current = snapshot.ready || dismissed;
   }, [snapshot.targetProgress, snapshot.ready, dismissed]);
 
-  // Smoothly advance elapsed clock and interpolate progress bar at 60fps.
+  // Smoothly interpolate visual progress strictly toward the REAL data-backed targetProgress.
   useEffect(() => {
     if (unmounted) return;
     if (!startedAt.current) startedAt.current = performance.now();
@@ -44,16 +45,15 @@ export function BootSplash(props: BootSplashProps) {
     const tick = (now: number) => {
       const dt = Math.min(64, Math.max(8, now - lastTick));
       lastTick = now;
-      const nextElapsed = Math.max(0, Math.round(now - startedAt.current));
-      setElapsedMs(nextElapsed);
+      setElapsedMs(Math.max(0, Math.round(now - startedAt.current)));
 
       setDisplayProgress((current) => {
         const target = targetRef.current;
         if (current >= target) return current;
-        const speed = readyRef.current ? 0.18 : 0.08;
-        const step = Math.max((target - current) * (1 - Math.exp((-dt * speed) / 16)), 0.35);
+        const speed = readyRef.current ? 0.22 : 0.14;
+        const step = Math.max((target - current) * (1 - Math.exp((-dt * speed) / 16)), 0.4);
         const next = Math.min(target, current + step);
-        return target - next < 0.2 ? target : next;
+        return target - next < 0.25 ? target : next;
       });
 
       frameId = requestAnimationFrame(tick);
@@ -63,14 +63,27 @@ export function BootSplash(props: BootSplashProps) {
     return () => cancelAnimationFrame(frameId);
   }, [unmounted]);
 
-  // Once visually at 100% and ready (or skipped), hold briefly so the green completion
-  // beat registers cleanly, then fade out and unmount.
-  const isComplete = (snapshot.ready || dismissed) && displayProgress >= 99.5;
+  // Once all required data is loaded AND progress has reached 100%, wait two animation
+  // frames so the chart, order book, watchlist, and news beneath the overlay are painted.
+  const reachedFull = (snapshot.ready || dismissed) && displayProgress >= 99.8;
   useEffect(() => {
-    if (!isComplete || exiting) return;
+    if (!reachedFull || painted) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setPainted(true));
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [reachedFull, painted]);
+
+  useEffect(() => {
+    if (!painted || exiting) return;
     const holdTimer = setTimeout(() => setExiting(true), dismissed ? 80 : 220);
     return () => clearTimeout(holdTimer);
-  }, [isComplete, exiting, dismissed]);
+  }, [painted, exiting, dismissed]);
 
   useEffect(() => {
     if (!exiting) return;
@@ -82,15 +95,16 @@ export function BootSplash(props: BootSplashProps) {
 
   const pct = Math.min(100, Math.round(displayProgress));
   const seconds = (elapsedMs / 1000).toFixed(1);
+  const isWaitingFirstByte = pct === 0 && !reachedFull;
 
   return (
     <div
       className={`boot-splash${exiting ? ' is-exiting' : ''}`}
       role="status"
       aria-live="polite"
-      aria-label="ZPBOARD 正在初始化研究终端"
+      aria-label="ZPBOARD 正在加载实时行情数据"
     >
-      <div className={`boot-panel${isComplete ? ' is-ready' : ''}`}>
+      <div className={`boot-panel${reachedFull ? ' is-ready' : ''}`}>
         <div className="boot-brand">
           <div className="boot-brand-left">
             <div className="boot-logo-frame">
@@ -118,7 +132,7 @@ export function BootSplash(props: BootSplashProps) {
             <span className="boot-percent">{pct}%</span>
           </div>
           <div
-            className="boot-track"
+            className={`boot-track${isWaitingFirstByte ? ' is-waiting' : ''}`}
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={100}
@@ -128,7 +142,7 @@ export function BootSplash(props: BootSplashProps) {
           </div>
         </div>
 
-        <ul className="boot-stages" aria-label="启动阶段">
+        <ul className="boot-stages" aria-label="行情数据加载进度">
           {snapshot.stages.map((stage) => (
             <li key={stage.id} className="boot-stage" data-status={stage.status}>
               <div className="boot-stage-top">
@@ -142,18 +156,20 @@ export function BootSplash(props: BootSplashProps) {
 
         {snapshot.coldStartNotice && (
           <p className="boot-cold-note">
-            云端行情节点正在从休眠唤醒（首次连接约 10–30 秒）。连接完成后会自动同步实时盘口并写入本地缓存，后续访问将秒开。
+            云端行情节点正在从休眠唤醒（首次连接约 10–30 秒）。所有实时行情、十档盘口与 K 线数据就绪后将自动平滑进入研究台。
           </p>
         )}
 
         <footer className="boot-footer">
-          <span>{props.ticker} · {seconds}s</span>
+          <span>
+            {props.ticker} · {snapshot.completedCount}/{snapshot.totalCount} 项已就绪 · {seconds}s
+          </span>
           {snapshot.allowSkip ? (
             <button type="button" className="boot-skip" onClick={() => setDismissed(true)}>
               {snapshot.skipLabel}
             </button>
           ) : (
-            <span>{isComplete ? 'READY' : 'SYNCING'}</span>
+            <span>{reachedFull ? 'READY' : 'LOADING'}</span>
           )}
         </footer>
       </div>
