@@ -4,12 +4,61 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/zpboard.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090b0d" />
+    <meta name="theme-color" content="#090b0f" />
     <meta name="description" content="ZPBOARD 私人市场研究工作台" />
     <title>ZPBOARD · Market Intelligence</title>
+    <script>
+      try {
+        var a = JSON.parse(localStorage.getItem('marketdesk:appearance:v1') || '{}');
+        if (a && a.theme === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#f2f4f8');
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html, body { margin: 0; background: #090b0f; color: #dce3ec; font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      html[data-theme='light'], html[data-theme='light'] body { background: #f2f4f8; color: #223042; }
+      .zp-preboot { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse 62% 44% at 50% 0%, rgba(245, 158, 11, 0.055), transparent 68%), #090b0f; }
+      html[data-theme='light'] .zp-preboot { background: radial-gradient(ellipse 62% 44% at 50% 0%, rgba(194, 94, 0, 0.06), transparent 68%), #f2f4f8; }
+      .zp-preboot-card { width: min(468px, 100%); box-sizing: border-box; padding: 28px 28px 22px; border: 1px solid #252e3a; border-top: 2px solid #f59e0b; border-radius: 6px; background: #0f1318; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52); }
+      html[data-theme='light'] .zp-preboot-card { border-color: #cfd7e3; border-top-color: #c25e00; background: #ffffff; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1); }
+      .zp-preboot-head { display: flex; align-items: center; gap: 14px; }
+      .zp-preboot-logo { width: 52px; height: 52px; flex-shrink: 0; border-radius: 9px; overflow: hidden; border: 1px solid #252e3a; background: #ffffff; }
+      html[data-theme='light'] .zp-preboot-logo { border-color: #cfd7e3; }
+      .zp-preboot-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .zp-preboot-title { display: flex; flex-direction: column; gap: 4px; }
+      .zp-preboot-title strong { color: #f3f6fa; font-size: 19px; font-weight: 650; letter-spacing: 0.14em; line-height: 1.1; }
+      html[data-theme='light'] .zp-preboot-title strong { color: #121c29; }
+      .zp-preboot-title span { color: #7f8c9e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.08em; }
+      .zp-preboot-bar-head { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 9px; font-size: 12.5px; }
+      .zp-preboot-bar-head b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; color: #f3f6fa; }
+      html[data-theme='light'] .zp-preboot-bar-head b { color: #121c29; }
+      .zp-preboot-track { height: 5px; border-radius: 3px; background: #1a212b; overflow: hidden; }
+      html[data-theme='light'] .zp-preboot-track { background: #e2e7ef; }
+      .zp-preboot-fill { height: 100%; width: 10%; border-radius: 3px; background: #f59e0b; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="zp-preboot" aria-label="ZPBOARD 正在初始化">
+        <div class="zp-preboot-card">
+          <div class="zp-preboot-head">
+            <div class="zp-preboot-logo"><img src="/zpboard.png" alt="ZPBOARD Logo" /></div>
+            <div class="zp-preboot-title">
+              <strong>ZPBOARD</strong>
+              <span>USDT SPOT · AI QUANT DESK</span>
+            </div>
+          </div>
+          <div class="zp-preboot-bar-head">
+            <span>正在启动终端引擎…</span>
+            <b>10%</b>
+          </div>
+          <div class="zp-preboot-track"><div class="zp-preboot-fill"></div></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

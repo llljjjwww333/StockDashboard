@@ -1,0 +1,437 @@
+/* ZPBOARD Pre-Entry Terminal Boot Splash */
+
+.boot-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse 62% 44% at 50% 0%, rgba(245, 158, 11, 0.055), transparent 68%),
+    var(--black);
+  color: var(--text);
+  opacity: 1;
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='light'] .boot-splash {
+  background:
+    radial-gradient(ellipse 62% 44% at 50% 0%, rgba(194, 94, 0, 0.06), transparent 68%),
+    var(--black);
+}
+
+.boot-splash.is-exiting {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+}
+
+.boot-panel {
+  position: relative;
+  width: min(468px, 100%);
+  padding: 28px 28px 22px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--orange);
+  border-radius: 6px;
+  background: var(--ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+  animation: boot-panel-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:root[data-theme='light'] .boot-panel {
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+}
+
+.boot-panel.is-ready {
+  border-top-color: var(--green);
+}
+
+@keyframes boot-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Brand Header */
+.boot-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.boot-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.boot-logo-frame {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.boot-logo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: boot-logo-breathe 2.6s ease-in-out infinite;
+}
+
+.boot-panel.is-ready .boot-logo-frame img {
+  animation: none;
+}
+
+.boot-logo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 72%
+  );
+  transform: translateX(-120%);
+  animation: boot-sheen 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.boot-panel.is-ready .boot-logo-frame::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes boot-logo-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes boot-sheen {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(130%); }
+}
+
+.boot-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.boot-wordmark strong {
+  color: var(--paper);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+}
+
+.boot-wordmark span {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Rhythmic Candlestick / Signal Waveform */
+.boot-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+  padding: 2px 0;
+  flex-shrink: 0;
+}
+
+.boot-wave i {
+  display: block;
+  width: 3px;
+  height: var(--bar-h, 14px);
+  border-radius: 1px;
+  background: var(--orange);
+  opacity: 0.45;
+  transform-origin: bottom center;
+  animation: boot-bar-pulse 1.35s ease-in-out var(--bar-d, 0ms) infinite;
+  transition: background-color 240ms ease, opacity 240ms ease;
+}
+
+.boot-wave i:nth-child(3n) {
+  background: var(--green);
+}
+
+.boot-panel.is-ready .boot-wave i {
+  animation: none;
+  background: var(--green);
+  opacity: 0.92;
+  transform: scaleY(1);
+}
+
+@keyframes boot-bar-pulse {
+  0%, 100% {
+    transform: scaleY(0.38);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+}
+
+/* Progress Section */
+.boot-progress-block {
+  margin-top: 24px;
+}
+
+.boot-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.boot-headline {
+  margin: 0;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boot-percent {
+  flex-shrink: 0;
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.boot-panel.is-ready .boot-percent {
+  color: var(--green);
+}
+
+.boot-track {
+  position: relative;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.boot-fill {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: var(--orange);
+  overflow: hidden;
+  transition: background-color 260ms ease;
+  will-change: width;
+}
+
+.boot-panel.is-ready .boot-fill {
+  background: var(--green);
+}
+
+.boot-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: boot-track-sweep 1.5s linear infinite;
+}
+
+.boot-panel.is-ready .boot-fill::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes boot-track-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(220%); }
+}
+
+/* 4-Column Telemetry Strip */
+.boot-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line-soft);
+}
+
+.boot-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.boot-stage-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.boot-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background-color 220ms ease;
+}
+
+.boot-stage[data-status='done'] .boot-dot {
+  background: var(--green);
+}
+
+.boot-stage[data-status='cached'] .boot-dot {
+  background: var(--orange);
+}
+
+.boot-stage[data-status='active'] .boot-dot {
+  background: var(--orange);
+  animation: boot-dot-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes boot-dot-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.boot-stage-label {
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boot-stage[data-status='pending'] .boot-stage-label {
+  color: var(--dim);
+}
+
+.boot-stage-detail {
+  padding-left: 12px;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boot-stage[data-status='done'] .boot-stage-detail {
+  color: var(--green);
+}
+
+.boot-stage[data-status='cached'] .boot-stage-detail,
+.boot-stage[data-status='active'] .boot-stage-detail {
+  color: var(--muted);
+}
+
+/* Cold-Start Reassurance & Footer */
+.boot-cold-note {
+  margin: 14px 0 0;
+  padding: 9px 11px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: var(--ink-raised);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.55;
+  animation: boot-panel-in 260ms ease both;
+}
+
+.boot-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.boot-skip {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ink-raised);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.boot-skip:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+@media (max-width: 520px) {
+  .boot-panel {
+    padding: 22px 18px 18px;
+  }
+  .boot-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+  .boot-wave {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-splash,
+  .boot-panel,
+  .boot-logo-frame img,
+  .boot-logo-frame::after,
+  .boot-wave i,
+  .boot-fill::after,
+  .boot-stage[data-status='active'] .boot-dot,
+  .boot-cold-note {
+    animation: none !important;
+    transition-duration: 120ms !important;
+  }
+}

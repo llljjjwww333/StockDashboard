@@ -10,6 +10,7 @@ import { liveDailyHistory } from './terminal/liveDailyHistory';
 import { mergeCryptoCandles } from './lib/cryptoStream';
 import { useCryptoStreamStore } from './store/cryptoStreamStore';
 import { OrderBook } from './terminal/OrderBook';
+import { BootSplash } from './terminal/BootSplash';
 import { ChinaMarkets } from './terminal/ChinaMarkets';
 import { StockTags } from './terminal/StockTags';
 import { WatchlistQuoteFallback } from './terminal/WatchlistQuoteFallback';
@@ -514,6 +515,18 @@ function App() {
 
   return (
     <div className={`app-shell${immersive ? ' is-immersive' : ''}`}>
+      <BootSplash
+        online={online}
+        view={view}
+        ticker={selectedTickerSafe ?? 'BTCUSDT'}
+        quoteReady={price > 0}
+        quoteFresh={Boolean(quote && !quote.stale && !liveQuote?.stale)}
+        historyReady={Boolean(displayedHistory?.data.length)}
+        marketReady={Boolean(liveMarketData?.breadth)}
+        newsReady={Boolean(newsState.data?.items?.length)}
+        streamConnected={connectionStatus === 'connected'}
+        hasError={Boolean(instrument.quoteState.error || instrument.historyState.error || marketState.error)}
+      />
       <a className="skip-link" href="#main-content" onClick={event => {
         event.preventDefault();
         const main = document.getElementById('main-content');
