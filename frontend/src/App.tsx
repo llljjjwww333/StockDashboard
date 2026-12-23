@@ -32,6 +32,9 @@ import { ChartDataExport } from './terminal/ChartDataExport';
 import { usePortfolioRunner } from './terminal/usePortfolioRunner';
 import { SimulationView } from './terminal/SimulationView';
 import { StrategyLab } from './terminal/StrategyLab';
+import { useMandates } from './terminal/mandateStore';
+import { useStrategyWorkspace } from './terminal/strategyWorkspace';
+import { buildGoalFromChartAnalysis, buildGoalFromNewsItem, createResearchDraft } from './terminal/strategyHandoff';
 import { ResourceError } from './terminal/ResourceError';
 import { newsSourceLink } from './lib/newsSource';
 import { NewsDesk } from './terminal/NewsDesk';
@@ -47,6 +50,7 @@ import { plotAnalysis } from './ai/plotAnalysis';
 import type { AnalysisResult } from './ai/types';
 import './ai/ai.css';
 import './terminal/chartPresentation.css';
+import './terminal/traderTerminal.css';
 import { periodOptions, type ChinaBoardMember, type ChinaBoardView, type DeskView, type HotspotRow, type NewsItem, type PeriodKey, type Quote } from './terminal/types';
 import {
   formatClock,
@@ -493,6 +497,21 @@ function App() {
     setActiveStory(item);
   }, []);
 
+  const openStrategyResearch = useCallback((instrument: WatchlistStock, options?: { name?: string; goal?: string; includeNews?: boolean }) => {
+    const state = useMandates.getState();
+    const shouldCreate = Boolean(options?.goal) || state.draft.instrument?.ticker !== instrument.ticker || Boolean(state.draft.execution);
+    if (shouldCreate) {
+      const draft = createResearchDraft(instrument, options);
+      useMandates.setState({ draft, error: '' });
+    } else {
+      useMandates.setState({ draft: { ...state.draft, instrument }, error: '' });
+    }
+    useStrategyWorkspace.setState({ instrument });
+    setImmersive(false);
+    setActiveStory(null);
+    setView('strategy');
+  }, []);
+
   return (
     <div className={`app-shell${immersive ? ' is-immersive' : ''}`}>
       <a className="skip-link" href="#main-content" onClick={event => {
@@ -622,6 +641,10 @@ function App() {
               openNews={() => setView('news')}
               marketBack={marketOrigin && marketOrigin.ticker === selectedTickerSafe ? { fromBoard: marketOrigin.fromBoard, onBack: backToMarket } : undefined}
               onAddToWatchlist={previewStock && !watchlist.some(stock => stock.ticker === previewTicker) ? addPreviewToWatchlist : undefined}
+              onResearchStrategy={(stock, analysisResult) => openStrategyResearch(stock, analysisResult ? {
+                name: `${stock.ticker.replace(/USDT$/, '')} AI 研判策略`,
+                goal: buildGoalFromChartAnalysis(stock.ticker, analysisResult),
+              } : undefined)}
             />
           )}
           {view === 'markets' && (
@@ -641,12 +664,34 @@ function App() {
           {view === 'simulation' && <SimulationView stock={selectedStock} watchlist={watchlist} onStrategy={() => setView('strategy')} onSettings={openSettings} />}
           {view === 'strategy' && <StrategyLab stock={selectedStock} watchlist={watchlist} onSettings={openSettings} onSimulation={() => setView('simulation')} />}
           {view === 'news' && (
-            <NewsDesk feed={newsState.data} loading={newsState.loading} error={newsState.error} onRetry={newsState.retry} onOpenStory={openStory} onOpenTicker={ticker=>openInstrument(watchlist.find(s=>s.ticker===ticker)??{ticker,name:ticker.replace(/USDT$/,'')+' / USDT',market:'CRYPTO'})} onSettings={openSettings} filters={newsView} onFiltersChange={setNewsView} />
+            <NewsDesk
+              feed={newsState.data}
+              loading={newsState.loading}
+              error={newsState.error}
+              onRetry={newsState.retry}
+              onOpenStory={openStory}
+              onOpenTicker={ticker => openInstrument(watchlist.find(s => s.ticker === ticker) ?? { ticker, name: ticker.replace(/USDT$/, '') + ' / USDT', market: 'CRYPTO' })}
+              onResearchTicker={(ticker, goal, name) => openStrategyResearch(
+                watchlist.find(s => s.ticker === ticker) ?? { ticker, name: ticker.replace(/USDT$/, '') + ' / USDT', market: 'CRYPTO' },
+                { name, goal, includeNews: true },
+              )}
+              onSettings={openSettings}
+              filters={newsView}
+              onFiltersChange={setNewsView}
+            />
           )}
         </main>
       </div>
       {!immersive && <BackToTop />}
-      {activeStory && <NewsDialog item={activeStory} onClose={closeStory} onOpenTicker={ticker=>{setActiveStory(null);openInstrument(watchlist.find(s=>s.ticker===ticker)??{ticker,name:ticker.replace(/USDT$/,'')+' / USDT',market:'CRYPTO'});}} />}
+      {activeStory && <NewsDialog
+        item={activeStory}
+        onClose={closeStory}
+        onOpenTicker={ticker => { setActiveStory(null); openInstrument(watchlist.find(s => s.ticker === ticker) ?? { ticker, name: ticker.replace(/USDT$/, '') + ' / USDT', market: 'CRYPTO' }); }}
+        onResearchTicker={(ticker, item) => openStrategyResearch(
+          watchlist.find(s => s.ticker === ticker) ?? { ticker, name: ticker.replace(/USDT$/, '') + ' / USDT', market: 'CRYPTO' },
+          { name: `${ticker.replace(/USDT$/, '')} 情报策略`, goal: buildGoalFromNewsItem(ticker, item), includeNews: true },
+        )}
+      />}
       {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} initialSection={settingsSection} />}
     </div>
   );
@@ -725,12 +770,9 @@ function Sidebar(props: SidebarProps) {
         </header>
         <div className="watch-filters">
           <div className="watch-filter-query">
-            <input type="search" aria-label={t('筛选自选股')} placeholder={t('代码或名称')} maxLength={100} value={props.filter.query}
+            <input type="search" aria-label={t('筛选自选股')} placeholder={t('筛选自选代码或名称')} maxLength={100} value={props.filter.query}
               onChange={event => props.setFilter({ ...props.filter, query: event.target.value })} autoComplete="off" spellCheck={false} />
           </div>
-          <select aria-label={t('自选市场')} value={props.filter.market} onChange={event => props.setFilter({ ...props.filter, market: event.target.value as WatchlistFilter['market'] })}>
-            <option value="ALL">USDT现货</option>
-          </select>
         </div>
         <div className="watch-filter-meta">
           <small role="status">{t('{visible} / {total} 只', { visible: props.watchlist.length, total: props.totalStocks })}</small>
@@ -801,6 +843,8 @@ type TopbarProps = {
 
 function Topbar({ searchRef, ...props }: TopbarProps) {
   const online = useOnlineStatus();
+  const { profiles, activeId } = useAiProfiles();
+  const activeProfile = profiles.find(p => p.id === activeId);
   const [selection, setSelection] = useState({ key: '', index: 0 });
   const resultsRef = useRef<HTMLDivElement>(null);
   const searchKey = `${props.market}:${props.searchQuery}`;
@@ -820,9 +864,7 @@ function Topbar({ searchRef, ...props }: TopbarProps) {
   return (
     <header className="topbar">
       <div className="market-context">
-        <div role="group" aria-label={t("市场")}>
-          <button type="button" className="active" aria-pressed="true" onClick={() => props.setMarket('CRYPTO')}>虚拟币</button>
-        </div>
+        <span className="terminal-market-badge" title="Binance USDT 现货 · 24/7 UTC 日线">USDT SPOT</span>
       </div>
 
       <div className="command-search" onBlur={event => {
@@ -875,6 +917,7 @@ function Topbar({ searchRef, ...props }: TopbarProps) {
             props.setSearchQuery('');
             searchRef.current?.focus();
           }}>×</button>}
+        {!props.searchQuery && <kbd aria-hidden="true">/</kbd>}
         {searchOpen && (
           <div ref={resultsRef} className="search-results">
             <header><span>{t("搜索结果")}</span><small>{props.search.loading ? t("正在检索") : t("{count} 个结果", { count: props.search.results.length })}</small></header>
@@ -895,7 +938,14 @@ function Topbar({ searchRef, ...props }: TopbarProps) {
           </div>
         )}
       </div>
-      <button type="button" className="settings-trigger" onClick={props.onSettings}>{t("设置")}</button>
+      <div className="topbar-actions">
+        <button type="button" className={`topbar-ai-pill${activeProfile ? ' is-ready' : ''}`} onClick={props.onSettings}
+          title={activeProfile ? `${activeProfile.name} · ${activeProfile.model}` : '点击配置 AI 模型接口'}>
+          <i aria-hidden="true" />
+          <span>{activeProfile ? activeProfile.model : '未配置 AI'}</span>
+        </button>
+        <button type="button" className="settings-trigger" onClick={props.onSettings}>{t("设置")}</button>
+      </div>
     </header>
   );
 }
@@ -951,6 +1001,7 @@ type OverviewProps = {
   openNews: () => void;
   marketBack?: { fromBoard: boolean; onBack: () => void };
   onAddToWatchlist?: () => void;
+  onResearchStrategy?: (stock: WatchlistStock, analysis?: AnalysisResult) => void;
 };
 
 function Overview(props: OverviewProps) {
@@ -998,6 +1049,7 @@ function Overview(props: OverviewProps) {
             {stock.market === 'US' && <small className="quote-tag">{t("延时")}</small>}
             <QuoteFreshnessBadge ticker={stock.ticker} quote={props.liveQuote} />
             {props.onAddToWatchlist && <button type="button" className="watch-add" onClick={props.onAddToWatchlist}><Icon name="plus" />{t('加入自选')}</button>}
+            {props.onResearchStrategy && <button type="button" className="hero-strategy-trigger" onClick={() => props.onResearchStrategy?.({ ...stock, name: stockName }, analysis.result ?? undefined)}><Icon name="pulse" />{analysis.result ? '按AI研判建策略' : '设计策略'}</button>}
           </div>
         </div>
         <div className="hero-quote">
@@ -1093,7 +1145,9 @@ function Overview(props: OverviewProps) {
             <Metric label={t("总市值")} value={props.quoteDetails?.market_cap ? `${stock.market === 'CN' ? '¥' : '$'}${formatCompact(props.quoteDetails.market_cap)}` : '--'} />
           </div>
           </>}
-          {analysis.result && <AnalysisSummary result={analysis.result} onAnnotation={selectAnnotation} plottedPoints={plottedPoints} />}
+          {analysis.result && <AnalysisSummary result={analysis.result} onAnnotation={selectAnnotation} plottedPoints={plottedPoints}
+            onSendToStrategy={props.onResearchStrategy ? () => props.onResearchStrategy?.({ ...stock, name: stockName }, analysis.result!) : undefined}
+            strategyLabel="将研判结论带入策略设计 →" />}
         </section>
 
         <aside className="insight-column">
@@ -1251,10 +1305,15 @@ function Markets({ market, data, loading, error, onRetry, onSelect, boardView, o
 
 const newsKey = newsId;
 
-const NewsDialog = memo(function NewsDialog({ item, onClose, onOpenTicker }: { item: NewsItem; onClose: () => void; onOpenTicker:(ticker:string)=>void }) {
+const NewsDialog = memo(function NewsDialog({ item, onClose, onOpenTicker, onResearchTicker }: {
+  item: NewsItem; onClose: () => void; onOpenTicker: (ticker: string) => void;
+  onResearchTicker?: (ticker: string, item: NewsItem) => void;
+}) {
   useLanguage();
   const sourceLink = newsSourceLink(item.url);
   const library=useNewsLibrary(),saved=library.saved.some(n=>newsId(n)===newsId(item));
+  const coins = newsCoins(item);
+  const primaryCoin = coins[0] ?? 'BTCUSDT';
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -1275,7 +1334,11 @@ const NewsDialog = memo(function NewsDialog({ item, onClose, onOpenTicker }: { i
       <h2 id="news-dialog-title">{item.title}</h2>
       <p>{item.summary.trim() || t('该资讯未提供摘要')}</p>
     </article>
-    <div className="crypto-news-tags">{newsCoins(item).map(coin=><button type="button" key={coin} onClick={()=>onOpenTicker(coin)}>{coin.replace(/USDT$/,'')} 行情 ↗</button>)}<button type="button" className="crypto-news-save" aria-pressed={saved} onClick={()=>toggleNewsSaved(item)}>{saved?'★ 已收藏':'☆ 收藏'}</button></div>
+    <div className="crypto-news-tags">
+      {coins.map(coin => <button type="button" key={coin} onClick={() => onOpenTicker(coin)}>{coin.replace(/USDT$/, '')} 行情 ↗</button>)}
+      {onResearchTicker && <button type="button" className="news-strategy-trigger" onClick={() => onResearchTicker(primaryCoin, item)}>带入 {primaryCoin.replace(/USDT$/, '')} 策略研究 →</button>}
+      <button type="button" className="crypto-news-save" aria-pressed={saved} onClick={() => toggleNewsSaved(item)}>{saved ? '★ 已收藏' : '☆ 收藏'}</button>
+    </div>
     {sourceLink && <footer className="news-source-action"><small>{sourceLink.hostname}</small>
       <a href={sourceLink.href} target="_blank" rel="noopener noreferrer" aria-label={t('阅读原文（新窗口）')}>{t('阅读原文')} <span aria-hidden="true">↗</span></a>
     </footer>}

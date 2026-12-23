@@ -18,8 +18,9 @@ export function AiControls({ profile, loading, disabled, onRun, onSettings, onCa
   </div>;
 }
 
-export function AnalysisSummary({ result, onAnnotation, plottedPoints }: {
+export function AnalysisSummary({ result, onAnnotation, plottedPoints, onSendToStrategy, strategyLabel }: {
   result: AnalysisResult; onAnnotation?: (id: string) => void; plottedPoints?: ReadonlySet<string>;
+  onSendToStrategy?: () => void; strategyLabel?: string;
 }) {
   return <section className="analysis-summary" aria-label={t("AI 分析结果")}>
     <header><strong>{result.outlook || t("分析结果")}</strong><small>{result.provider} · {result.model}</small></header>
@@ -32,6 +33,11 @@ export function AnalysisSummary({ result, onAnnotation, plottedPoints }: {
         <b>{index + 1}</b><span>{point.label}</span><small>{point.price.toFixed(pricePrecision(result.ticker, result.data.at(-1)?.close ?? point.price))}</small>
       </button>;
     })}</div>}
-    <footer>{result.context.bar_count > 0 && <span>{t("{count} 根K线", { count: result.context.bar_count })}</span>}<span>{t("{count} 条资讯", { count: result.context.news_count })}</span><time>{new Date(result.analyzed_at).toLocaleTimeString(getLocale(), { hour: '2-digit', minute: '2-digit' })}</time></footer>
+    <footer>
+      {result.context.bar_count > 0 && <span>{t("{count} 根K线", { count: result.context.bar_count })}</span>}
+      <span>{t("{count} 条资讯", { count: result.context.news_count })}</span>
+      <time>{new Date(result.analyzed_at).toLocaleTimeString(getLocale(), { hour: '2-digit', minute: '2-digit' })}</time>
+      {onSendToStrategy && <button type="button" className="analysis-handoff" onClick={onSendToStrategy}>{strategyLabel ?? '带入策略研究 →'}</button>}
+    </footer>
   </section>;
 }

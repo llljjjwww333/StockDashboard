@@ -5,15 +5,16 @@ import { useAnalysis } from '../ai/useAnalysis';
 import { ResourceError } from './ResourceError';
 import { filterNews, newsCoins, newsId, newsLanguage } from './newsFilters';
 import { toggleNewsSaved, useNewsLibrary } from './newsLibrary';
+import { buildGoalFromNewsAnalysis, buildGoalFromNewsItem } from './strategyHandoff';
 import type { NewsItem, NewsResponse } from './types';
 import type { NewsView } from './newsView';
 import './newsDesk.css';
 
-type Props={feed:NewsResponse|null;loading:boolean;error:string|null;onRetry:()=>void;onOpenStory:(item:NewsItem)=>void;onOpenTicker:(ticker:string)=>void;onSettings:()=>void;filters:NewsView;onFiltersChange:(filters:NewsView)=>void};
+type Props={feed:NewsResponse|null;loading:boolean;error:string|null;onRetry:()=>void;onOpenStory:(item:NewsItem)=>void;onOpenTicker:(ticker:string)=>void;onResearchTicker?:(ticker:string,goal:string,name:string)=>void;onSettings:()=>void;filters:NewsView;onFiltersChange:(filters:NewsView)=>void};
 const clock=(value:string)=>new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(value));
 const day=(value:string)=>new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',weekday:'short'}).format(new Date(value));
 
-export function NewsDesk({feed,loading,error,onRetry,onOpenStory,onOpenTicker,onSettings,filters,onFiltersChange}:Props){
+export function NewsDesk({feed,loading,error,onRetry,onOpenStory,onOpenTicker,onResearchTicker,onSettings,filters,onFiltersChange}:Props){
   const library=useNewsLibrary(),{profiles,activeId}=useAiProfiles(),profile=profiles.find(p=>p.id===activeId);
   const [now,setNow]=useState(Date.now),[pagination,setPagination]=useState({key:'',limit:40});
   useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),30000);return()=>clearInterval(timer);},[]);
@@ -30,8 +31,9 @@ export function NewsDesk({feed,loading,error,onRetry,onOpenStory,onOpenTicker,on
   const analyze=()=>analysis.run({scope:'news',market:'CRYPTO',query:[filters.query,filters.coin!=='ALL'?filters.coin:'',filters.topic!=='ALL'?filters.topic:''].filter(Boolean).join(' '),news_source:filters.source,
     news_items:filtered.slice(0,24).map(item=>({...item,title:item.title.slice(0,512),summary:item.summary.slice(0,512),url:item.url&&item.url.length<=1024?item.url:undefined}))});
   const chinese=all.filter(item=>newsLanguage(item)==='zh').length;
+  const focusCoin=filters.coin&&filters.coin!=='ALL'?filters.coin:'BTCUSDT';
   return <div className="crypto-news-desk">
-    <header className="page-header"><div><h1>情报</h1><p className="crypto-news-heading">加密市场快讯</p></div><div className="crypto-news-actions"><button type="button" onClick={onRetry} disabled={loading} aria-label="刷新资讯">{loading?'更新中…':'刷新'}</button><AiControls profile={profile} loading={analysis.loading} disabled={!filtered.length} onSettings={onSettings} onRun={analyze} onCancel={analysis.cancel} onClear={analysis.clear} hasResult={!!analysis.result}/></div></header>
+    <header className="page-header"><div><h1>情报</h1><p className="crypto-news-heading">加密市场快讯 · 实时聚合与 AI 研判</p></div><div className="crypto-news-actions"><button type="button" onClick={onRetry} disabled={loading} aria-label="刷新资讯">{loading?'更新中…':'刷新'}</button><AiControls profile={profile} loading={analysis.loading} disabled={!filtered.length} onSettings={onSettings} onRun={analyze} onCancel={analysis.cancel} onClear={analysis.clear} hasResult={!!analysis.result}/></div></header>
     <div className="crypto-news-metrics"><span>中文资讯 <b>{chinese}</b></span><span>全部来源 <b>{sources.length}</b></span><span>收藏 <b>{library.saved.length}</b></span>{feed?.updated_at&&<time dateTime={feed.updated_at}>更新于 {clock(feed.updated_at)}</time>}{feed?.stale&&<small>上次更新</small>}</div>
     <div className="crypto-news-layout"><section className="crypto-news-main">
       <nav className="crypto-news-tabs" aria-label="资讯列表"><button type="button" aria-pressed={!filters.savedOnly&&!filters.unreadOnly} onClick={()=>update({savedOnly:false,unreadOnly:false})}>全部快讯</button><button type="button" aria-pressed={!!filters.unreadOnly&&!filters.savedOnly} onClick={()=>update({savedOnly:false,unreadOnly:true})}>未读</button><button type="button" aria-pressed={!!filters.savedOnly} onClick={()=>update({savedOnly:true,unreadOnly:false})}>收藏 {library.saved.length}</button></nav>
@@ -39,12 +41,15 @@ export function NewsDesk({feed,loading,error,onRetry,onOpenStory,onOpenTicker,on
       <div className="crypto-news-result-line"><span>{filters.source==='ALL'?'全部来源':filters.source}{filters.coin&&filters.coin!=='ALL'?' · '+filters.coin.replace(/USDT$/,''):''} · {filtered.length} 条</span><button type="button" onClick={()=>onFiltersChange({query:'',source:'ALL',scope:'CRYPTO',language:'zh',window:'ALL',coin:'ALL',topic:'ALL'})}>重置筛选</button></div>
       <ResourceError error={error} loading={loading} onRetry={onRetry} label="重试资讯" hasData={!!all.length}/>
       {library.message&&<p role="status" className="strategy-error">{library.message}</p>}
-      {analysis.error&&<p role="status" className="strategy-error">{analysis.error}</p>}{analysis.result&&<AnalysisSummary result={analysis.result}/>}
+      {analysis.error&&<p role="status" className="strategy-error">{analysis.error}</p>}
+      {analysis.result&&<AnalysisSummary result={analysis.result}
+        onSendToStrategy={onResearchTicker?()=>onResearchTicker(focusCoin,buildGoalFromNewsAnalysis(focusCoin,analysis.result!),`${focusCoin.replace(/USDT$/,'')} 情报研判策略`):undefined}
+        strategyLabel={`按情报研判设计 ${focusCoin.replace(/USDT$/,'')} 策略 →`}/>}
       <div className="crypto-news-list" aria-label="新闻列表">{shown.map((item,index)=>{
-        const id=newsId(item),isSaved=saved.has(id),coins=newsCoins(item),date=day(item.published_at);
+        const id=newsId(item),isSaved=saved.has(id),itemCoins=newsCoins(item),date=day(item.published_at),targetCoin=itemCoins[0]??focusCoin;
         return <div key={id}>{(!index||day(shown[index-1].published_at)!==date)&&<h2 className="crypto-news-date">{date}</h2>}<article className={'crypto-news-row'+(read.has(id)?' is-read':'')} data-news-id={id}>
           <time dateTime={item.published_at}>{clock(item.published_at)}{!read.has(id)&&<i aria-label="未读"/>}</time>
-          <div className="crypto-news-copy"><button type="button" className="crypto-news-open" aria-label={'阅读 '+item.title} onClick={()=>onOpenStory(item)}><h3>{item.title}</h3>{item.summary&&<p>{item.summary}</p>}</button><div className="crypto-news-tags"><span>{item.source}</span><small>{item.topic??'市场'}</small>{coins.slice(0,4).map(coin=><button type="button" key={coin} aria-label={'查看 '+coin+' 行情'} onClick={()=>onOpenTicker(coin)}>{coin.replace(/USDT$/,'')} ↗</button>)}</div></div>
+          <div className="crypto-news-copy"><button type="button" className="crypto-news-open" aria-label={'阅读 '+item.title} onClick={()=>onOpenStory(item)}><h3>{item.title}</h3>{item.summary&&<p>{item.summary}</p>}</button><div className="crypto-news-tags"><span>{item.source}</span><small>{item.topic??'市场'}</small>{itemCoins.slice(0,4).map(coin=><button type="button" key={coin} aria-label={'查看 '+coin+' 行情'} onClick={()=>onOpenTicker(coin)}>{coin.replace(/USDT$/,'')} ↗</button>)}{onResearchTicker&&<button type="button" className="news-row-research" onClick={()=>onResearchTicker(targetCoin,buildGoalFromNewsItem(targetCoin,item),`${targetCoin.replace(/USDT$/,'')} 情报策略`)}>+ 研究策略</button>}</div></div>
           <button type="button" className="crypto-news-save" aria-label={(isSaved?'取消收藏 ':'收藏 ')+item.title} aria-pressed={isSaved} title={isSaved?'取消收藏':'收藏'} onClick={()=>toggleNewsSaved(item)}>{isSaved?'★':'☆'}</button>
         </article></div>;
       })}</div>
